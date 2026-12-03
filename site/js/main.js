@@ -54,6 +54,7 @@
   const onScroll = () => {
     const y = window.scrollY;
     const heroH = $('.hero').offsetHeight;
+    if (innerWidth <= 760) { header.classList.toggle('solid', y > 60); lastY = y; return; }
     header.classList.toggle('solid', y > heroH - 90);
     const goingDown = y > lastY + 4, goingUp = y < lastY - 4;
     if (y > heroH && goingDown) header.classList.add('hide');
@@ -109,13 +110,13 @@
     intro.from('.hero-video', { scale: 1.25, duration: 2.6, ease: 'power3.out' }, 0)
       .to('.hero-title .line>span', { y: 0, duration: 1.6, stagger: 0.12 }, 0.25)
       .to('.hero .reveal-up', { opacity: 1, y: 0, duration: 1.4, stagger: 0.12 }, 0.6)
-      .from('.site-header', { y: -30, opacity: 0, duration: 1.2 }, 0.5);
+      .from('.site-header', { y: -30, opacity: 0, duration: 1.2, clearProps: 'transform,opacity' }, 0.5);
 
     // hero scroll: fly up into the light
     gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
       .to('.hero-video', { scale: 1.18, yPercent: 8, ease: 'none' }, 0)
       .to('.hero-content', { yPercent: -28, opacity: 0, ease: 'none' }, 0)
-      .to('.verse-card', { y: -120, opacity: 0, ease: 'none' }, 0)
+      .to('.thought', { y: -120, opacity: 0, ease: 'none' }, 0)
       .to('.hero-bloom', { opacity: 0.9, ease: 'power1.in' }, 0)
       .to('.mist-hero', { yPercent: -35, ease: 'none' }, 0);
 
@@ -139,7 +140,7 @@
       start: 'top 88%', once: true,
       onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1.3, stagger: 0.1, ease: 'expo.out' })
     });
-    const pop = '.stats li, .chip, .finder-result, .theme-card';
+    const pop = '.stats li, .chip, .ask-form, .need-results, .theme-card, .fmt-card';
     gsap.set(pop, { opacity: 0, y: 40 });
     ScrollTrigger.batch(pop, {
       start: 'top 92%', once: true,
@@ -175,31 +176,6 @@
     $$('[data-sky]').forEach(s => so.observe(s));
   }
 
-  /* ---------------- need finder ---------------- */
-  const NEEDS = {
-    anxious:   { theme: 'Anxiety and worry', img: 't-anxiety', verse: 'Be anxious for nothing, but in everything by prayer and supplication, with thanksgiving, let your requests be made known to God.', ref: 'Philippians 4:6', extra: 'Listen: Do not worry songs', href: '#watch' },
-    tempted:   { theme: 'Temptation and sin', img: 't-temptation', verse: 'God is faithful, who will not allow you to be tempted beyond what you are able, but with the temptation will also make the way of escape.', ref: '1 Corinthians 10:13', extra: 'Watch: Temptation and sin, how can you tell the difference?', href: '#watch' },
-    worth:     { theme: 'Self-image', img: 't-self', verse: 'I will praise You, for I am fearfully and wonderfully made; marvelous are Your works.', ref: 'Psalm 139:14', extra: 'Read testimonies: Christianity in practice', href: '#testimonies' },
-    searching: { theme: 'Relationship with Jesus', img: 't-jesus', verse: 'Come to Me, all you who labor and are heavy laden, and I will give you rest.', ref: 'Matthew 11:28', extra: 'Read: A Master in helping!', href: '#featured' },
-    disciple:  { theme: 'Disciple life', img: 't-disciple', verse: 'If anyone desires to come after Me, let him deny himself, and take up his cross daily, and follow Me.', ref: 'Luke 9:23', extra: 'Read: What does it cost to be a disciple of Jesus?', href: '#featured' },
-    prayer:    { theme: 'Prayer', img: 't-prayer', verse: 'Call to Me, and I will answer you, and show you great and mighty things, which you do not know.', ref: 'Jeremiah 33:3', extra: 'Watch: The Holy Spirit, our Helper', href: '#watch' }
-  };
-  const fr = $('.finder-result');
-  const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  $$('.chip').forEach(chip => chip.addEventListener('click', () => {
-    const n = NEEDS[chip.dataset.need]; if (!n) return;
-    $$('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
-    const img = $('#fr-img');
-    img.style.opacity = '0';
-    setTimeout(() => { img.src = `assets/img/${n.img}.webp`; img.onload = () => { img.style.opacity = '1'; }; }, 220);
-    $('#fr-theme').textContent = 'Theme: ' + n.theme;
-    $('#fr-verse').textContent = `"${n.verse}"`;
-    $('#fr-ref').textContent = n.ref;
-    $('#fr-link').textContent = 'Open the theme';
-    const ex = $('#fr-extra'); ex.textContent = n.extra + ' '; ex.insertAdjacentHTML('beforeend', arrow); ex.setAttribute('href', n.href);
-    fr.classList.remove('swap'); void fr.offsetWidth; fr.classList.add('swap');
-  }));
-
   /* ---------------- theme rail ---------------- */
   const rail = $('#themes-rail');
   const step = () => (rail.querySelector('.theme-card')?.offsetWidth || 300) + 20;
@@ -230,7 +206,7 @@
   rail.addEventListener('dragstart', e => e.preventDefault());
 
   /* ---------------- tabs ---------------- */
-  const tabs = $$('[role=tab]');
+  const tabs = $$('.tabs [role=tab]');
   const selectTab = tab => {
     tabs.forEach(t => {
       const on = t === tab;

@@ -1,0 +1,76 @@
+/* Sample content index for the prototype.
+   Titles, links and excerpts are real text taken from activechristianity.org (excerpts as published in search listings).
+   In production this would be the full CMS export (articles, testimonies, podcasts, videos) plus the sister site,
+   embedded in a vector index so the AI features can search and quote it. */
+window.AC_BASE = 'https://activechristianity.org/';
+window.AC_CONTENT = [
+  { id: 'be-anxious', type: 'Article', theme: 'Anxiety and worry', img: 't-anxiety', title: 'Be anxious for nothing: A commandment and a solution!', path: 'be-anxious-for-nothing-a-commandment-and-a-solution', excerpt: '"Be anxious for nothing, but in everything by prayer and supplication, with thanksgiving, let your requests be made known to God; and the peace of God, which surpasses all understanding, will guard your hearts and minds through Christ Jesus."' },
+  { id: 'anxiety-theme', type: 'Theme', theme: 'Anxiety and worry', img: 't-anxiety', title: 'Anxiety and worry', path: 'theme/anxiety-and-worry', excerpt: 'Trade your fears and worries for something incomparable: be anxious for nothing!' },
+  { id: 'cast-care', type: 'Article', theme: 'Anxiety and worry', img: 'p-mist', title: 'Cast all your care upon God: A practical solution that works', path: 'topic/anxiety-and-worry', excerpt: 'When you are anxious, you belittle God and exalt yourself.' },
+  { id: 'bomb-threat', type: 'Testimony', theme: 'Anxiety and worry', img: 's-dusk', title: 'Bomb threat: Peace amidst the panic', path: 'bomb-threat-peace-amidst-panic', excerpt: 'Anxiety and fear took over the unit. While panic prevailed all around me, all I felt was a deep sense of inner peace.' },
+  { id: 'in-gods-hands', type: 'Podcast', theme: 'Anxiety and worry', img: 'w2', title: "In God's hands: Comfort and peace in uncertain times", path: 'in-gods-hands-comfort-and-peace-in-uncertain-times-podcast', excerpt: "Our choice is to worry or to take our comfort in God? It's not really a choice when you think of it that way." },
+  { id: 'verses-anxiety', type: 'Bible verses', theme: 'Anxiety and worry', img: 'v-book', title: '26 Bible verses to help you combat anxiety, worry, and stress', path: '26-bible-verses-to-help-you-combat-anxiety-worry-and-stress', excerpt: '"Be anxious for nothing, but in everything by prayer and supplication, with thanksgiving, let your requests be made known to God."' },
+  { id: 'victory-meaning', type: 'Article', theme: 'Temptation and sin', img: 't-disciple', title: 'What does it mean to get victory over sin?', path: 'mean-get-victory-sin', excerpt: "Every single time you overcome a temptation to sin, you have been victorious in one battle. You're a step closer to winning the war." },
+  { id: 'victory-possible', type: 'Article', theme: 'Temptation and sin', img: 't-cross', title: 'Victory over sin is possible: A truth not commonly preached', path: 'victory-over-sin-truth-not-common-preached', excerpt: 'With the power of the Holy Spirit, I never have to give in to the temptation again. I am no longer a slave of sin! (Romans 6:17-23)' },
+  { id: 'verses-temptation', type: 'Bible verses', theme: 'Temptation and sin', img: 'p-bible2', title: '29 Bible verses to empower you to resist temptation', path: '29-bible-verses-to-empower-you-to-resist-temptation', excerpt: 'Until we no longer have a body of sin we will be tempted to commit sin. But in reality, every temptation is an opportunity to overcome.' },
+  { id: 'seven-ways', type: 'Article', theme: 'Temptation and sin', img: 's-sun', title: '7 ways to overcome sin as Jesus overcame', path: '7-ways-to-overcome-sin-as-jesus-overcame', excerpt: 'The sin in His nature had received its death sentence when He said, "Your will be done, God," and this sentence was carried out in the time of temptation.' },
+  { id: 'guilty-tempted', type: 'Article', theme: 'Temptation and sin', img: 't-temptation', title: 'Feeling guilty for being tempted?', path: 'how-to-deal-with-temptation', excerpt: "Temptation happens to everyone. There is nothing wrong with you because you are tempted to sin. It's what you do in temptation that matters." },
+  { id: 'temptation-difference', type: 'Video', theme: 'Temptation and sin', img: 's-man', title: 'Temptation and sin: How can you tell the difference?', path: 'temptation-and-sin-how-can-you-tell-the-difference', excerpt: 'We can count it as joy because with the temptation, we have an opportunity to get victory over that sin that is inside us.' },
+  { id: 'overcoming-theme', type: 'Theme', theme: 'Temptation and sin', img: 't-disciple', title: 'Overcoming sin', path: 'theme/overcoming-sin', excerpt: 'No one has to sin! Temptation is a trial of my faith.' },
+  { id: 'master-helping', type: 'Article', theme: 'Relationship with Jesus', img: 's-sun', title: 'A Master in helping!', path: 'a-master-in-helping', excerpt: 'Many people count on Jesus for forgiving their sin, but how about victory over sin?' },
+  { id: 'close-jesus', type: 'Article', theme: 'Relationship with Jesus', img: 't-jesus', title: 'How can I have a close relationship with Jesus Christ?', path: 'my-relationship-with-jesus', excerpt: 'Jesus is able to help us so that, instead of preserving our own will and living for ourselves, we can be true disciples who deny themselves.' },
+  { id: 'loneliness-grip', type: 'Testimony', theme: 'Loneliness', img: 'p-lake', title: 'How loneliness lost its grip on me', path: 'how-loneliness-lost-its-grip-on-me', excerpt: 'I consciously took up a battle in my thought life against thoughts of loneliness, discouragement and self-pity, and let the peace of God rule in my heart.' },
+  { id: 'verses-loneliness', type: 'Bible verses', theme: 'Loneliness', img: 'p-hill', title: '25 Bible verses about loneliness', path: '25-bible-verses-for-christians-struggling-with-loneliness', excerpt: 'These 25 Bible verses about being alone remind you that you are never alone, and show how to overcome loneliness.' },
+  { id: 'selfless', type: 'Testimony', theme: 'Loneliness', img: 't-young', title: 'From selfishness to selflessness', path: 'from-selfishness-to-selflessness', excerpt: 'I prayed to God and asked Him for a way out of the loneliness that was consuming me.' },
+  { id: 'self-esteem', type: 'Podcast', theme: 'Self-image', img: 't-self', title: 'Overcoming low self-esteem: YOU are valuable!', path: 'episode-5-overcoming-low-self-esteem-you-are-valuable-christian-podcast', excerpt: 'They actually just make me depressed and discouraged, and that is not, in any way, beneficial for a disciple life.' },
+  { id: 'looking-down', type: 'Article', theme: 'Self-image', img: 'w3', title: 'The ugly truth about looking down on people', path: 'ugly-truth-looking-people', excerpt: 'There is no reason to be discouraged by what I see in myself.' },
+  { id: 'give-up', type: 'Testimony', theme: 'Discouragement', img: 'p-mist', title: "I was ready to give up on faith, but God wouldn't give up on me", path: 'i-was-ready-to-give-up-on-faith-but-god-wouldnt-give-up-on-me', excerpt: 'I was extremely discouraged in my fight against sin and I was ready to throw in the towel.' },
+  { id: 'yolo', type: 'Article', theme: 'For young people', img: 't-young', title: 'You only live once!', path: 'you-only-live-once', excerpt: "We cannot relive our lives, undoing past mistakes, so it is important to move forward, living according to God's will now!" },
+  { id: 'suffering', type: 'Article', theme: 'Questions of faith', img: 'bg-dusk', title: 'Why does God allow suffering?', path: 'why-does-god-allow-suffering', excerpt: "How can a God who is all-loving and all-powerful allow suffering on earth? Can't God step in and create a world where no suffering exists?" },
+  { id: 'temper', type: 'Testimony', theme: 'Disciple life', img: 's-hand', title: 'How I got help to control my bad temper', path: 'how-i-got-help-to-control-my-bad-temper', excerpt: 'If I am a disciple of Christ then I must become like Jesus, and I must treat others the way Jesus would treat them. He treated people with patience and love.' },
+  { id: 'parents', type: 'Article', theme: 'Being a parent', img: 's-meadow', title: '7 tips for Christian parents', path: '7-tips-christian-parents', excerpt: 'Parents must show goodness to each one of their children, and they should pray for them and be patient during periods when they may be a little distant.' },
+  { id: 'power-cross', type: 'Article', theme: 'The cross', img: 'p-bible', title: 'The power of the cross', path: 'the-power-of-the-cross-enough-power-to-put-all-things-in-order', excerpt: 'Paul was in great fear that the cross would lose its power. Read about what this power is and how we can keep it.' },
+  { id: 'obedience-faith', type: 'Article', theme: 'Disciple life', img: 'p-hill', title: 'The obedience to the faith: Faith made active by works', path: 'the-obedience-to-the-faith-faith-made-active-by-works', excerpt: 'Without obedience to the faith, there will be no growth, no progress and no fruit.' },
+  { id: 'cost-disciple', type: 'Article', theme: 'Disciple life', img: 'p-lake', title: 'What does it cost to be a disciple of Jesus?', path: 'what-does-it-cost-to-be-a-disciple-of-jesus', excerpt: 'Jesus says it is possible to come to Him without becoming His disciple. Did you know this applies to most Christians?' }
+];
+
+/* Bible verses the AI may choose from (NKJV text). The AI picks a reference; it never writes Scripture itself. */
+window.AC_VERSES = [
+  { ref: 'Philippians 4:6', theme: 'Anxiety and worry', text: 'Be anxious for nothing, but in everything by prayer and supplication, with thanksgiving, let your requests be made known to God.' },
+  { ref: '1 Peter 5:7', theme: 'Anxiety and worry', text: 'Casting all your care upon Him, for He cares for you.' },
+  { ref: 'Matthew 6:34', theme: 'Anxiety and worry', text: 'Therefore do not worry about tomorrow, for tomorrow will worry about its own things.' },
+  { ref: 'Isaiah 41:10', theme: 'Fear', text: 'Fear not, for I am with you; be not dismayed, for I am your God. I will strengthen you, yes, I will help you.' },
+  { ref: 'Psalm 46:1', theme: 'Hard times', text: 'God is our refuge and strength, a very present help in trouble.' },
+  { ref: 'Psalm 27:1', theme: 'Fear', text: 'The Lord is my light and my salvation; whom shall I fear?' },
+  { ref: '1 Corinthians 10:13', theme: 'Temptation and sin', text: 'God is faithful, who will not allow you to be tempted beyond what you are able, but with the temptation will also make the way of escape.' },
+  { ref: 'Romans 6:14', theme: 'Temptation and sin', text: 'For sin shall not have dominion over you, for you are not under law but under grace.' },
+  { ref: 'James 4:7', theme: 'Temptation and sin', text: 'Therefore submit to God. Resist the devil and he will flee from you.' },
+  { ref: 'Matthew 11:28', theme: 'Relationship with Jesus', text: 'Come to Me, all you who labor and are heavy laden, and I will give you rest.' },
+  { ref: 'Luke 9:23', theme: 'Disciple life', text: 'If anyone desires to come after Me, let him deny himself, and take up his cross daily, and follow Me.' },
+  { ref: 'Psalm 139:14', theme: 'Self-image', text: 'I will praise You, for I am fearfully and wonderfully made; marvelous are Your works.' },
+  { ref: 'Jeremiah 33:3', theme: 'Prayer', text: 'Call to Me, and I will answer you, and show you great and mighty things, which you do not know.' },
+  { ref: 'Hebrews 13:5', theme: 'Loneliness', text: 'For He Himself has said, "I will never leave you nor forsake you."' }
+];
+
+/* Curated "Thought for the day" rotation, used before (or instead of) an AI refresh. */
+window.AC_THOUGHTS = [
+  { theme: 'Anxiety and worry', verse: 'Philippians 4:6', excerpts: ['cast-care', 'bomb-threat'], reflection: 'Worry makes our problems look bigger than God. Bring today\'s cares to Him in prayer, with thanksgiving.' },
+  { theme: 'Temptation and sin', verse: '1 Corinthians 10:13', excerpts: ['victory-meaning', 'guilty-tempted'], reflection: 'Being tempted is not a failure. Every temptation is a chance to win one more battle.' },
+  { theme: 'Loneliness', verse: 'Hebrews 13:5', excerpts: ['loneliness-grip', 'selfless'], reflection: 'Loneliness can be fought in our thoughts. God has promised never to leave us.' },
+  { theme: 'Disciple life', verse: 'Luke 9:23', excerpts: ['cost-disciple', 'temper'], reflection: 'Following Jesus happens in ordinary moments: how we speak, how we wait, how we treat others.' },
+  { theme: 'Self-image', verse: 'Psalm 139:14', excerpts: ['self-esteem', 'looking-down'], reflection: 'You do not have to stay discouraged by what you see in yourself. God is not finished with you.' },
+  { theme: 'Relationship with Jesus', verse: 'Matthew 11:28', excerpts: ['close-jesus', 'master-helping'], reflection: 'Jesus offers more than forgiveness. He is a Master in helping us live differently.' },
+  { theme: 'Hard times', verse: 'Psalm 46:1', excerpts: ['in-gods-hands', 'give-up'], reflection: 'Even when you feel like giving up, God does not give up on you.' }
+];
+
+/* Voice-first topic intros: short scripts read aloud over footage before any text. */
+window.AC_REELS = {
+  'Self-image': { video: 'clouds', lines: ['Do you ever look in the mirror and feel you are not enough?', 'God made you with care, and He sees more in you than you see in yourself.', 'You do not have to stay discouraged by your weaknesses.', 'Let us look at what the Bible says about who you really are.'] },
+  'For young people': { video: 'clouds', lines: ['You only live once. So what do you want your life to be about?', 'Being young and following Jesus is not about missing out.', 'It is about a life that grows better every year.', 'Here are honest stories from people your age.'] },
+  'Anxiety and worry': { video: 'clouds', lines: ['If your mind is racing right now, take a breath.', 'The Bible does not just say "do not worry". It gives a way out.', 'Bring everything to God in prayer, with thanksgiving.', 'And His peace will guard your heart and mind.'] },
+  'Prayer': { video: 'light', lines: ['Prayer is not a performance. It is talking with your Father.', 'He hears the short, honest prayers too.', 'Call to Me, and I will answer you.', 'Let us learn to pray in a way that changes how we live.'] },
+  'Temptation and sin': { video: 'clouds', lines: ['Being tempted does not mean something is wrong with you.', 'It is what you do in the temptation that matters.', 'With God\'s help, you never have to give in.', 'Every temptation is a chance to win.'] },
+  'Disciple life': { video: 'light', lines: ['Jesus did not only call people to believe in Him.', 'He called them to follow Him, every day.', 'That means taking up your cross in the small choices.', 'This is what a disciple life looks like.'] },
+  'The cross': { video: 'light', lines: ['The cross is more than a symbol.', 'It is the power to put to death the sin in our own nature.', 'Paul was afraid the cross would lose its power.', 'Let us find out what that power is, and how to keep it.'] },
+  'Relationship with Jesus': { video: 'light', lines: ['Many people know about Jesus.', 'Fewer know Him as a friend and a helper.', 'He is a Master in helping us live differently.', 'Here is how to come closer to Him.'] }
+};

@@ -63,8 +63,9 @@ svg{flex:none}
 .site-header.solid{background:rgba(255,250,243,.72);color:var(--ink);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
 .site-header.solid.night{background:rgba(12,15,44,.66);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.1)}
 .site-header.hide{transform:translateY(-100%)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.01em;font-size:17px;white-space:nowrap}
-.brand-mark{width:34px;height:34px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:600;letter-spacing:-.015em;font-size:21px;white-space:nowrap}
+.brand-mark{width:auto;height:30px}
+@media (max-width:520px){.brand{font-size:18px;gap:9px}.brand-mark{height:26px}}
 .main-nav{margin-left:auto}
 .main-nav ul{display:flex;gap:4px}
 .main-nav a{display:block;padding:10px 14px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:500;transition:background .25s}

@@ -26,7 +26,7 @@ AI and voice run through the claude.ai artifact runtime (sample, tts, dictation,
 
 ## Production notes
 - `js/content.js` is a 28-item sample of real articles. Production needs the full CMS export, a search index (embeddings) and a server-side AI endpoint.
-- Sister-site excerpts for Thought for the day need that site's content feed.
+- Sister sites (Sanctification.org, Hidden Treasures) are represented by 9 excerpts quoted from their live pages. Production should pull them from each site's feed or API.
 - Reels use an AI voice over stock footage here; production should use real people filmed speaking.
 
 ## Accessibility

@@ -31,7 +31,17 @@ window.AC_CONTENT = [
   { id: 'parents', type: 'Article', theme: 'Being a parent', img: 's-meadow', title: '7 tips for Christian parents', path: '7-tips-christian-parents', excerpt: 'Parents must show goodness to each one of their children, and they should pray for them and be patient during periods when they may be a little distant.' },
   { id: 'power-cross', type: 'Article', theme: 'The cross', img: 'p-bible', title: 'The power of the cross', path: 'the-power-of-the-cross-enough-power-to-put-all-things-in-order', excerpt: 'Paul was in great fear that the cross would lose its power. Read about what this power is and how we can keep it.' },
   { id: 'obedience-faith', type: 'Article', theme: 'Disciple life', img: 'p-hill', title: 'The obedience to the faith: Faith made active by works', path: 'the-obedience-to-the-faith-faith-made-active-by-works', excerpt: 'Without obedience to the faith, there will be no growth, no progress and no fruit.' },
-  { id: 'cost-disciple', type: 'Article', theme: 'Disciple life', img: 'p-lake', title: 'What does it cost to be a disciple of Jesus?', path: 'what-does-it-cost-to-be-a-disciple-of-jesus', excerpt: 'Jesus says it is possible to come to Him without becoming His disciple. Did you know this applies to most Christians?' }
+  { id: 'cost-disciple', type: 'Article', theme: 'Disciple life', img: 'p-lake', title: 'What does it cost to be a disciple of Jesus?', path: 'what-does-it-cost-to-be-a-disciple-of-jesus', excerpt: 'Jesus says it is possible to come to Him without becoming His disciple. Did you know this applies to most Christians?' },
+  /* Sister sites: Sanctification.org and Hidden Treasures (excerpts quoted from the live sites, Dec 2026) */
+  { id: 'sanc-justification', site: 'Sanctification.org', type: 'Article', theme: 'Questions of faith', img: 'p-bible', title: 'Justification', href: 'https://sanctification.org/justification-the-door/justification/', excerpt: 'The Scriptures, especially in Rom. 3, are clear that justification is by faith alone, without us having done anything to merit it.' },
+  { id: 'sanc-sin-grace', site: 'Sanctification.org', type: 'Topic', theme: 'Temptation and sin', img: 's-hand', title: 'Sin and grace', href: 'https://sanctification.org/sin-and-grace/', excerpt: 'I keep doing the thing I hate.' },
+  { id: 'sanc-holy-spirit', site: 'Sanctification.org', type: 'Topic', theme: 'Discouragement', img: 'v-glow', title: 'The Holy Spirit', href: 'https://sanctification.org/holy-spirit/', excerpt: 'Trying harder has stopped working.' },
+  { id: 'sanc-monday', site: 'Sanctification.org', type: 'Topic', theme: 'Disciple life', img: 's-meadow', title: 'The life of a disciple', href: 'https://sanctification.org/life-of-a-disciple/', excerpt: 'I believe it. What do I do on Monday?' },
+  { id: 'sanc-presence', site: 'Sanctification.org', type: 'Article', theme: 'Relationship with Jesus', img: 'p-mist', title: 'The Authors of Sanctification: Mysticism and Pietism', href: 'https://sanctification.org/god-and-humanity/the-authors-of-sanctification-mysticism-and-pietism/', excerpt: 'How can a person establish a living, lasting connection with an almighty God? How can we experience his presence?' },
+  { id: 'sanc-different', site: 'Sanctification.org', type: 'Topic', theme: 'Self-image', img: 's-sun', title: 'Sanctification: The Way', href: 'https://sanctification.org/sanctification-the-way/', excerpt: 'I want to be different, not just forgiven.' },
+  { id: 'ht-yes', site: 'Hidden Treasures', type: 'Article', theme: 'Disciple life', img: 'p-hill', title: 'Yes, Yes and No, No', href: 'https://app.hiddentreasures.org/en/hidden-treasures/2026/10/1-yes-yes-and-no-no', excerpt: 'We have all received grace from God at some point in time to say "Yes" to Jesus, and that "Yes" must never fall silent in our lives.' },
+  { id: 'ht-truth', site: 'Hidden Treasures', type: 'Article', theme: 'Relationship with Jesus', img: 'v-book', title: 'Another Jesus: No Lie Is of the Truth', href: 'https://app.hiddentreasures.org/en/hidden-treasures/2026/11/1-another-jesus-no-lie-is-of-the-truth', excerpt: 'Truth and love operate together, because love rejoices in the truth.' },
+  { id: 'ht-together', site: 'Hidden Treasures', type: 'Article', theme: 'Loneliness', img: 's-dusk', title: 'The Summer Conferences', href: 'https://app.hiddentreasures.org/en/hidden-treasures/2026/8/1-the-summer-conferences', excerpt: 'It is edifying to see how much joy the friends find in coming together for meetings, with hearts that are open to what God wants to say.' },
 ];
 
 /* Bible verses the AI may choose from (NKJV text). The AI picks a reference; it never writes Scripture itself. */
@@ -54,13 +64,13 @@ window.AC_VERSES = [
 
 /* Curated "Thought for the day" rotation, used before (or instead of) an AI refresh. */
 window.AC_THOUGHTS = [
-  { theme: 'Anxiety and worry', verse: 'Philippians 4:6', excerpts: ['cast-care', 'bomb-threat'], reflection: 'Worry makes our problems look bigger than God. Bring today\'s cares to Him in prayer, with thanksgiving.' },
-  { theme: 'Temptation and sin', verse: '1 Corinthians 10:13', excerpts: ['victory-meaning', 'guilty-tempted'], reflection: 'Being tempted is not a failure. Every temptation is a chance to win one more battle.' },
-  { theme: 'Loneliness', verse: 'Hebrews 13:5', excerpts: ['loneliness-grip', 'selfless'], reflection: 'Loneliness can be fought in our thoughts. God has promised never to leave us.' },
-  { theme: 'Disciple life', verse: 'Luke 9:23', excerpts: ['cost-disciple', 'temper'], reflection: 'Following Jesus happens in ordinary moments: how we speak, how we wait, how we treat others.' },
-  { theme: 'Self-image', verse: 'Psalm 139:14', excerpts: ['self-esteem', 'looking-down'], reflection: 'You do not have to stay discouraged by what you see in yourself. God is not finished with you.' },
-  { theme: 'Relationship with Jesus', verse: 'Matthew 11:28', excerpts: ['close-jesus', 'master-helping'], reflection: 'Jesus offers more than forgiveness. He is a Master in helping us live differently.' },
-  { theme: 'Hard times', verse: 'Psalm 46:1', excerpts: ['in-gods-hands', 'give-up'], reflection: 'Even when you feel like giving up, God does not give up on you.' }
+  { theme: 'Anxiety and worry', verse: 'Philippians 4:6', excerpts: ['cast-care', 'bomb-threat', 'sanc-holy-spirit'], reflection: 'Worry makes our problems look bigger than God. Bring today\'s cares to Him in prayer, with thanksgiving.' },
+  { theme: 'Temptation and sin', verse: '1 Corinthians 10:13', excerpts: ['victory-meaning', 'guilty-tempted', 'sanc-sin-grace'], reflection: 'Being tempted is not a failure. Every temptation is a chance to win one more battle.' },
+  { theme: 'Loneliness', verse: 'Hebrews 13:5', excerpts: ['loneliness-grip', 'selfless', 'ht-together'], reflection: 'Loneliness can be fought in our thoughts. God has promised never to leave us.' },
+  { theme: 'Disciple life', verse: 'Luke 9:23', excerpts: ['cost-disciple', 'temper', 'ht-yes'], reflection: 'Following Jesus happens in ordinary moments: how we speak, how we wait, how we treat others.' },
+  { theme: 'Self-image', verse: 'Psalm 139:14', excerpts: ['self-esteem', 'looking-down', 'sanc-different'], reflection: 'You do not have to stay discouraged by what you see in yourself. God is not finished with you.' },
+  { theme: 'Relationship with Jesus', verse: 'Matthew 11:28', excerpts: ['close-jesus', 'master-helping', 'sanc-presence'], reflection: 'Jesus offers more than forgiveness. He is a Master in helping us live differently.' },
+  { theme: 'Hard times', verse: 'Psalm 46:1', excerpts: ['in-gods-hands', 'give-up', 'sanc-monday'], reflection: 'Even when you feel like giving up, God does not give up on you.' }
 ];
 
 /* Voice-first topic intros: short scripts read aloud over footage before any text. */

@@ -9,7 +9,8 @@
   const C = window.AC_CONTENT, V = window.AC_VERSES, BASE = window.AC_BASE;
   const byId = id => C.find(c => c.id === id);
   const verse = ref => V.find(v => v.ref === ref);
-  const url = item => BASE + item.path;
+  const url = item => item.href || BASE + item.path;
+  const src = item => (item.site ? item.site + ' · ' : '') + item.type;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -18,7 +19,7 @@
   const cap = { sample: null, tts: null, dictation: null, downloads: null };
   const ready = Promise.all(Object.keys(cap).map(async k => { cap[k] = await use(k); })).then(() => document.dispatchEvent(new Event('ac:caps')));
 
-  const corpus = C.map(c => `${c.id} | ${c.type} | ${c.theme} | ${c.title} | ${c.excerpt}`).join('\n');
+  const corpus = C.map(c => `${c.id} | ${c.site || 'ActiveChristianity'} | ${c.type} | ${c.theme} | ${c.title} | ${c.excerpt}`).join('\n');
   const verseList = V.map(v => `${v.ref} (${v.theme}): ${v.text}`).join('\n');
 
   /* ---------- voice: Claude voice when available, browser speech otherwise ---------- */
@@ -79,7 +80,7 @@
       const li = el('li');
       li.append(el('q', '', c.excerpt.replace(/^"|"$/g, '')));
       const a = el('a', '', c.title); a.href = url(c);
-      li.append(el('span', 'th-src', c.type + ': '), a);
+      li.append(el('span', 'th-src', src(c) + ': '), a);
       ul.append(li);
     });
     if (note) $('#th-note').textContent = note;
@@ -108,22 +109,22 @@
       if (!cap.sample) throw { code: 'unavailable' };
       const res = await cap.sample.json(
         `You curate the "Thought for the day" for ActiveChristianity, a Christian website about living God's Word and getting victory over sin.
-Pick ONE theme different from "${current.theme}". Choose one Bible verse reference from VERSES and exactly two excerpt ids from CONTENT that fit that theme.
-Write a warm reflection of at most 28 words that connects the verse with the two excerpts. Do not quote Scripture in the reflection and do not add teaching that is not in the excerpts.
-Return JSON only: {"theme": string, "verse": exact reference from VERSES, "excerpts": [id, id], "reflection": string}
+Pick ONE theme different from "${current.theme}". Choose one Bible verse reference from VERSES and three excerpt ids from CONTENT that fit that theme: two from ActiveChristianity and one from a sister site (Sanctification.org or Hidden Treasures).
+Write a warm reflection of at most 28 words that connects the verse with the excerpts. Do not quote Scripture in the reflection and do not add teaching that is not in the excerpts.
+Return JSON only: {"theme": string, "verse": exact reference from VERSES, "excerpts": [id, id, id], "reflection": string}
 
 VERSES:
 ${verseList}
 
-CONTENT (id | type | theme | title | excerpt):
+CONTENT (id | site | type | theme | title | excerpt):
 ${corpus}`, { modelTier: 'quick', cache: false });
       const ok = res && verse(res.verse) && Array.isArray(res.excerpts) && res.excerpts.filter(byId).length >= 1 && typeof res.reflection === 'string';
       if (!ok) throw { code: 'bad_output' };
-      renderThought({ theme: String(res.theme).slice(0, 40), verse: res.verse, excerpts: res.excerpts.filter(byId).slice(0, 2), reflection: res.reflection.slice(0, 220) }, 'AI-curated from ActiveChristianity articles, just now');
+      renderThought({ theme: String(res.theme).slice(0, 40), verse: res.verse, excerpts: res.excerpts.filter(byId).slice(0, 3), reflection: res.reflection.slice(0, 220) }, 'AI-curated just now from ActiveChristianity, Sanctification.org and Hidden Treasures');
     } catch (e) {
       if (e?.code === 'not_granted') newBtn.hidden = true;
       tIndex = (tIndex + 1) % T.length;
-      renderThought(T[tIndex], 'Curated from ActiveChristianity articles');
+      renderThought(T[tIndex], 'Curated from ActiveChristianity and sister sites');
     } finally { newBtn.disabled = false; box.setAttribute('aria-busy', 'false'); }
   });
   document.addEventListener('ac:caps', () => { newBtn.hidden = false; if (cap.sample) newBtn.lastChild.textContent = 'New thought'; });
@@ -177,7 +178,7 @@ ${corpus}`, { modelTier: 'quick', cache: false });
       const a = el('a'); a.href = url(c);
       const img = el('img'); img.src = `assets/img/${c.img}.webp`; img.alt = ''; img.loading = 'lazy';
       const body = el('div');
-      body.append(el('span', 'nr-type', c.type), el('strong', '', c.title), el('p', '', why || c.excerpt));
+      body.append(el('span', 'nr-type', src(c)), el('strong', '', c.title), el('p', '', why || c.excerpt));
       a.append(img, body); li.append(a); ul.append(li);
     });
     results.append(ul);
@@ -208,7 +209,7 @@ Return JSON only: {"intro": string, "verse": reference, "picks": [{"id": id, "wh
 VERSES:
 ${verseList}
 
-CONTENT (id | type | theme | title | excerpt):
+CONTENT (id | site | type | theme | title | excerpt):
 ${corpus}`, { modelTier: 'quick' });
       const picks = Array.isArray(res?.picks) ? res.picks.filter(p => byId(p?.id)).slice(0, 4).map(p => ({ id: p.id, why: String(p.why || '').slice(0, 160) })) : [];
       if (!picks.length) throw { code: 'bad_output' };
@@ -462,13 +463,13 @@ ${corpus}`, { modelTier: 'quick' });
   const history = [];
   const PREAMBLE = `You are the assistant on ActiveChristianity.org, a Christian website whose message is that through faith, the Holy Spirit and obedience to God's Word, a Christian can get victory over sin and live a life of growth, peace and joy.
 Rules:
-- Answer from the CONTENT below and well-known Bible passages. Keep to ActiveChristianity's message; do not take sides in denominational debates.
+- Answer from the CONTENT below (ActiveChristianity and its sister sites Sanctification.org and Hidden Treasures) and well-known Bible passages. Keep to ActiveChristianity's message; do not take sides in denominational debates.
 - Be warm, clear and practical. Under 140 words. Short paragraphs, no headings, no markdown.
 - After a sentence that draws on an item, cite it as [id] using ids from CONTENT. Never invent ids, titles or quotes.
 - If the question is outside Christian life and faith (medical, legal, financial, political), say kindly that you can't help with that here.
 - If someone mentions self-harm, abuse or crisis, first urge them to contact a trusted person or local emergency services right now.
 
-CONTENT (id | type | theme | title | excerpt):
+CONTENT (id | site | type | theme | title | excerpt):
 ${corpus}`;
 
   function openAssistant(q) {
@@ -496,9 +497,9 @@ ${corpus}`;
       box.append(p);
     });
     if (final && used.length) {
-      const src = el('ol', 'as-sources');
-      used.forEach(c => { const li = el('li'); const a = el('a', '', c.title); a.href = url(c); li.append(el('span', '', c.type + ' · '), a); src.append(li); });
-      box.append(src);
+      const srcList = el('ol', 'as-sources');
+      used.forEach(c => { const li = el('li'); const a = el('a', '', c.title); a.href = url(c); li.append(el('span', '', src(c) + ' · '), a); srcList.append(li); });
+      box.append(srcList);
     }
   };
   const addMsg = (who, text) => { const m = el('div', 'as-msg ' + who); if (text) m.append(el('p', '', text)); log.append(m); log.scrollTop = log.scrollHeight; return m; };
@@ -533,7 +534,7 @@ ${corpus}`;
         : 'The live assistant is not available in this view. In the full site it answers from all our articles. These may help:'));
       const ol = el('ol', 'as-sources');
       (m.picks.length ? m.picks : [{ id: 'master-helping' }, { id: 'victory-meaning' }]).slice(0, 3).forEach(p => {
-        const c = byId(p.id); const li = el('li'); const a = el('a', '', c.title); a.href = url(c); li.append(el('span', '', c.type + ' · '), a); ol.append(li);
+        const c = byId(p.id); const li = el('li'); const a = el('a', '', c.title); a.href = url(c); li.append(el('span', '', src(c) + ' · '), a); ol.append(li);
       });
       box.append(ol);
     } finally {

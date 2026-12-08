@@ -2,17 +2,20 @@
 
 Static prototype of a redesigned activechristianity.org homepage. Direction: Sky: Children of the Light, heavenly light and gradients, White Desert style scroll storytelling.
 
-## Concept
-The homepage is one day in the sky. As you scroll, the fixed sky gradient moves from dawn (hero) through morning, daylight and golden hour to sunset, dusk and a starlit night (footer).
+## Design
+Rebuilt to follow Aaron's editorial direction for ActiveChristianity: warm paper background, Newsreader headings with Inter body text, amber accent from the logo, calm content cards and one dark band for video. Thumbnails in `assets/ac` were cropped from his prototype's screenshots (1x resolution; production uses the CMS originals).
 
 ## Sections
-1. Hero: cloud-flight film, title and the Thought for the day widget. On scroll the camera "flies up into the light".
-2. About statement (words light up as you read) and live content counters.
+1. Hero: logo cross, title, search, and the Thought for the day widget.
+2. Featured: lead "Listen" story plus three cards.
 3. "What are you going through?" AI search by problem.
-4. Themes rail: each theme opens a voice-first reel before any text.
-5. Light film: John 8:12 video opens from a card to full screen.
-6. "One message, four ways": read, listen, watch, or follow a 5-day plan.
-7. Featured reading, Testimonies, Watch and listen, Wallpapers, Newsletter, footer.
+4. New here? Start with these.
+5. Watch (dark band).
+6. Themes rail: each theme opens a voice-first reel.
+7. One message, four ways: read, listen, watch, or follow a 5-day plan.
+8. Listen: playlists rail.
+9. Verse of the day with wallpaper and share card.
+10. Latest, Explore by format, mission statement, footer.
 
 ## Practical features (js/features.js)
 - Thought for the day: rotates daily from curated sets (verse + two excerpts + reflection). "New thought" asks AI to curate a new one, choosing only from listed verses and content ids. Listen and Share.
@@ -38,5 +41,4 @@ Any static server, e.g. `python3 -m http.server` inside `site/`.
 ## Assets
 - Videos: client-supplied (`assets/video`), re-encoded for web.
 - Photos: Unsplash (free licence), placeholders for the client's own imagery.
-- Libraries: GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.13 (vendored in `assets/vendor`).
-- Fonts: Cormorant + Manrope (Google Fonts).
+- Fonts: Newsreader + Inter (Google Fonts).

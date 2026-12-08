@@ -411,28 +411,35 @@ ${corpus}`, { modelTier: 'quick' });
     words.forEach(w => { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
     if (line) lines.push(line); return lines;
   };
+  const rr = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); ctx.fill(); };
   const drawCard = async d => {
-    try { await document.fonts.load('500 64px Cormorant'); await document.fonts.load('600 30px Manrope'); } catch (e) {}
+    try { await document.fonts.load('italic 400 64px Newsreader'); await document.fonts.load('500 30px Inter'); } catch (e) {}
     const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
     const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#f6b18a'); g.addColorStop(.45, '#fde2c8'); g.addColorStop(1, '#fff6ec');
+    g.addColorStop(0, '#f4ede2'); g.addColorStop(1, '#fbf8f3');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    const sun = ctx.createRadialGradient(W / 2, H * .3, 0, W / 2, H * .3, W * .7);
-    sun.addColorStop(0, 'rgba(255,247,225,.95)'); sun.addColorStop(.35, 'rgba(255,220,160,.45)'); sun.addColorStop(1, 'rgba(255,220,160,0)');
-    ctx.fillStyle = sun; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#8a5200'; ctx.font = '600 30px Manrope, sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(d.label || 'Verse', W / 2, 190);
-    ctx.fillStyle = '#1b2150';
-    let size = 76; ctx.font = `500 ${size}px Cormorant, Georgia, serif`;
-    let lines = wrap(ctx, `"${d.text}"`, W - 200);
-    while (lines.length > 8 && size > 48) { size -= 6; ctx.font = `500 ${size}px Cormorant, Georgia, serif`; lines = wrap(ctx, `"${d.text}"`, W - 200); }
-    const lh = size * 1.18, top = H / 2 - (lines.length * lh) / 2 + size * .4;
+    const glow = ctx.createRadialGradient(W * .85, 0, 0, W * .85, 0, W * .9);
+    glow.addColorStop(0, 'rgba(251,231,194,.9)'); glow.addColorStop(1, 'rgba(251,231,194,0)');
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    // the ActiveChristianity cross, from the logo grid (26 x 39 units)
+    ctx.save(); ctx.translate(W / 2 - 26 * 1.6, 120); ctx.scale(3.2, 3.2); ctx.fillStyle = '#ffae0c';
+    rr(ctx, 9, 0, 8, 8, 3); rr(ctx, 18, 9, 8, 8, 3); rr(ctx, 9, 31, 8, 8, 3); rr(ctx, 0, 9, 17, 8, 3); rr(ctx, 9, 9, 8, 21, 3);
+    ctx.restore();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#a8670a'; ctx.font = '600 26px Inter, sans-serif';
+    ctx.fillText((d.label || 'Verse').toUpperCase().split('').join(String.fromCharCode(8202)), W / 2, 330);
+    ctx.fillStyle = '#24201b';
+    let size = 72; ctx.font = `italic 400 ${size}px Newsreader, Georgia, serif`;
+    let lines = wrap(ctx, d.text, W - 200);
+    while (lines.length > 8 && size > 46) { size -= 6; ctx.font = `italic 400 ${size}px Newsreader, Georgia, serif`; lines = wrap(ctx, d.text, W - 200); }
+    const lh = size * 1.25, top = H / 2 - (lines.length * lh) / 2 + size * .5;
     lines.forEach((l, i) => ctx.fillText(l, W / 2, top + i * lh));
-    ctx.font = '600 34px Manrope, sans-serif'; ctx.fillStyle = '#8a5200';
-    ctx.fillText(d.ref, W / 2, top + lines.length * lh + 40);
-    ctx.font = '600 28px Manrope, sans-serif'; ctx.fillStyle = 'rgba(27,33,80,.7)';
+    ctx.font = '500 32px Inter, sans-serif'; ctx.fillStyle = '#5f574d';
+    ctx.fillText(d.ref, W / 2, top + lines.length * lh + 36);
+    ctx.font = '500 26px Inter, sans-serif'; ctx.fillStyle = '#8a8177';
     ctx.fillText('activechristianity.org', W / 2, H - 90);
   };
+  window.acShare = d => openShare(d);
   function openShare(d) {
     shareData = d; smsg.textContent = '';
     const text = `"${d.text}" ${d.ref}`;

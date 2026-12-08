@@ -3,232 +3,226 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
-<title>ActiveChristianity Redesign</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 196 253'><g fill='%23f8a800'><rect x='70' y='0' width='56' height='56' rx='20'/><rect x='0' y='62' width='126' height='56' rx='20'/><rect x='70' y='62' width='56' height='133' rx='20'/><rect x='134' y='62' width='62' height='56' rx='20'/><rect x='70' y='201' width='56' height='52' rx='20'/></g></svg>">
-<meta name="description" content="Helping you live God's Word. Life-changing resources for those seeking something more.">
-<meta name="theme-color" content="#f6c36a">
+<title>ActiveChristianity</title>
+<meta name="description" content="Life-changing resources for those seeking for something more.">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 39'><g fill='%23ffae0c'><path d='M9 3C9 1.34315 10.3431 0 12 0H14C15.6569 0 17 1.34315 17 3V5C17 6.65685 15.6569 8 14 8H12C10.3431 8 9 6.65685 9 5V3Z'/><path d='M18 12C18 10.3431 19.3431 9 21 9H23C24.6569 9 26 10.3431 26 12V14C26 15.6569 24.6569 17 23 17H21C19.3431 17 18 15.6569 18 14V12Z'/><path d='M9 34C9 32.3431 10.3431 31 12 31H14C15.6569 31 17 32.3431 17 34V36C17 37.6569 15.6569 39 14 39H12C10.3431 39 9 37.6569 9 36V34Z'/><path d='M0 14V12C0 10.3431 1.34315 9 3 9H14C15.6569 9 17 10.3431 17 12V27C17 28.6569 15.6569 30 14 30H12C10.3431 30 9 28.6569 9 27V17H3C1.34315 17 0 15.6569 0 14Z'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/features.css">
-<link rel="preload" as="video" href="assets/video/clouds.mp4" type="video/mp4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Living sky: the page background moves from dawn to night as you scroll -->
-<div class="sky" aria-hidden="true"><div class="sky-sun"></div></div>
-<div class="stars" aria-hidden="true"></div>
-<canvas class="motes" aria-hidden="true"></canvas>
-<div class="cursor-light" aria-hidden="true"></div>
-
-<header class="site-header" id="top">
-  <div class="header-inner">
-    <a class="brand" href="#top" aria-label="ActiveChristianity home">
-      <svg class="brand-mark" viewBox="0 0 196 253" aria-hidden="true"><g fill="#f8a800"><rect x="70" y="0" width="56" height="56" rx="20"/><rect x="0" y="62" width="126" height="56" rx="20"/><rect x="70" y="62" width="56" height="133" rx="20"/><rect x="134" y="62" width="62" height="56" rx="20"/><rect x="70" y="201" width="56" height="52" rx="20"/></g></svg>
-      <span>ActiveChristianity</span>
-    </a>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="ActiveChristianity home"><svg class="logo" viewBox="0 0 314 39" role="img" aria-label="ActiveChristianity"><g fill="#ffae0c"><path d="M9 3C9 1.34315 10.3431 0 12 0H14C15.6569 0 17 1.34315 17 3V5C17 6.65685 15.6569 8 14 8H12C10.3431 8 9 6.65685 9 5V3Z"/><path d="M18 12C18 10.3431 19.3431 9 21 9H23C24.6569 9 26 10.3431 26 12V14C26 15.6569 24.6569 17 23 17H21C19.3431 17 18 15.6569 18 14V12Z"/><path d="M9 34C9 32.3431 10.3431 31 12 31H14C15.6569 31 17 32.3431 17 34V36C17 37.6569 15.6569 39 14 39H12C10.3431 39 9 37.6569 9 36V34Z"/><path d="M0 14V12C0 10.3431 1.34315 9 3 9H14C15.6569 9 17 10.3431 17 12V27C17 28.6569 15.6569 30 14 30H12C10.3431 30 9 28.6569 9 27V17H3C1.34315 17 0 15.6569 0 14Z"/></g><path fill="currentColor" d="M55.578 31H59.08L50.444 6.996H46.908L38.272 31H41.74L44.12 24.098H53.164L55.578 31ZM48.71 10.294C48.71 10.294 49.22 12.47 49.628 13.694L52.28 21.31H45.004L47.69 13.694C48.098 12.47 48.642 10.294 48.642 10.294H48.71ZM60.7096 22.398C60.7096 27.566 64.5176 31.408 69.9236 31.408C74.4116 31.408 76.7916 28.654 76.7916 28.654L75.4656 26.24C75.4656 26.24 73.3576 28.552 70.1616 28.552C66.5916 28.552 64.0756 25.866 64.0756 22.364C64.0756 18.828 66.5916 16.244 70.0596 16.244C72.9836 16.244 74.8196 18.216 74.8196 18.216L76.3836 15.904C76.3836 15.904 74.2416 13.388 69.9236 13.388C64.5176 13.388 60.7096 17.298 60.7096 22.398ZM81.2414 24.71C81.2414 30.456 85.6274 31.136 87.8374 31.136C88.5174 31.136 88.9934 31.068 88.9934 31.068V28.144C88.9934 28.144 88.6874 28.212 88.2114 28.212C86.9534 28.212 84.5394 27.77 84.5394 24.336V16.686H88.6874V14.034H84.5394V9.07H81.3434V14.034H78.9974V16.686H81.2414V24.71ZM92.6789 10.362H96.0109V6.996H92.6789V10.362ZM92.7129 31H96.0109V13.796H92.7129V31ZM105.26 31H109.068L115.426 13.796H111.958L107.776 25.424C107.436 26.376 107.198 27.77 107.164 27.77H107.096C107.062 27.77 106.858 26.376 106.518 25.424L102.336 13.796H98.8337L105.26 31ZM117.056 22.398C117.056 27.498 120.762 31.408 126.168 31.408C130.282 31.408 132.832 28.96 132.832 28.96L131.472 26.546C131.472 26.546 129.33 28.552 126.372 28.552C123.312 28.552 120.626 26.648 120.456 22.874H133.002C133.002 22.874 133.104 21.888 133.104 21.446C133.104 16.992 130.52 13.388 125.658 13.388C120.762 13.388 117.056 16.924 117.056 22.398ZM120.558 20.392C121.034 17.57 123.074 16.006 125.59 16.006C127.8 16.006 129.636 17.434 129.738 20.392H120.558ZM136.153 18.862C136.153 25.9 141.219 31.408 148.427 31.408C154.445 31.408 157.743 27.6 157.743 27.6L155.941 25.186C155.941 25.186 153.051 28.314 148.529 28.314C143.191 28.314 139.621 23.962 139.621 18.828C139.621 13.728 143.123 9.648 148.495 9.648C152.643 9.648 155.431 12.266 155.431 12.266L157.097 9.75C157.097 9.75 154.139 6.588 148.359 6.588C141.389 6.588 136.153 11.892 136.153 18.862ZM161.643 31H164.941V22.942C164.941 22.126 165.009 21.344 165.213 20.664C165.927 18.182 168.069 16.414 170.653 16.414C173.407 16.414 173.917 18.318 173.917 20.732V31H177.215V19.984C177.215 15.598 175.345 13.388 171.299 13.388C167.865 13.388 165.689 15.564 164.941 17.23H164.873C164.873 17.23 164.941 16.618 164.941 15.802V6.996H161.643V31ZM182.129 31H185.427V23.962C185.427 22.908 185.529 21.854 185.835 20.868C186.617 18.318 188.555 16.822 190.663 16.822C191.173 16.822 191.615 16.924 191.615 16.924V13.66C191.615 13.66 191.207 13.592 190.765 13.592C188.113 13.592 186.107 15.564 185.325 18.08H185.257C185.257 18.08 185.325 17.502 185.325 16.788V13.796H182.129V31ZM194.845 10.362H198.177V6.996H194.845V10.362ZM194.879 31H198.177V13.796H194.879V31ZM201.952 28.892C201.952 28.892 204.264 31.408 208.48 31.408C212.254 31.408 214.702 29.266 214.702 26.41C214.702 20.766 205.862 21.446 205.862 18.352C205.862 16.856 207.256 16.244 208.684 16.244C211.404 16.244 212.934 17.774 212.934 17.774L214.26 15.292C214.26 15.292 212.492 13.388 208.718 13.388C205.284 13.388 202.496 15.156 202.496 18.284C202.496 23.894 211.336 23.248 211.336 26.41C211.336 27.804 209.908 28.552 208.48 28.552C205.488 28.552 203.55 26.546 203.55 26.546L201.952 28.892ZM219.3 24.71C219.3 30.456 223.686 31.136 225.896 31.136C226.576 31.136 227.052 31.068 227.052 31.068V28.144C227.052 28.144 226.746 28.212 226.27 28.212C225.012 28.212 222.598 27.77 222.598 24.336V16.686H226.746V14.034H222.598V9.07H219.402V14.034H217.056V16.686H219.3V24.71ZM230.738 10.362H234.07V6.996H230.738V10.362ZM230.772 31H234.07V13.796H230.772V31ZM237.844 26.172C237.844 29.606 240.734 31.408 243.692 31.408C247.806 31.408 249.2 28.008 249.2 28.008H249.268C249.268 28.008 249.2 28.586 249.2 29.368V31H252.26V20.12C252.26 15.768 249.812 13.388 245.46 13.388C241.516 13.388 239.034 15.428 239.034 15.428L240.394 17.842C240.394 17.842 242.536 16.176 245.188 16.176C247.364 16.176 248.962 17.128 248.962 19.95V20.256H248.214C245.324 20.256 237.844 20.494 237.844 26.172ZM241.176 26.002C241.176 22.908 245.664 22.738 248.146 22.738H248.996V23.282C248.996 25.832 247.194 28.756 244.406 28.756C242.264 28.756 241.176 27.396 241.176 26.002ZM257.201 31H260.499V22.942C260.499 22.092 260.567 21.31 260.771 20.63C261.485 18.148 263.593 16.414 266.211 16.414C268.965 16.414 269.475 18.318 269.475 20.732V31H272.773V19.984C272.773 15.598 270.903 13.388 266.857 13.388C263.117 13.388 261.077 15.836 260.397 17.332H260.329C260.329 17.332 260.397 16.754 260.397 16.074V13.796H257.201V31ZM277.654 10.362H280.986V6.996H277.654V10.362ZM277.688 31H280.986V13.796H277.688V31ZM286.868 24.71C286.868 30.456 291.254 31.136 293.464 31.136C294.144 31.136 294.62 31.068 294.62 31.068V28.144C294.62 28.144 294.314 28.212 293.838 28.212C292.58 28.212 290.166 27.77 290.166 24.336V16.686H294.314V14.034H290.166V9.07H286.97V14.034H284.624V16.686H286.868V24.71ZM295.926 37.086C295.926 37.086 297.32 38.14 299.258 38.14C301.672 38.14 303.78 36.746 304.834 34.094L312.892 13.796H309.322L305.14 25.084C304.834 25.968 304.562 27.124 304.562 27.124H304.494C304.494 27.124 304.188 25.934 303.848 25.05L299.53 13.796H295.824L303.032 30.796L302.182 32.768C301.536 34.332 300.414 35.284 299.088 35.284C298.034 35.284 297.082 34.57 297.082 34.57L295.926 37.086Z"/></svg></a>
     <nav class="main-nav" aria-label="Main">
-      <ul>
-        <li><a href="#explore">Explore</a></li>
-        <li><a href="#themes">Themes</a></li>
-        <li><a href="#formats">Plans</a></li>
-        <li><a href="#watch">Watch &amp; listen</a></li>
-        <li><a href="#testimonies">Testimonies</a></li>
-      </ul>
+      <a href="#themes">Themes</a>
+      <a href="#listen">Playlists</a>
+      <a href="#watch">Videos</a>
+      <a href="#explore">Explore</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn ask-open" type="button" aria-haspopup="dialog" aria-controls="assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span class="label">Ask</span></button>
-      <button class="icon-btn search-open" type="button" aria-haspopup="dialog" aria-controls="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span class="label">Search</span><kbd>⌘K</kbd>
-      </button>
-      <button class="lang" type="button" aria-label="Language: English">EN</button>
-      <button class="icon-btn menu-open" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Open menu">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-      </button>
+      <button type="button" class="ask-open" aria-haspopup="dialog" aria-controls="assistant"><svg class="i-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span>Ask</span></button>
+      <button type="button" class="icon-btn search-open" aria-haspopup="dialog" aria-controls="search" aria-label="Search"><svg class="i-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button>
+      <button type="button" class="icon-btn menu-open" aria-haspopup="dialog" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
 </header>
 
 <main id="main">
+  <!-- HERO + THOUGHT FOR THE DAY -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-in">
+      <svg class="mark" viewBox="0 0 26 39" aria-hidden="true"><g fill="#ffae0c"><path d="M9 3C9 1.34315 10.3431 0 12 0H14C15.6569 0 17 1.34315 17 3V5C17 6.65685 15.6569 8 14 8H12C10.3431 8 9 6.65685 9 5V3Z"/><path d="M18 12C18 10.3431 19.3431 9 21 9H23C24.6569 9 26 10.3431 26 12V14C26 15.6569 24.6569 17 23 17H21C19.3431 17 18 15.6569 18 14V12Z"/><path d="M9 34C9 32.3431 10.3431 31 12 31H14C15.6569 31 17 32.3431 17 34V36C17 37.6569 15.6569 39 14 39H12C10.3431 39 9 37.6569 9 36V34Z"/><path d="M0 14V12C0 10.3431 1.34315 9 3 9H14C15.6569 9 17 10.3431 17 12V27C17 28.6569 15.6569 30 14 30H12C10.3431 30 9 28.6569 9 27V17H3C1.34315 17 0 15.6569 0 14Z"/></g></svg>
+      <h1 id="hero-title">Helping you<br>live God's Word</h1>
+      <p class="hero-sub">Life-changing resources for those seeking for something more</p>
+      <form class="hero-search" id="hero-search" role="search">
+        <label class="sr-only" for="hero-q">Search articles, songs and videos</label>
+        <svg class="i-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        <input id="hero-q" type="search" placeholder="Search articles, songs and videos" autocomplete="off">
+        <button type="submit" class="btn btn-dark btn-sm">Search</button>
+      </form>
+    </div>
 
-  <!-- HERO · dawn -->
-  <section class="hero" data-sky="dawn" aria-labelledby="hero-title">
-    <div class="hero-media">
-      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/img/clouds-poster.jpg">
-        <source src="assets/video/clouds.mp4" type="video/mp4">
-      </video>
-      <div class="hero-veil"></div>
-      <div class="hero-bloom"></div>
-    </div>
-    <div class="hero-content band">
-      <p class="hero-kicker reveal-up">Life-changing resources for those seeking something more</p>
-      <h1 id="hero-title" class="hero-title"><span class="line"><span>Helping you live</span></span><span class="line"><span>God's Word</span></span></h1>
-      <div class="hero-ctas reveal-up">
-        <a class="btn btn-light" href="#explore">Start exploring</a>
-        <a class="btn btn-ghost" href="#finder">Find words for today</a>
+    <aside class="thought reveal" id="thought" aria-labelledby="thought-h" aria-busy="false">
+      <div class="th-side">
+        <span class="th-sun" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow" id="thought-h">Thought for the day</p>
+          <p class="th-date" id="th-date"></p>
+        </div>
+        <p class="th-theme" id="th-theme">Anxiety and worry</p>
       </div>
-    </div>
-    <aside class="thought glass reveal-up" id="thought" aria-labelledby="thought-h" aria-busy="false">
-      <div class="th-top">
-        <p class="th-label" id="thought-h"><span class="th-sun" aria-hidden="true"></span>Thought for the day</p>
-        <p class="th-date" id="th-date"></p>
+      <div class="th-main">
+        <blockquote class="th-verse"><p id="th-verse">"Be anxious for nothing, but in everything by prayer and supplication, with thanksgiving, let your requests be made known to God."</p></blockquote>
+        <p class="th-ref" id="th-ref">Philippians 4:6</p>
+        <p class="th-reflection" id="th-reflection">Worry makes our problems look bigger than God. Bring today's cares to Him in prayer, with thanksgiving.</p>
+        <details class="th-more">
+          <summary>From our articles and sister sites</summary>
+          <ul class="th-excerpts" id="th-excerpts"></ul>
+        </details>
       </div>
-      <p class="th-theme" id="th-theme">Anxiety and worry</p>
-      <blockquote class="th-verse"><p id="th-verse">"Be anxious for nothing, but in everything by prayer and supplication, with thanksgiving, let your requests be made known to God."</p></blockquote>
-      <p class="th-ref" id="th-ref">Philippians 4:6</p>
-      <p class="th-reflection" id="th-reflection">Worry makes our problems look bigger than God. Bring today's cares to Him in prayer, with thanksgiving.</p>
-      <details class="th-more">
-        <summary>From our articles and sister sites</summary>
-        <ul class="th-excerpts" id="th-excerpts"></ul>
-      </details>
       <div class="th-actions">
         <button type="button" class="pill-btn" id="th-listen" aria-label="Listen to today's thought"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>Listen</button>
         <button type="button" class="pill-btn" id="th-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg>Share</button>
-        <button type="button" class="pill-btn ai" id="th-new" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>New thought</button>
+        <button type="button" class="pill-btn ai" id="th-new" hidden><svg class="i-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>New thought</button>
+        <p class="th-note" id="th-note">Curated from ActiveChristianity and sister sites</p>
       </div>
-      <p class="th-note" id="th-note">Curated from ActiveChristianity and sister sites</p>
     </aside>
-    <button class="media-toggle hero-toggle" type="button" aria-pressed="false" aria-label="Pause background video">
-      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
-      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
-    </button>
-    <a class="scroll-cue" href="#explore" aria-label="Scroll to content"><span></span></a>
-    <img class="mist mist-hero" src="assets/img/cloud-band.webp" alt="" aria-hidden="true">
   </section>
 
-  <!-- ABOUT + STATS · dawn to morning -->
-  <section class="intro band" id="explore" data-sky="dawn" aria-labelledby="intro-title">
+  <!-- FEATURED -->
+  <section class="featured" aria-label="Featured">
     <div class="wrap">
-      <h2 id="intro-title" class="sr-only">About ActiveChristianity</h2>
-      <p class="statement" data-split>ActiveChristianity shows how God's Word challenges and empowers followers of Jesus to live fully according to God's will, so that we no longer need to fall into sin, but can live a life of victory over sin.</p>
-      <a class="text-link" href="#">Learn more about us <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <article class="lead-card reveal">
+        <a class="thumb" href="https://activechristianity.org/the-power-of-the-cross-enough-power-to-put-all-things-in-order"><img src="assets/ac/f-cross.webp" alt="" width="540" height="358"><span class="dur">5:07</span></a>
+        <div class="lead-body">
+          <button type="button" class="play-btn" data-reel="The cross" aria-label="Play a 30 second spoken intro: The power of the cross"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+          <p class="meta"><span class="kind">Listen</span>5 min listen</p>
+          <h2><a href="https://activechristianity.org/the-power-of-the-cross-enough-power-to-put-all-things-in-order">The power of the cross</a></h2>
+          <p class="desc">Paul was in great fear that the cross would lose its power. Read about what this power is and how we can keep it.</p>
+        </div>
+      </article>
+      <div class="grid-3">
+        <article class="card reveal">
+          <a class="thumb" href="https://activechristianity.org/the-obedience-to-the-faith-faith-made-active-by-works"><img src="assets/ac/f-0.webp" alt="" loading="lazy"></a>
+          <p class="meta"><span class="kind">Read</span>4 min read</p>
+          <h3><a href="https://activechristianity.org/the-obedience-to-the-faith-faith-made-active-by-works">The obedience to the faith: Faith made active by works</a></h3>
+          <p class="desc">Without obedience to the faith, there will be no growth, no progress and no fruit.</p>
+        </article>
+        <article class="card reveal">
+          <a class="thumb" href="https://activechristianity.org/a-master-in-helping"><img src="assets/ac/f-1.webp" alt="" loading="lazy"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dur">4:41</span></a>
+          <p class="meta"><span class="kind">Listen</span>5 min listen</p>
+          <h3><a href="https://activechristianity.org/a-master-in-helping">A Master in helping!</a></h3>
+          <p class="desc">The Bible speaks about overcoming sin. Many people count on Jesus for forgiving their sin, but how about victory over sin?</p>
+        </article>
+        <article class="card reveal">
+          <a class="thumb" href="https://activechristianity.org/what-does-it-cost-to-be-a-disciple-of-jesus"><img src="assets/ac/f-2.webp" alt="" loading="lazy"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dur">5:31</span></a>
+          <p class="meta"><span class="kind">Listen</span>6 min listen</p>
+          <h3><a href="https://activechristianity.org/what-does-it-cost-to-be-a-disciple-of-jesus">What does it cost to be a disciple of Jesus?</a></h3>
+          <p class="desc">Jesus says it is possible to come to Him without becoming His disciple. Did you know this applies to most Christians?</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-      <ul class="stats" aria-label="What you can explore">
-        <li><a href="#themes"><strong data-count="25">25</strong><span>Theme pages</span></a></li>
-        <li><a href="#featured"><strong data-count="1198">1198</strong><span>Posts</span></a></li>
-        <li><a href="#testimonies"><strong data-count="226">226</strong><span>Testimonies</span></a></li>
-        <li><a href="#watch"><strong data-count="33">33</strong><span>Playlists</span></a></li>
-        <li><a href="#watch"><strong data-count="120">120</strong><span>Videos</span></a></li>
-        <li><a href="#wallpapers"><strong data-count="361">361</strong><span>Wallpapers</span></a></li>
+  <!-- AI SEARCH BY PROBLEM -->
+  <section class="finder" id="finder" aria-labelledby="finder-title">
+    <div class="wrap">
+      <div class="panel finder-grid reveal">
+        <div class="finder-intro">
+          <p class="eyebrow">Find help</p>
+          <h2 id="finder-title" class="h2">What are you going through?</h2>
+          <p class="lede">Describe it in your own words. We will suggest articles, testimonies and a verse that speak to it.</p>
+          <form class="ask-form" id="need-form" role="search">
+            <label class="sr-only" for="need-input">Describe what you are struggling with</label>
+            <textarea id="need-input" rows="3" placeholder="For example: I keep losing my temper with my kids and feel like a failure"></textarea>
+            <div class="ask-row">
+              <button type="button" class="mic-btn" id="need-mic" hidden aria-pressed="false" aria-label="Speak instead of typing"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+              <button type="submit" class="btn btn-dark">Find help</button>
+            </div>
+          </form>
+          <div class="chips" role="group" aria-label="Or start from an example">
+            <button type="button" class="chip" data-q="I feel anxious about the future and can't sleep">Anxious about the future</button>
+            <button type="button" class="chip" data-q="I keep falling into the same sin and feel like giving up">Same sin again</button>
+            <button type="button" class="chip" data-q="I feel lonely, even around people">Lonely</button>
+            <button type="button" class="chip" data-q="I don't feel good enough">Not good enough</button>
+            <button type="button" class="chip" data-q="I lose my temper with my family">Losing my temper</button>
+            <button type="button" class="chip" data-q="Why does God allow suffering?">Why suffering?</button>
+          </div>
+        </div>
+        <div class="need-results" id="need-results" aria-live="polite" aria-busy="false">
+          <p class="nr-empty">Your suggestions will appear here: the best articles, testimonies and podcasts for what you are facing, with a verse to hold on to.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- START HERE -->
+  <section class="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="panel panel-glow reveal">
+        <p class="eyebrow">Start here</p>
+        <h2 id="start-title" class="h2">New here? Start with these</h2>
+        <ol class="start-list">
+          <li><a href="https://activechristianity.org/about-us"><span class="num">1</span><strong>Who we are</strong><span>What ActiveChristianity is about, and why we believe a life of victory over sin is possible.</span><i aria-hidden="true">&rarr;</i></a></li>
+          <li><a href="https://activechristianity.org/theme/the-words-of-jesus"><span class="num">2</span><strong>The words of Jesus</strong><span>Start with what Jesus Himself said about following Him.</span><i aria-hidden="true">&rarr;</i></a></li>
+          <li><a href="https://activechristianity.org/series/victory-over-sin-testimony-collection"><span class="num">3</span><strong>Stories of victory</strong><span>Real people who found that the gospel changes everyday life.</span><i aria-hidden="true">&rarr;</i></a></li>
+          <li><a href="https://activechristianity.org/living-the-gospel-intro"><span class="num">4</span><strong>Listen to the podcast</strong><span>Begin with the first episode of Living the Gospel.</span><i aria-hidden="true">&rarr;</i></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- WATCH -->
+  <section class="watch dark" id="watch" aria-labelledby="watch-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="watch-title" class="h2">Watch</h2><a class="more" href="https://activechristianity.org/watch">All videos &rarr;</a></div>
+      <div class="grid-4">
+        <article class="card reveal"><a class="thumb" href="https://activechristianity.org/how-the-love-of-jesus-changed-me-personal-testimony-video"><img src="assets/ac/w-0.webp" alt="" loading="lazy"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dur">7:29</span></a><p class="meta"><span class="kind">Watch</span></p><h3><a href="https://activechristianity.org/how-the-love-of-jesus-changed-me-personal-testimony-video">How the love of Jesus changed me</a></h3><p class="desc">VIDEO: Andrea experienced that the love of Jesus can banish negative thought patterns and low self-esteem, and so can you!</p></article>
+        <article class="card reveal"><a class="thumb" href="https://activechristianity.org/bible-words-explained-what-is-the-lust-of-the-flesh-video"><img src="assets/ac/w-1.webp" alt="" loading="lazy"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dur">2:51</span></a><p class="meta"><span class="kind">Watch</span></p><h3><a href="https://activechristianity.org/bible-words-explained-what-is-the-lust-of-the-flesh-video">Bible words explained: The lust of the flesh</a></h3><p class="desc">VIDEO: How to recognize and overcome the passions and desires of the flesh.</p></article>
+        <article class="card reveal"><a class="thumb" href="https://activechristianity.org/christian-song-about-hope-youll-by-faith-succeed"><img src="assets/ac/w-2.webp" alt="" loading="lazy"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dur">2:23</span></a><p class="meta"><span class="kind">Watch</span></p><h3><a href="https://activechristianity.org/christian-song-about-hope-youll-by-faith-succeed">You'll by faith succeed!</a></h3><p class="desc">SONG: This is especially for you who are tempted to be discouraged!</p></article>
+        <article class="card reveal"><a class="thumb" href="https://activechristianity.org/how-to-love-god-does-god-love-me-christian-video"><img src="assets/ac/w-3.webp" alt="" loading="lazy"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dur">6:54</span></a><p class="meta"><span class="kind">Watch</span></p><h3><a href="https://activechristianity.org/how-to-love-god-does-god-love-me-christian-video">How do I love God?</a></h3><p class="desc">VIDEO: Watch this interview with Susi: How do I know that God loves me? What does it mean to love Him back?</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- THEMES (voice-first reels) -->
+  <section class="themes" id="themes" aria-labelledby="themes-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2 id="themes-title" class="h2">Themes</h2><p class="sec-note">Each theme opens with a 30-second spoken intro. Tap to listen.</p></div>
+        <div class="sec-tools">
+          <button class="round-btn" type="button" data-rail="themes-rail" data-dir="-1" aria-label="Previous themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button class="round-btn" type="button" data-rail="themes-rail" data-dir="1" aria-label="Next themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          <a class="more" href="https://activechristianity.org/theme">All themes &rarr;</a>
+        </div>
+      </div>
+      <ul class="rail" id="themes-rail" tabindex="0" aria-label="Themes">
+        <li class="theme-card"><a href="https://activechristianity.org/theme/anxiety-and-worry" data-reel="Anxiety and worry" aria-label="Anxiety and worry: play 30 second spoken intro"><img src="assets/ac/t-0.webp" alt="" loading="lazy"><span class="tc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>30s intro</span><span class="tc-name">Anxiety and worry</span></a></li>
+<li class="theme-card"><a href="https://activechristianity.org/theme/armor-of-god" data-reel="Armor of God" aria-label="Armor of God: play 30 second spoken intro"><img src="assets/ac/t-1.webp" alt="" loading="lazy"><span class="tc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>30s intro</span><span class="tc-name">Armor of God</span></a></li>
+<li class="theme-card"><a href="https://activechristianity.org/theme/challenges-and-difficulties" data-reel="Challenges and difficulties" aria-label="Challenges and difficulties: play 30 second spoken intro"><img src="assets/ac/t-2.webp" alt="" loading="lazy"><span class="tc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>30s intro</span><span class="tc-name">Challenges and difficulties</span></a></li>
+<li class="theme-card"><a href="https://activechristianity.org/theme/christianity-today" data-reel="Christianity today" aria-label="Christianity today: play 30 second spoken intro"><img src="assets/ac/t-3.webp" alt="" loading="lazy"><span class="tc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>30s intro</span><span class="tc-name">Christianity today</span></a></li>
+<li class="theme-card"><a href="https://activechristianity.org/theme/temptation-and-sin" data-reel="Temptation and sin" aria-label="Temptation and sin: play 30 second spoken intro"><img src="assets/img/t-temptation.webp" alt="" loading="lazy"><span class="tc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>30s intro</span><span class="tc-name">Temptation and sin</span></a></li>
+<li class="theme-card"><a href="https://activechristianity.org/theme/self-image" data-reel="Self-image" aria-label="Self-image: play 30 second spoken intro"><img src="assets/img/t-self.webp" alt="" loading="lazy"><span class="tc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>30s intro</span><span class="tc-name">Self-image</span></a></li>
+<li class="theme-card"><a href="https://activechristianity.org/theme/prayer" data-reel="Prayer" aria-label="Prayer: play 30 second spoken intro"><img src="assets/img/t-prayer.webp" alt="" loading="lazy"><span class="tc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>30s intro</span><span class="tc-name">Prayer</span></a></li>
+<li class="theme-card"><a href="https://activechristianity.org/theme/disciple-life" data-reel="Disciple life" aria-label="Disciple life: play 30 second spoken intro"><img src="assets/img/t-disciple.webp" alt="" loading="lazy"><span class="tc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>30s intro</span><span class="tc-name">Disciple life</span></a></li>
+
       </ul>
     </div>
   </section>
 
-  <!-- AI SEARCH BY PROBLEM · morning -->
-  <section class="finder band" id="finder" data-sky="morning" aria-labelledby="finder-title">
-    <div class="wrap finder-grid">
-      <div class="finder-intro">
-        <h2 id="finder-title" class="h2">What are you going through?</h2>
-        <p class="lede">Describe it in your own words. We will find articles, testimonies and verses that speak to it.</p>
-        <form class="ask-form" id="need-form" role="search">
-          <label class="sr-only" for="need-input">Describe what you are struggling with</label>
-          <textarea id="need-input" rows="3" placeholder="For example: I keep losing my temper with my kids and feel like a failure"></textarea>
-          <div class="ask-row">
-            <button type="button" class="mic-btn" id="need-mic" hidden aria-pressed="false" aria-label="Speak instead of typing"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-            <button type="submit" class="btn btn-ink">Find help</button>
-          </div>
-        </form>
-        <div class="chips" role="group" aria-label="Or start from an example">
-          <button type="button" class="chip" data-q="I feel anxious about the future and can't sleep">Anxious about the future</button>
-          <button type="button" class="chip" data-q="I keep falling into the same sin and feel like giving up">Same sin again</button>
-          <button type="button" class="chip" data-q="I feel lonely, even around people">Lonely</button>
-          <button type="button" class="chip" data-q="I don't feel good enough">Not good enough</button>
-          <button type="button" class="chip" data-q="I lose my temper with my family">Losing my temper</button>
-          <button type="button" class="chip" data-q="Why does God allow suffering?">Why suffering?</button>
-        </div>
-      </div>
-      <div class="need-results glass" id="need-results" aria-live="polite" aria-busy="false">
-        <p class="nr-empty">Your suggestions will appear here: the best articles, testimonies and podcasts for what you are facing, with a verse to hold on to.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- THEMES · day -->
-  <section class="themes band" id="themes" data-sky="day" aria-labelledby="themes-title">
+  <!-- ONE MESSAGE, FOUR WAYS -->
+  <section class="formats" id="formats" aria-labelledby="formats-title">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 id="themes-title" class="h2">Themes for real life</h2>
-          <p class="lede">Every theme opens with a short spoken intro, like a reel, before any reading. Tap a card to listen.</p>
-        </div>
-        <div class="rail-controls">
-          <button class="round-btn" type="button" data-rail="themes-rail" data-dir="-1" aria-label="Previous themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <button class="round-btn" type="button" data-rail="themes-rail" data-dir="1" aria-label="Next themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-        </div>
+      <div class="sec-head">
+        <div><h2 id="formats-title" class="h2">One message, four ways</h2><p class="sec-note">Read it, hear it, watch it, or follow it as a short plan.</p></div>
+        <a class="more" href="https://activechristianity.org/be-anxious-for-nothing-a-commandment-and-a-solution">Full article &rarr;</a>
       </div>
-    </div>
-    <ul class="rail" id="themes-rail" tabindex="0" aria-label="Theme pages">
-      <li class="theme-card"><a href="#" data-reel="Self-image" aria-label="Self-image: play 30 second intro"><img src="assets/img/t-self.webp" alt="" loading="lazy" width="1000" height="667"><span class="tc-glow"></span><span class="tc-badge"><span class="tc-play" aria-hidden="true"></span>30s intro</span><span class="tc-name">Self-image</span><span class="tc-cta">Watch, then explore</span></a></li>
-      <li class="theme-card"><a href="#" data-reel="For young people" aria-label="For young people: play 30 second intro"><img src="assets/img/t-young.webp" alt="" loading="lazy" width="1000" height="667"><span class="tc-glow"></span><span class="tc-badge"><span class="tc-play" aria-hidden="true"></span>30s intro</span><span class="tc-name">For young people</span><span class="tc-cta">Watch, then explore</span></a></li>
-      <li class="theme-card"><a href="#" data-reel="Anxiety and worry" aria-label="Anxiety and worry: play 30 second intro"><img src="assets/img/t-anxiety.webp" alt="" loading="lazy" width="1000" height="667"><span class="tc-glow"></span><span class="tc-badge"><span class="tc-play" aria-hidden="true"></span>30s intro</span><span class="tc-name">Anxiety and worry</span><span class="tc-cta">Watch, then explore</span></a></li>
-      <li class="theme-card"><a href="#" data-reel="Prayer" aria-label="Prayer: play 30 second intro"><img src="assets/img/t-prayer.webp" alt="" loading="lazy" width="1000" height="667"><span class="tc-glow"></span><span class="tc-badge"><span class="tc-play" aria-hidden="true"></span>30s intro</span><span class="tc-name">Prayer</span><span class="tc-cta">Watch, then explore</span></a></li>
-      <li class="theme-card"><a href="#" data-reel="Temptation and sin" aria-label="Temptation and sin: play 30 second intro"><img src="assets/img/t-temptation.webp" alt="" loading="lazy" width="1000" height="667"><span class="tc-glow"></span><span class="tc-badge"><span class="tc-play" aria-hidden="true"></span>30s intro</span><span class="tc-name">Temptation and sin</span><span class="tc-cta">Watch, then explore</span></a></li>
-      <li class="theme-card"><a href="#" data-reel="Disciple life" aria-label="Disciple life: play 30 second intro"><img src="assets/img/t-disciple.webp" alt="" loading="lazy" width="1000" height="667"><span class="tc-glow"></span><span class="tc-badge"><span class="tc-play" aria-hidden="true"></span>30s intro</span><span class="tc-name">Disciple life</span><span class="tc-cta">Watch, then explore</span></a></li>
-      <li class="theme-card"><a href="#" data-reel="The cross" aria-label="The cross: play 30 second intro"><img src="assets/img/t-cross.webp" alt="" loading="lazy" width="1000" height="667"><span class="tc-glow"></span><span class="tc-badge"><span class="tc-play" aria-hidden="true"></span>30s intro</span><span class="tc-name">The cross</span><span class="tc-cta">Watch, then explore</span></a></li>
-      <li class="theme-card"><a href="#" data-reel="Relationship with Jesus" aria-label="Relationship with Jesus: play 30 second intro"><img src="assets/img/t-jesus.webp" alt="" loading="lazy" width="1000" height="667"><span class="tc-glow"></span><span class="tc-badge"><span class="tc-play" aria-hidden="true"></span>30s intro</span><span class="tc-name">Relationship with Jesus</span><span class="tc-cta">Watch, then explore</span></a></li>
-    </ul>
-    <div class="wrap"><a class="text-link" href="#">All 25 theme pages <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-  </section>
-
-  <!-- LIGHT FILM · golden hour -->
-  <section class="light-film" data-sky="golden" aria-labelledby="light-title">
-    <div class="lf-sticky">
-      <div class="lf-frame">
-        <video class="lf-video" muted loop playsinline preload="metadata" poster="assets/img/light-poster.jpg">
-          <source src="assets/video/light.mp4" type="video/mp4">
-        </video>
-        <div class="lf-veil"></div>
-      </div>
-      <div class="lf-text band">
-        <h2 id="light-title" class="lf-quote"><span class="lf-line">"I am the light</span> <span class="lf-line">of the world.</span></h2>
-        <p class="lf-sub lf-line">He who follows Me shall not walk in darkness, but have the light of life."</p>
-        <p class="lf-ref lf-line">John 8:12</p>
-        <a class="btn btn-light lf-line" href="#">Relationship with Jesus</a>
-      </div>
-      <button class="media-toggle lf-toggle" type="button" aria-pressed="false" aria-label="Pause video">
-        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
-        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
-      </button>
-    </div>
-  </section>
-
-  <!-- ONE MESSAGE, FOUR WAYS · golden -->
-  <section class="formats band" id="formats" data-sky="golden" aria-labelledby="formats-title">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 id="formats-title" class="h2">One message, four ways</h2>
-          <p class="lede">Every piece can be read, heard, watched or followed as a short plan. Choose what fits your day.</p>
-        </div>
-        <a class="text-link" href="https://activechristianity.org/be-anxious-for-nothing-a-commandment-and-a-solution">Full article <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <div class="fmt-card glass">
+      <div class="fmt-card reveal">
         <div class="fmt-head">
-          <p class="post-tag">Anxiety and worry</p>
+          <p class="meta"><span class="kind">Anxiety and worry</span></p>
           <h3 class="fmt-title">Be anxious for nothing: A commandment and a solution</h3>
         </div>
         <div class="fmt-tabs" role="tablist" aria-label="Choose a format">
-          <button role="tab" id="ft-read" aria-controls="fp-read" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg>Read<span>2 min</span></button>
-          <button role="tab" id="ft-listen" aria-controls="fp-listen" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z"/></svg>Listen<span>1 min</span></button>
-          <button role="tab" id="ft-watch" aria-controls="fp-watch" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Watch<span>30 sec</span></button>
-          <button role="tab" id="ft-plan" aria-controls="fp-plan" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14l2 2 4-4"/></svg>Plan<span>5 days</span></button>
+          <button role="tab" id="ft-read" aria-controls="fp-read" aria-selected="true" tabindex="0">Read<span>2 min</span></button>
+          <button role="tab" id="ft-listen" aria-controls="fp-listen" aria-selected="false" tabindex="-1">Listen<span>1 min</span></button>
+          <button role="tab" id="ft-watch" aria-controls="fp-watch" aria-selected="false" tabindex="-1">Watch<span>30 sec</span></button>
+          <button role="tab" id="ft-plan" aria-controls="fp-plan" aria-selected="false" tabindex="-1">Plan<span>5 days</span></button>
         </div>
-
         <div class="fmt-panel" id="fp-read" role="tabpanel" aria-labelledby="ft-read">
-          <div class="fmt-read">
-            <p class="fmt-kicker">Summary</p>
-            <ol class="fmt-points" id="fmt-points">
-              <li>Philippians 4:6 is more than comfort. It is a commandment: be anxious for nothing.</li>
-              <li>It also gives the solution: bring everything to God in prayer and supplication, with thanksgiving.</li>
-              <li>Worry treats our problems as bigger than God. Prayer puts things back in the right order.</li>
-              <li>The promise is real: the peace of God, which surpasses all understanding, will guard your heart and mind through Christ Jesus.</li>
-            </ol>
-            <a class="btn btn-ink" href="https://activechristianity.org/be-anxious-for-nothing-a-commandment-and-a-solution">Read the full article</a>
-          </div>
+          <p class="fmt-kicker">Summary</p>
+          <ol class="fmt-points" id="fmt-points">
+            <li>Philippians 4:6 is more than comfort. It is a commandment: be anxious for nothing.</li>
+            <li>It also gives the solution: bring everything to God in prayer and supplication, with thanksgiving.</li>
+            <li>Worry treats our problems as bigger than God. Prayer puts things back in the right order.</li>
+            <li>The promise is real: the peace of God, which surpasses all understanding, will guard your heart and mind through Christ Jesus.</li>
+          </ol>
+          <a class="btn btn-dark" href="https://activechristianity.org/be-anxious-for-nothing-a-commandment-and-a-solution">Read the full article</a>
         </div>
         <div class="fmt-panel" id="fp-listen" role="tabpanel" aria-labelledby="ft-listen" hidden>
           <div class="fmt-listen">
@@ -241,21 +235,18 @@
           <div class="fmt-watch">
             <video id="fmt-video" playsinline muted loop preload="none" poster="assets/img/light-poster.jpg"><source src="assets/video/light.mp4" type="video/mp4"></video>
             <p class="fmt-caption" id="fmt-caption">"Be anxious for nothing, but in everything by prayer, let your requests be made known to God."</p>
-            <button type="button" class="pill-btn fmt-watch-btn" id="fmt-watch-btn">Play short video</button>
+            <button type="button" class="pill-btn light fmt-watch-btn" id="fmt-watch-btn">Play short video</button>
           </div>
         </div>
         <div class="fmt-panel" id="fp-plan" role="tabpanel" aria-labelledby="ft-plan" hidden>
           <div class="plan">
             <div class="plan-head">
-              <div>
-                <h4>Peace instead of worry</h4>
-                <p id="plan-status">5 days, about 5 minutes a day</p>
-              </div>
+              <div><h4>Peace instead of worry</h4><p id="plan-status">5 days, about 5 minutes a day</p></div>
               <div class="plan-ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle class="pr-fill" id="plan-ring" cx="22" cy="22" r="19"/></svg><span id="plan-pct">0%</span></div>
             </div>
             <ol class="plan-days" id="plan-days"></ol>
             <div class="plan-actions">
-              <button type="button" class="btn btn-ink" id="plan-follow">Start this plan</button>
+              <button type="button" class="btn btn-dark" id="plan-follow">Start this plan</button>
               <button type="button" class="pill-btn" id="plan-invite"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M18 8v6M15 11h6"/></svg>Read it with a friend</button>
             </div>
           </div>
@@ -264,206 +255,143 @@
     </div>
   </section>
 
-  <!-- FEATURED · golden -->
-  <section class="featured band" id="featured" data-sky="golden" aria-labelledby="featured-title">
+  <!-- LISTEN -->
+  <section class="listen" id="listen" aria-labelledby="listen-title">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 id="featured-title" class="h2">Featured reading</h2>
-          <p class="lede">Articles that go deeper into what the Bible says about a life of victory.</p>
-        </div>
-        <a class="text-link" href="#">All posts <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <div class="featured-grid">
-        <article class="post post-lead reveal-up">
-          <a href="#">
-            <div class="post-img"><img src="assets/img/p-bible.webp" alt="An open Bible with rays of sunlight behind it" loading="lazy" width="1600" height="1067"></div>
-            <div class="post-body">
-              <p class="post-tag">The cross</p>
-              <h3>The power of the cross</h3>
-              <p>Paul was in great fear that the cross would lose its power. Read about what this power is and how we can keep it.</p>
-              <p class="post-author">Aksel J. Smith</p>
-            </div>
-          </a>
-        </article>
-        <div class="post-list">
-          <article class="post post-row reveal-up"><a href="#"><div class="post-img"><img src="assets/img/p-hill.webp" alt="" loading="lazy" width="900" height="600"></div><div class="post-body"><p class="post-tag">Disciple life</p><h3>The obedience to the faith: Faith made active by works</h3><p class="post-author">Johan Oscar Smith</p></div></a></article>
-          <article class="post post-row reveal-up"><a href="#"><div class="post-img"><img src="assets/img/s-sun.webp" alt="" loading="lazy" width="900" height="600"></div><div class="post-body"><p class="post-tag">Victory over sin</p><h3>A Master in helping!</h3><p class="post-author">Aksel J. Smith</p></div></a></article>
-          <article class="post post-row reveal-up"><a href="#"><div class="post-img"><img src="assets/img/p-lake.webp" alt="" loading="lazy" width="900" height="600"></div><div class="post-body"><p class="post-tag">Disciple life</p><h3>What does it cost to be a disciple of Jesus?</h3><p class="post-author">Johan Oscar Smith</p></div></a></article>
-        </div>
-      </div>
-    </div>
-  </section>
+      <div class="sec-head"><h2 id="listen-title" class="h2">Listen</h2><a class="more" href="https://activechristianity.org/listen">Songs and podcasts &rarr;</a></div>
+      <ul class="rail rail-sm" aria-label="Playlists">
+        <li class="pl-card"><a href="https://activechristianity.org/listen"><span class="pl-cover"><img src="assets/ac/pl-0.webp" alt="" loading="lazy"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><strong>All Songs</strong><span>Songs · 67 tracks · 4 hr 14 min</span></a></li>
+<li class="pl-card"><a href="https://activechristianity.org/listen"><span class="pl-cover"><img src="assets/ac/pl-1.webp" alt="" loading="lazy"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><strong>A new start</strong><span>Songs · 11 tracks · 42 min</span></a></li>
+<li class="pl-card"><a href="https://activechristianity.org/listen"><span class="pl-cover"><img src="assets/ac/pl-2.webp" alt="" loading="lazy"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><strong>Are you ready for His coming</strong><span>Songs · 6 tracks · 22 min</span></a></li>
+<li class="pl-card"><a href="https://activechristianity.org/listen"><span class="pl-cover"><img src="assets/ac/pl-3.webp" alt="" loading="lazy"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><strong>Christmas</strong><span>Songs · 6 tracks · 25 min</span></a></li>
+<li class="pl-card"><a href="https://activechristianity.org/listen"><span class="pl-cover"><img src="assets/ac/pl-4.webp" alt="" loading="lazy"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><strong>Disciple life</strong><span>Songs · 7 tracks · 25 min</span></a></li>
+<li class="pl-card"><a href="https://activechristianity.org/listen"><span class="pl-cover"><img src="assets/ac/pl-5.webp" alt="" loading="lazy"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><strong>Fight the good fight of faith</strong><span>Songs · 19 tracks · 1 hr 9 min</span></a></li>
+<li class="pl-card"><a href="https://activechristianity.org/listen"><span class="pl-cover"><img src="assets/img/v-book.webp" alt="" loading="lazy"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span></span><strong>Living The Gospel</strong><span>Podcast · 68 tracks · 20 hr 21 min</span></a></li>
 
-  <!-- TESTIMONIES · sunset -->
-  <section class="testimonies band" id="testimonies" data-sky="sunset" aria-labelledby="test-title">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 id="test-title" class="h2">226 testimonies of victory</h2>
-          <p class="lede">Ordinary people sharing how God's Word changed the way they live, at home, at work and in hard times.</p>
-        </div>
-        <a class="text-link" href="#">All testimonies <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <ul class="test-grid">
-        <li class="test-card reveal-up"><a href="#"><img src="assets/img/v-trees.webp" alt="" loading="lazy" width="900" height="600"><div><h3>Christianity in practice</h3><p>Faith in the small moments of everyday life.</p></div></a></li>
-        <li class="test-card reveal-up"><a href="#"><img src="assets/img/s-hand.webp" alt="" loading="lazy" width="900" height="600"><div><h3>Victory over sin</h3><p>Stories of real change, not just forgiveness.</p></div></a></li>
-        <li class="test-card reveal-up"><a href="#"><img src="assets/img/p-mist.webp" alt="" loading="lazy" width="1600" height="1067"><div><h3>Tough situations</h3><p>Finding peace when life does not go to plan.</p></div></a></li>
-        <li class="test-card reveal-up"><a href="#"><img src="assets/img/s-meadow.webp" alt="" loading="lazy" width="900" height="600"><div><h3>Being a parent</h3><p>Raising children with patience and joy.</p></div></a></li>
       </ul>
     </div>
   </section>
 
-  <!-- WATCH & LISTEN · dusk -->
-  <section class="watch band is-night" id="watch" data-sky="dusk" aria-labelledby="watch-title">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 id="watch-title" class="h2">Watch and listen</h2>
-          <p class="lede">Animated Bible words, music, messages and audio articles for your day.</p>
+  <!-- VERSE OF THE DAY -->
+  <section class="votd" aria-labelledby="votd-title">
+    <div class="wrap votd-in reveal">
+      <img class="votd-img" src="assets/ac/wall.webp" alt="Wallpaper with the verse James 1:2" width="228" height="224" loading="lazy">
+      <div>
+        <p class="eyebrow" id="votd-title">Verse of the day</p>
+        <blockquote class="votd-verse"><p>Count it all joy when you fall into various trials, knowing that the testing of your faith produces patience.</p></blockquote>
+        <p class="votd-ref">James 1:2-3</p>
+        <div class="votd-actions">
+          <a class="btn btn-dark" href="https://activechristianity.org/wallpaper">Get this wallpaper</a>
+          <button type="button" class="pill-btn" id="votd-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg>Share verse</button>
+          <a class="more" href="https://activechristianity.org/wallpaper">More wallpapers &rarr;</a>
         </div>
-      </div>
-      <div class="tabs" role="tablist" aria-label="Media type">
-        <button role="tab" id="tab-anim" aria-controls="panel-anim" aria-selected="true" tabindex="0">Bible words explained</button>
-        <button role="tab" id="tab-music" aria-controls="panel-music" aria-selected="false" tabindex="-1">Music videos</button>
-        <button role="tab" id="tab-msg" aria-controls="panel-msg" aria-selected="false" tabindex="-1">Messages</button>
-        <button role="tab" id="tab-audio" aria-controls="panel-audio" aria-selected="false" tabindex="-1">Songs &amp; audio</button>
-      </div>
-
-      <div class="tab-panel" id="panel-anim" role="tabpanel" aria-labelledby="tab-anim">
-        <ul class="media-grid">
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/s-dusk.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>Take up your cross</h3></a></li>
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/s-man.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>Overcome sin</h3></a></li>
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/bg-rays.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>The Holy Spirit: Our Helper</h3></a></li>
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/v-glow.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>The temple: Old Testament vs. New Testament</h3></a></li>
-        </ul>
-      </div>
-      <div class="tab-panel" id="panel-music" role="tabpanel" aria-labelledby="tab-music" hidden>
-        <ul class="media-grid">
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/bg-gold.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>Hear the trumpet, my brother</h3></a></li>
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/s-sun.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>Our time on earth is hastening to its closing</h3></a></li>
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/t-cross.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>I will praise Thee, dear Jesus</h3></a></li>
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/bg-dusk.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>Time is so short!</h3></a></li>
-        </ul>
-      </div>
-      <div class="tab-panel" id="panel-msg" role="tabpanel" aria-labelledby="tab-msg" hidden>
-        <ul class="media-grid">
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/p-bible2.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>The greatest and most precious of God's promises</h3></a></li>
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/t-jesus.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>The spirit that triumphs over sin</h3></a></li>
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/p-woman.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>Why we need Jesus as our Advocate</h3></a></li>
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/t-temptation.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>Temptation and sin: How can you tell the difference?</h3></a></li>
-        </ul>
-      </div>
-      <div class="tab-panel" id="panel-audio" role="tabpanel" aria-labelledby="tab-audio" hidden>
-        <ul class="media-grid square">
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/w2.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>Do not worry</h3><p>Songs playlist</p></a></li>
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/t-disciple.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>Fight the good fight</h3><p>Songs playlist</p></a></li>
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/t-young.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>A new start</h3><p>Audio articles</p></a></li>
-          <li class="media-card"><a href="#"><div class="mc-img"><img src="assets/img/v-book.webp" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>Bible verse collections</h3><p>Audio articles</p></a></li>
-        </ul>
-      </div>
-
-      <div class="pillars">
-        <h3 class="h3">From the pillars</h3>
-        <ul>
-          <li><a href="#"><span>Johan O. Smith</span><em>Articles</em></a></li>
-          <li><a href="#"><span>Elias Aslaksen</span><em>Articles</em></a></li>
-          <li><a href="#"><span>Sigurd Bratlie</span><em>Articles</em></a></li>
-          <li><a href="#"><span>Aksel J. Smith</span><em>Articles</em></a></li>
-        </ul>
       </div>
     </div>
   </section>
 
-  <!-- WALLPAPERS · night -->
-  <section class="wallpapers band is-night" id="wallpapers" data-sky="night" aria-labelledby="wall-title">
+  <!-- LATEST -->
+  <section class="latest" aria-labelledby="latest-title">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 id="wall-title" class="h2">Words to carry with you</h2>
-          <p class="lede">361 free phone wallpapers with a word for your day.</p>
-        </div>
-        <a class="text-link" href="#">All wallpapers <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="sec-head"><h2 id="latest-title" class="h2">Latest</h2><a class="more" href="https://activechristianity.org/latest">See all &rarr;</a></div>
+      <div class="grid-3 grid-gap-lg">
+        <article class="card reveal"><a class="thumb" href="https://activechristianity.org/jacob-and-esau-meaning"><img src="assets/ac/l-0.webp" alt="" loading="lazy"></a><p class="meta"><span class="kind">Read</span>5 min read</p><h3><a href="https://activechristianity.org/jacob-and-esau-meaning">Jacob and Esau: what the twin brothers reveal about the struggle within you</a></h3><p class="desc">Why did God love Jacob and hate Esau? The answer has more to do with your own heart than you might think.</p></article>
+<article class="card reveal"><a class="thumb" href="https://activechristianity.org/the-kingdom-of-god-is-within-you-christian-testimony"><img src="assets/ac/l-1.webp" alt="" loading="lazy"></a><p class="meta"><span class="kind">Read</span>3 min read</p><h3><a href="https://activechristianity.org/the-kingdom-of-god-is-within-you-christian-testimony">The kingdom of God is within me</a></h3></article>
+<article class="card reveal"><a class="thumb" href="https://activechristianity.org/what-the-bible-says-about-people-pleasing"><img src="assets/ac/l-2.webp" alt="" loading="lazy"></a><p class="meta"><span class="kind">Read</span>3 min read</p><h3><a href="https://activechristianity.org/what-the-bible-says-about-people-pleasing">Going outside the camp in everyday life</a></h3></article>
+<article class="card reveal"><a class="thumb" href="https://activechristianity.org/pope-leo-xiv-france-keep-the-fire-burning"><img src="assets/ac/l-3.webp" alt="" loading="lazy"></a><p class="meta"><span class="kind">Read</span>3 min read</p><h3><a href="https://activechristianity.org/pope-leo-xiv-france-keep-the-fire-burning">After Pope Leo XIV&#x27;s visit: how to keep the fire burning?</a></h3><p class="desc">We hear so much about crisis, division and gloom that we almost forget France is also home to many Christians who are proud of their faith.</p></article>
+<article class="card reveal"><a class="thumb" href="https://activechristianity.org/think-for-yourself"><img src="assets/ac/l-4.webp" alt="" loading="lazy"></a><p class="meta"><span class="kind">Read</span>4 min read</p><h3><a href="https://activechristianity.org/think-for-yourself">Think for yourself</a></h3><p class="desc">Do you blindly accept all preaching about sin and grace, or do you dare to believe and think for yourself?</p></article>
+<article class="card reveal"><a class="thumb" href="https://activechristianity.org/a-name-in-heaven"><img src="assets/ac/l-5.webp" alt="" loading="lazy"></a><p class="meta"><span class="kind">Read</span>4 min read</p><h3><a href="https://activechristianity.org/a-name-in-heaven">A name in heaven</a></h3><p class="desc">How can &quot;average people&quot; get a name in heaven, and be manifested together with Jesus in glory?</p></article>
+
       </div>
-      <ul class="wall-grid">
-        <li class="wall reveal-up"><a href="#"><img src="assets/img/w1.webp" alt="" loading="lazy"><p>"In God's hands, everything is as it should be."</p><span class="wall-dl">Download</span></a></li>
-        <li class="wall reveal-up"><a href="#"><img src="assets/img/w2.webp" alt="" loading="lazy"><p>"The mind of the Spirit is peace and joy; this is characteristic of God's will."</p><span class="wall-dl">Download</span></a></li>
-        <li class="wall reveal-up"><a href="#"><img src="assets/img/w3.webp" alt="" loading="lazy"><p>"Be doers of the word, and not hearers only."</p><span class="wall-dl">Download</span></a></li>
-        <li class="wall reveal-up"><a href="#"><img src="assets/img/w4.webp" alt="" loading="lazy"><p>"We have to be obedient to the Spirit in every point in our life, for only then do we have power."</p><span class="wall-dl">Download</span></a></li>
+    </div>
+  </section>
+
+  <!-- EXPLORE BY FORMAT -->
+  <section class="explore" id="explore" aria-labelledby="explore-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="explore-title" class="h2">Explore by format</h2><a class="more" href="https://activechristianity.org/explore">Explore &rarr;</a></div>
+      <ul class="fmt-grid">
+        <li><a href="https://activechristianity.org/explore"><img src="assets/ac/x-0.webp" alt="" loading="lazy"><span>Animation</span></a></li>
+<li><a href="https://activechristianity.org/explore"><img src="assets/ac/x-1.webp" alt="" loading="lazy"><span>Commentary</span></a></li>
+<li><a href="https://activechristianity.org/explore"><img src="assets/ac/x-2.webp" alt="" loading="lazy"><span>Edification</span></a></li>
+<li><a href="https://activechristianity.org/explore"><img src="assets/ac/x-3.webp" alt="" loading="lazy"><span>Interviews</span></a></li>
+<li><a href="https://activechristianity.org/explore"><img src="assets/ac/x-4.webp" alt="" loading="lazy"><span>Messages</span></a></li>
+<li><a href="https://activechristianity.org/explore"><img src="assets/img/v-book.webp" alt="" loading="lazy"><span>Podcast</span></a></li>
+<li><a href="https://activechristianity.org/explore"><img src="assets/ac/x-6.webp" alt="" loading="lazy"><span>Questions</span></a></li>
+<li><a href="https://activechristianity.org/explore"><img src="assets/ac/x-7.webp" alt="" loading="lazy"><span>Songs</span></a></li>
+<li><a href="https://activechristianity.org/explore"><img src="assets/ac/x-8.webp" alt="" loading="lazy"><span>Testimonies</span></a></li>
+
       </ul>
     </div>
   </section>
 
-  <!-- NEWSLETTER · night -->
-  <section class="subscribe band is-night" data-sky="night" aria-labelledby="sub-title">
-    <div class="wrap sub-inner">
-      <div class="sub-glow" aria-hidden="true"></div>
-      <h2 id="sub-title" class="h2">Light for your inbox</h2>
-      <p class="lede">One short, encouraging read from the Bible, once a week.</p>
-      <form class="sub-form" novalidate>
-        <label class="sr-only" for="sub-email">Email address</label>
-        <input id="sub-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
-        <button class="btn btn-light" type="submit">Subscribe</button>
-        <p class="sub-msg" role="status" aria-live="polite"></p>
-      </form>
+  <!-- MISSION -->
+  <section class="mission" aria-label="About ActiveChristianity">
+    <div class="wrap mission-in reveal">
+      <svg class="mark" viewBox="0 0 26 39" aria-hidden="true"><g fill="#ffae0c"><path d="M9 3C9 1.34315 10.3431 0 12 0H14C15.6569 0 17 1.34315 17 3V5C17 6.65685 15.6569 8 14 8H12C10.3431 8 9 6.65685 9 5V3Z"/><path d="M18 12C18 10.3431 19.3431 9 21 9H23C24.6569 9 26 10.3431 26 12V14C26 15.6569 24.6569 17 23 17H21C19.3431 17 18 15.6569 18 14V12Z"/><path d="M9 34C9 32.3431 10.3431 31 12 31H14C15.6569 31 17 32.3431 17 34V36C17 37.6569 15.6569 39 14 39H12C10.3431 39 9 37.6569 9 36V34Z"/><path d="M0 14V12C0 10.3431 1.34315 9 3 9H14C15.6569 9 17 10.3431 17 12V27C17 28.6569 15.6569 30 14 30H12C10.3431 30 9 28.6569 9 27V17H3C1.34315 17 0 15.6569 0 14Z"/></g></svg>
+      <p>ActiveChristianity aims to show how God's Word challenges and empowers followers of Jesus to live fully according to God's will, so that they no longer need to fall into sin, but can live a life of victory over sin.</p>
+      <a class="btn btn-dark btn-sm" href="https://activechristianity.org/about-us">About us</a>
     </div>
   </section>
 </main>
 
-<footer class="site-footer band is-night" data-sky="night">
+<footer class="site-footer dark">
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="#top"><svg class="brand-mark" viewBox="0 0 196 253" aria-hidden="true"><g fill="#f8a800"><rect x="70" y="0" width="56" height="56" rx="20"/><rect x="0" y="62" width="126" height="56" rx="20"/><rect x="70" y="62" width="56" height="133" rx="20"/><rect x="134" y="62" width="62" height="56" rx="20"/><rect x="70" y="201" width="56" height="52" rx="20"/></g></svg><span>ActiveChristianity</span></a>
-        <p>Helping you live God's Word.</p>
+        <a class="brand" href="#top" aria-label="ActiveChristianity home"><svg class="logo" viewBox="0 0 314 39" role="img" aria-label="ActiveChristianity"><g fill="#ffae0c"><path d="M9 3C9 1.34315 10.3431 0 12 0H14C15.6569 0 17 1.34315 17 3V5C17 6.65685 15.6569 8 14 8H12C10.3431 8 9 6.65685 9 5V3Z"/><path d="M18 12C18 10.3431 19.3431 9 21 9H23C24.6569 9 26 10.3431 26 12V14C26 15.6569 24.6569 17 23 17H21C19.3431 17 18 15.6569 18 14V12Z"/><path d="M9 34C9 32.3431 10.3431 31 12 31H14C15.6569 31 17 32.3431 17 34V36C17 37.6569 15.6569 39 14 39H12C10.3431 39 9 37.6569 9 36V34Z"/><path d="M0 14V12C0 10.3431 1.34315 9 3 9H14C15.6569 9 17 10.3431 17 12V27C17 28.6569 15.6569 30 14 30H12C10.3431 30 9 28.6569 9 27V17H3C1.34315 17 0 15.6569 0 14Z"/></g><path fill="currentColor" d="M55.578 31H59.08L50.444 6.996H46.908L38.272 31H41.74L44.12 24.098H53.164L55.578 31ZM48.71 10.294C48.71 10.294 49.22 12.47 49.628 13.694L52.28 21.31H45.004L47.69 13.694C48.098 12.47 48.642 10.294 48.642 10.294H48.71ZM60.7096 22.398C60.7096 27.566 64.5176 31.408 69.9236 31.408C74.4116 31.408 76.7916 28.654 76.7916 28.654L75.4656 26.24C75.4656 26.24 73.3576 28.552 70.1616 28.552C66.5916 28.552 64.0756 25.866 64.0756 22.364C64.0756 18.828 66.5916 16.244 70.0596 16.244C72.9836 16.244 74.8196 18.216 74.8196 18.216L76.3836 15.904C76.3836 15.904 74.2416 13.388 69.9236 13.388C64.5176 13.388 60.7096 17.298 60.7096 22.398ZM81.2414 24.71C81.2414 30.456 85.6274 31.136 87.8374 31.136C88.5174 31.136 88.9934 31.068 88.9934 31.068V28.144C88.9934 28.144 88.6874 28.212 88.2114 28.212C86.9534 28.212 84.5394 27.77 84.5394 24.336V16.686H88.6874V14.034H84.5394V9.07H81.3434V14.034H78.9974V16.686H81.2414V24.71ZM92.6789 10.362H96.0109V6.996H92.6789V10.362ZM92.7129 31H96.0109V13.796H92.7129V31ZM105.26 31H109.068L115.426 13.796H111.958L107.776 25.424C107.436 26.376 107.198 27.77 107.164 27.77H107.096C107.062 27.77 106.858 26.376 106.518 25.424L102.336 13.796H98.8337L105.26 31ZM117.056 22.398C117.056 27.498 120.762 31.408 126.168 31.408C130.282 31.408 132.832 28.96 132.832 28.96L131.472 26.546C131.472 26.546 129.33 28.552 126.372 28.552C123.312 28.552 120.626 26.648 120.456 22.874H133.002C133.002 22.874 133.104 21.888 133.104 21.446C133.104 16.992 130.52 13.388 125.658 13.388C120.762 13.388 117.056 16.924 117.056 22.398ZM120.558 20.392C121.034 17.57 123.074 16.006 125.59 16.006C127.8 16.006 129.636 17.434 129.738 20.392H120.558ZM136.153 18.862C136.153 25.9 141.219 31.408 148.427 31.408C154.445 31.408 157.743 27.6 157.743 27.6L155.941 25.186C155.941 25.186 153.051 28.314 148.529 28.314C143.191 28.314 139.621 23.962 139.621 18.828C139.621 13.728 143.123 9.648 148.495 9.648C152.643 9.648 155.431 12.266 155.431 12.266L157.097 9.75C157.097 9.75 154.139 6.588 148.359 6.588C141.389 6.588 136.153 11.892 136.153 18.862ZM161.643 31H164.941V22.942C164.941 22.126 165.009 21.344 165.213 20.664C165.927 18.182 168.069 16.414 170.653 16.414C173.407 16.414 173.917 18.318 173.917 20.732V31H177.215V19.984C177.215 15.598 175.345 13.388 171.299 13.388C167.865 13.388 165.689 15.564 164.941 17.23H164.873C164.873 17.23 164.941 16.618 164.941 15.802V6.996H161.643V31ZM182.129 31H185.427V23.962C185.427 22.908 185.529 21.854 185.835 20.868C186.617 18.318 188.555 16.822 190.663 16.822C191.173 16.822 191.615 16.924 191.615 16.924V13.66C191.615 13.66 191.207 13.592 190.765 13.592C188.113 13.592 186.107 15.564 185.325 18.08H185.257C185.257 18.08 185.325 17.502 185.325 16.788V13.796H182.129V31ZM194.845 10.362H198.177V6.996H194.845V10.362ZM194.879 31H198.177V13.796H194.879V31ZM201.952 28.892C201.952 28.892 204.264 31.408 208.48 31.408C212.254 31.408 214.702 29.266 214.702 26.41C214.702 20.766 205.862 21.446 205.862 18.352C205.862 16.856 207.256 16.244 208.684 16.244C211.404 16.244 212.934 17.774 212.934 17.774L214.26 15.292C214.26 15.292 212.492 13.388 208.718 13.388C205.284 13.388 202.496 15.156 202.496 18.284C202.496 23.894 211.336 23.248 211.336 26.41C211.336 27.804 209.908 28.552 208.48 28.552C205.488 28.552 203.55 26.546 203.55 26.546L201.952 28.892ZM219.3 24.71C219.3 30.456 223.686 31.136 225.896 31.136C226.576 31.136 227.052 31.068 227.052 31.068V28.144C227.052 28.144 226.746 28.212 226.27 28.212C225.012 28.212 222.598 27.77 222.598 24.336V16.686H226.746V14.034H222.598V9.07H219.402V14.034H217.056V16.686H219.3V24.71ZM230.738 10.362H234.07V6.996H230.738V10.362ZM230.772 31H234.07V13.796H230.772V31ZM237.844 26.172C237.844 29.606 240.734 31.408 243.692 31.408C247.806 31.408 249.2 28.008 249.2 28.008H249.268C249.268 28.008 249.2 28.586 249.2 29.368V31H252.26V20.12C252.26 15.768 249.812 13.388 245.46 13.388C241.516 13.388 239.034 15.428 239.034 15.428L240.394 17.842C240.394 17.842 242.536 16.176 245.188 16.176C247.364 16.176 248.962 17.128 248.962 19.95V20.256H248.214C245.324 20.256 237.844 20.494 237.844 26.172ZM241.176 26.002C241.176 22.908 245.664 22.738 248.146 22.738H248.996V23.282C248.996 25.832 247.194 28.756 244.406 28.756C242.264 28.756 241.176 27.396 241.176 26.002ZM257.201 31H260.499V22.942C260.499 22.092 260.567 21.31 260.771 20.63C261.485 18.148 263.593 16.414 266.211 16.414C268.965 16.414 269.475 18.318 269.475 20.732V31H272.773V19.984C272.773 15.598 270.903 13.388 266.857 13.388C263.117 13.388 261.077 15.836 260.397 17.332H260.329C260.329 17.332 260.397 16.754 260.397 16.074V13.796H257.201V31ZM277.654 10.362H280.986V6.996H277.654V10.362ZM277.688 31H280.986V13.796H277.688V31ZM286.868 24.71C286.868 30.456 291.254 31.136 293.464 31.136C294.144 31.136 294.62 31.068 294.62 31.068V28.144C294.62 28.144 294.314 28.212 293.838 28.212C292.58 28.212 290.166 27.77 290.166 24.336V16.686H294.314V14.034H290.166V9.07H286.97V14.034H284.624V16.686H286.868V24.71ZM295.926 37.086C295.926 37.086 297.32 38.14 299.258 38.14C301.672 38.14 303.78 36.746 304.834 34.094L312.892 13.796H309.322L305.14 25.084C304.834 25.968 304.562 27.124 304.562 27.124H304.494C304.494 27.124 304.188 25.934 303.848 25.05L299.53 13.796H295.824L303.032 30.796L302.182 32.768C301.536 34.332 300.414 35.284 299.088 35.284C298.034 35.284 297.082 34.57 297.082 34.57L295.926 37.086Z"/></svg></a>
+        <p>Helping you live God's Word: real, practical Christianity for everyday life.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/activechristianity" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h2V4h-2.5C10.9 4 10 5.8 10 8v2H8v4h2v7h4v-7h2.3l.7-4h-3V8.5c0-.3.2-.5.5-.5z"/></svg></a>
+          <a href="https://www.instagram.com/activechristianity" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.8" cy="7.2" r="1.1"/></svg></a>
+          <a href="https://www.youtube.com/@activechristianity" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.2c-.2-1.4-1.2-2.3-2.6-2.4C16.4 5.6 14.2 5.5 12 5.5s-4.4.1-6.4.3C4.2 5.9 3.2 6.8 3 8.2 2.8 9.4 2.8 10.7 2.8 12s0 2.6.2 3.8c.2 1.4 1.2 2.3 2.6 2.4 2 .2 4.2.3 6.4.3s4.4-.1 6.4-.3c1.4-.1 2.4-1 2.6-2.4.2-1.2.2-2.5.2-3.8s0-2.6-.2-3.8zM10 15V9l5.2 3z"/></svg></a>
+          <a href="https://open.spotify.com/" aria-label="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 9.6c3-.9 6.4-.6 9 .9M8 12.6c2.5-.7 5.2-.4 7.3.8M8.6 15.3c1.9-.5 3.9-.3 5.5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+        </div>
       </div>
-      <nav aria-label="Explore"><h3>Explore</h3><ul><li><a href="#themes">Theme pages</a></li><li><a href="#featured">Posts</a></li><li><a href="#testimonies">Testimonies</a></li><li><a href="#wallpapers">Wallpapers</a></li></ul></nav>
-      <nav aria-label="Watch and listen"><h3>Watch &amp; listen</h3><ul><li><a href="#watch">Videos</a></li><li><a href="#watch">Playlists</a></li><li><a href="#watch">Messages</a></li><li><a href="#watch">Songs</a></li></ul></nav>
-      <nav aria-label="About"><h3>About</h3><ul><li><a href="#">About us</a></li><li><a href="#">Contact</a></li><li><a href="#">Cookie policy</a></li><li><a href="#">Terms of use</a></li></ul></nav>
+      <nav aria-label="Explore"><h3>Explore</h3><ul><li><a href="#">Latest</a></li><li><a href="#themes">Themes</a></li><li><a href="#">Topics</a></li><li><a href="#listen">Playlists</a></li><li><a href="#watch">Videos</a></li><li><a href="#">Wallpapers</a></li></ul></nav>
+      <nav aria-label="Listen"><h3>Listen</h3><ul><li><a href="#">Podcast: Living the Gospel</a></li><li><a href="#">Songs and playlists</a></li><li><a href="#">Podcast feed (RSS)</a></li><li><a href="#">Latest posts (RSS)</a></li></ul></nav>
+      <nav aria-label="About"><h3>About</h3><ul><li><a href="#">About us</a></li><li><a href="#">Podcast</a></li><li><a href="#">Glossary</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Cookie policy</a></li></ul></nav>
     </div>
-    <div class="foot-bottom">
-      <p>© 2026 ActiveChristianity®</p>
-      <a href="#top" class="to-top">Back to the light <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    <div class="foot-base">
+      <p>&copy; 2026 Hidden Treasures Foundation &middot; Stiftelsen Skjulte Skatters Forlag</p>
+      <p class="foot-verse"><em>"Your word is a lamp to my feet and a light to my path."</em> Psalm 119:105</p>
     </div>
+    <p class="foot-small">Scripture taken from the New King James Version&reg;, unless otherwise specified. Copyright &copy; 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>
   </div>
 </footer>
 
 <!-- Search -->
-<dialog class="search-dialog" id="search" aria-label="Search ActiveChristianity">
-  <form method="dialog" class="search-box" role="search">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <label class="sr-only" for="search-input">Search themes, posts and videos</label>
-    <input id="search-input" type="search" placeholder="Search themes, posts, videos..." autocomplete="off">
-    <button class="close-btn" value="close" aria-label="Close search">Esc</button>
-  </form>
-  <p class="search-hint">Popular themes</p>
+<dialog class="search-dialog" id="search" aria-label="Search">
+  <div class="search-box">
+    <svg class="i-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+    <label class="sr-only" for="search-input">Search ActiveChristianity</label>
+    <input id="search-input" type="search" placeholder="Search articles, songs and videos" autocomplete="off">
+    <button type="button" class="close-btn" id="search-close">Esc</button>
+  </div>
+  <p class="search-hint" id="search-hint">Popular right now</p>
   <ul class="search-results" id="search-results"></ul>
 </dialog>
 
-<!-- Mobile menu -->
+<!-- Menu (phones) -->
 <dialog class="menu-dialog" id="menu" aria-label="Menu">
-  <form method="dialog"><button class="close-btn menu-close" value="close" aria-label="Close menu">Close</button></form>
-  <nav aria-label="Mobile">
-    <ul>
-      <li><a href="#explore">Explore</a></li>
-      <li><a href="#themes">Themes</a></li>
-      <li><a href="#formats">Reading plans</a></li>
-      <li><a href="#watch">Watch &amp; listen</a></li>
-      <li><a href="#testimonies">Testimonies</a></li>
-      <li><a href="#wallpapers">Wallpapers</a></li>
-      <li><a href="#">About us</a></li>
-    </ul>
-  </nav>
+  <div class="menu-top"><svg class="logo" viewBox="0 0 314 39" role="img" aria-label="ActiveChristianity"><g fill="#ffae0c"><path d="M9 3C9 1.34315 10.3431 0 12 0H14C15.6569 0 17 1.34315 17 3V5C17 6.65685 15.6569 8 14 8H12C10.3431 8 9 6.65685 9 5V3Z"/><path d="M18 12C18 10.3431 19.3431 9 21 9H23C24.6569 9 26 10.3431 26 12V14C26 15.6569 24.6569 17 23 17H21C19.3431 17 18 15.6569 18 14V12Z"/><path d="M9 34C9 32.3431 10.3431 31 12 31H14C15.6569 31 17 32.3431 17 34V36C17 37.6569 15.6569 39 14 39H12C10.3431 39 9 37.6569 9 36V34Z"/><path d="M0 14V12C0 10.3431 1.34315 9 3 9H14C15.6569 9 17 10.3431 17 12V27C17 28.6569 15.6569 30 14 30H12C10.3431 30 9 28.6569 9 27V17H3C1.34315 17 0 15.6569 0 14Z"/></g><path fill="currentColor" d="M55.578 31H59.08L50.444 6.996H46.908L38.272 31H41.74L44.12 24.098H53.164L55.578 31ZM48.71 10.294C48.71 10.294 49.22 12.47 49.628 13.694L52.28 21.31H45.004L47.69 13.694C48.098 12.47 48.642 10.294 48.642 10.294H48.71ZM60.7096 22.398C60.7096 27.566 64.5176 31.408 69.9236 31.408C74.4116 31.408 76.7916 28.654 76.7916 28.654L75.4656 26.24C75.4656 26.24 73.3576 28.552 70.1616 28.552C66.5916 28.552 64.0756 25.866 64.0756 22.364C64.0756 18.828 66.5916 16.244 70.0596 16.244C72.9836 16.244 74.8196 18.216 74.8196 18.216L76.3836 15.904C76.3836 15.904 74.2416 13.388 69.9236 13.388C64.5176 13.388 60.7096 17.298 60.7096 22.398ZM81.2414 24.71C81.2414 30.456 85.6274 31.136 87.8374 31.136C88.5174 31.136 88.9934 31.068 88.9934 31.068V28.144C88.9934 28.144 88.6874 28.212 88.2114 28.212C86.9534 28.212 84.5394 27.77 84.5394 24.336V16.686H88.6874V14.034H84.5394V9.07H81.3434V14.034H78.9974V16.686H81.2414V24.71ZM92.6789 10.362H96.0109V6.996H92.6789V10.362ZM92.7129 31H96.0109V13.796H92.7129V31ZM105.26 31H109.068L115.426 13.796H111.958L107.776 25.424C107.436 26.376 107.198 27.77 107.164 27.77H107.096C107.062 27.77 106.858 26.376 106.518 25.424L102.336 13.796H98.8337L105.26 31ZM117.056 22.398C117.056 27.498 120.762 31.408 126.168 31.408C130.282 31.408 132.832 28.96 132.832 28.96L131.472 26.546C131.472 26.546 129.33 28.552 126.372 28.552C123.312 28.552 120.626 26.648 120.456 22.874H133.002C133.002 22.874 133.104 21.888 133.104 21.446C133.104 16.992 130.52 13.388 125.658 13.388C120.762 13.388 117.056 16.924 117.056 22.398ZM120.558 20.392C121.034 17.57 123.074 16.006 125.59 16.006C127.8 16.006 129.636 17.434 129.738 20.392H120.558ZM136.153 18.862C136.153 25.9 141.219 31.408 148.427 31.408C154.445 31.408 157.743 27.6 157.743 27.6L155.941 25.186C155.941 25.186 153.051 28.314 148.529 28.314C143.191 28.314 139.621 23.962 139.621 18.828C139.621 13.728 143.123 9.648 148.495 9.648C152.643 9.648 155.431 12.266 155.431 12.266L157.097 9.75C157.097 9.75 154.139 6.588 148.359 6.588C141.389 6.588 136.153 11.892 136.153 18.862ZM161.643 31H164.941V22.942C164.941 22.126 165.009 21.344 165.213 20.664C165.927 18.182 168.069 16.414 170.653 16.414C173.407 16.414 173.917 18.318 173.917 20.732V31H177.215V19.984C177.215 15.598 175.345 13.388 171.299 13.388C167.865 13.388 165.689 15.564 164.941 17.23H164.873C164.873 17.23 164.941 16.618 164.941 15.802V6.996H161.643V31ZM182.129 31H185.427V23.962C185.427 22.908 185.529 21.854 185.835 20.868C186.617 18.318 188.555 16.822 190.663 16.822C191.173 16.822 191.615 16.924 191.615 16.924V13.66C191.615 13.66 191.207 13.592 190.765 13.592C188.113 13.592 186.107 15.564 185.325 18.08H185.257C185.257 18.08 185.325 17.502 185.325 16.788V13.796H182.129V31ZM194.845 10.362H198.177V6.996H194.845V10.362ZM194.879 31H198.177V13.796H194.879V31ZM201.952 28.892C201.952 28.892 204.264 31.408 208.48 31.408C212.254 31.408 214.702 29.266 214.702 26.41C214.702 20.766 205.862 21.446 205.862 18.352C205.862 16.856 207.256 16.244 208.684 16.244C211.404 16.244 212.934 17.774 212.934 17.774L214.26 15.292C214.26 15.292 212.492 13.388 208.718 13.388C205.284 13.388 202.496 15.156 202.496 18.284C202.496 23.894 211.336 23.248 211.336 26.41C211.336 27.804 209.908 28.552 208.48 28.552C205.488 28.552 203.55 26.546 203.55 26.546L201.952 28.892ZM219.3 24.71C219.3 30.456 223.686 31.136 225.896 31.136C226.576 31.136 227.052 31.068 227.052 31.068V28.144C227.052 28.144 226.746 28.212 226.27 28.212C225.012 28.212 222.598 27.77 222.598 24.336V16.686H226.746V14.034H222.598V9.07H219.402V14.034H217.056V16.686H219.3V24.71ZM230.738 10.362H234.07V6.996H230.738V10.362ZM230.772 31H234.07V13.796H230.772V31ZM237.844 26.172C237.844 29.606 240.734 31.408 243.692 31.408C247.806 31.408 249.2 28.008 249.2 28.008H249.268C249.268 28.008 249.2 28.586 249.2 29.368V31H252.26V20.12C252.26 15.768 249.812 13.388 245.46 13.388C241.516 13.388 239.034 15.428 239.034 15.428L240.394 17.842C240.394 17.842 242.536 16.176 245.188 16.176C247.364 16.176 248.962 17.128 248.962 19.95V20.256H248.214C245.324 20.256 237.844 20.494 237.844 26.172ZM241.176 26.002C241.176 22.908 245.664 22.738 248.146 22.738H248.996V23.282C248.996 25.832 247.194 28.756 244.406 28.756C242.264 28.756 241.176 27.396 241.176 26.002ZM257.201 31H260.499V22.942C260.499 22.092 260.567 21.31 260.771 20.63C261.485 18.148 263.593 16.414 266.211 16.414C268.965 16.414 269.475 18.318 269.475 20.732V31H272.773V19.984C272.773 15.598 270.903 13.388 266.857 13.388C263.117 13.388 261.077 15.836 260.397 17.332H260.329C260.329 17.332 260.397 16.754 260.397 16.074V13.796H257.201V31ZM277.654 10.362H280.986V6.996H277.654V10.362ZM277.688 31H280.986V13.796H277.688V31ZM286.868 24.71C286.868 30.456 291.254 31.136 293.464 31.136C294.144 31.136 294.62 31.068 294.62 31.068V28.144C294.62 28.144 294.314 28.212 293.838 28.212C292.58 28.212 290.166 27.77 290.166 24.336V16.686H294.314V14.034H290.166V9.07H286.97V14.034H284.624V16.686H286.868V24.71ZM295.926 37.086C295.926 37.086 297.32 38.14 299.258 38.14C301.672 38.14 303.78 36.746 304.834 34.094L312.892 13.796H309.322L305.14 25.084C304.834 25.968 304.562 27.124 304.562 27.124H304.494C304.494 27.124 304.188 25.934 303.848 25.05L299.53 13.796H295.824L303.032 30.796L302.182 32.768C301.536 34.332 300.414 35.284 299.088 35.284C298.034 35.284 297.082 34.57 297.082 34.57L295.926 37.086Z"/></svg><button type="button" class="close-btn" id="menu-close">Close</button></div>
+  <ul>
+    <li><a href="#themes">Themes</a></li>
+    <li><a href="#listen">Playlists</a></li>
+    <li><a href="#watch">Videos</a></li>
+    <li><a href="#explore">Explore</a></li>
+    <li><a href="#finder">Find help</a></li>
+    <li><a href="#formats">Reading plans</a></li>
+  </ul>
 </dialog>
 
-<!-- Voice-first topic reel -->
+<!-- Voice-first reel -->
 <dialog class="reel-dialog" id="reel" aria-labelledby="reel-title">
   <div class="reel">
     <video class="reel-video" id="reel-video" muted loop playsinline preload="none"></video>
     <div class="reel-shade"></div>
     <div class="reel-bars" id="reel-bars" aria-hidden="true"></div>
     <div class="reel-top">
-      <p class="reel-speaker"><span class="reel-avatar" aria-hidden="true"></span><span><strong id="reel-title">Theme</strong><em>Voice intro · sample footage</em></span></p>
+      <p class="reel-speaker"><span class="reel-avatar" aria-hidden="true"><svg class="mark" viewBox="0 0 26 39" aria-hidden="true"><g fill="#ffae0c"><path d="M9 3C9 1.34315 10.3431 0 12 0H14C15.6569 0 17 1.34315 17 3V5C17 6.65685 15.6569 8 14 8H12C10.3431 8 9 6.65685 9 5V3Z"/><path d="M18 12C18 10.3431 19.3431 9 21 9H23C24.6569 9 26 10.3431 26 12V14C26 15.6569 24.6569 17 23 17H21C19.3431 17 18 15.6569 18 14V12Z"/><path d="M9 34C9 32.3431 10.3431 31 12 31H14C15.6569 31 17 32.3431 17 34V36C17 37.6569 15.6569 39 14 39H12C10.3431 39 9 37.6569 9 36V34Z"/><path d="M0 14V12C0 10.3431 1.34315 9 3 9H14C15.6569 9 17 10.3431 17 12V27C17 28.6569 15.6569 30 14 30H12C10.3431 30 9 28.6569 9 27V17H3C1.34315 17 0 15.6569 0 14Z"/></g></svg></span><span><strong id="reel-title">Theme</strong><em>Voice intro &middot; sample footage</em></span></p>
       <div class="reel-ctrls">
         <button type="button" class="reel-btn" id="reel-sound" aria-pressed="false" aria-label="Turn voice on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="snd-on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="snd-off" d="M16 9l5 6M21 9l-5 6"/></svg></button>
         <button type="button" class="reel-btn" id="reel-close" aria-label="Close intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -474,7 +402,7 @@
       <p class="reel-end-h">Continue with</p>
       <div class="reel-end-grid">
         <a href="#formats" class="reel-opt"><strong>Read</strong><span>Articles</span></a>
-        <a href="#formats" class="reel-opt"><strong>Listen</strong><span>Podcasts</span></a>
+        <a href="#listen" class="reel-opt"><strong>Listen</strong><span>Podcasts and songs</span></a>
         <a href="#watch" class="reel-opt"><strong>Watch</strong><span>Videos</span></a>
         <a href="#formats" class="reel-opt"><strong>Plan</strong><span>5 days</span></a>
       </div>
@@ -487,22 +415,20 @@
 
 <!-- Share sheet -->
 <dialog class="share-dialog" id="share" aria-labelledby="share-h">
-  <div class="share-inner">
-    <div class="share-top"><h2 id="share-h">Share</h2><button type="button" class="close-btn" id="share-close">Close</button></div>
-    <canvas class="share-card" id="share-canvas" width="1080" height="1350" role="img" aria-label="Verse image preview"></canvas>
-    <div class="share-actions">
-      <button type="button" class="pill-btn" id="share-save" hidden>Save image</button>
-      <button type="button" class="pill-btn" id="share-copy">Copy link</button>
-      <a class="pill-btn" id="share-wa" href="#" rel="noopener" target="_blank">WhatsApp</a>
-      <a class="pill-btn" id="share-fb" href="#" rel="noopener" target="_blank">Facebook</a>
-      <a class="pill-btn" id="share-x" href="#" rel="noopener" target="_blank">X</a>
-    </div>
-    <p class="share-msg" id="share-msg" role="status"></p>
+  <div class="share-top"><h2 id="share-h">Share</h2><button type="button" class="close-btn" id="share-close">Close</button></div>
+  <canvas class="share-card" id="share-canvas" width="1080" height="1350" role="img" aria-label="Verse image preview"></canvas>
+  <div class="share-actions">
+    <button type="button" class="pill-btn" id="share-save" hidden>Save image</button>
+    <button type="button" class="pill-btn" id="share-copy">Copy link</button>
+    <a class="pill-btn" id="share-wa" href="#" rel="noopener" target="_blank">WhatsApp</a>
+    <a class="pill-btn" id="share-fb" href="#" rel="noopener" target="_blank">Facebook</a>
+    <a class="pill-btn" id="share-x" href="#" rel="noopener" target="_blank">X</a>
   </div>
+  <p class="share-msg" id="share-msg" role="status"></p>
 </dialog>
 
 <!-- AI assistant -->
-<button type="button" class="ask-fab" aria-haspopup="dialog" aria-controls="assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span>Ask a question</span></button>
+<button type="button" class="ask-fab" aria-haspopup="dialog" aria-controls="assistant"><svg class="i-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span>Ask a question</span></button>
 <dialog class="assistant" id="assistant" aria-labelledby="as-h">
   <div class="as-inner">
     <header class="as-head">
@@ -527,9 +453,6 @@
   </div>
 </dialog>
 
-<script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/vendor/lenis.min.js"></script>
 <script src="js/content.js"></script>
 <script src="js/main.js"></script>
 <script src="js/features.js"></script>

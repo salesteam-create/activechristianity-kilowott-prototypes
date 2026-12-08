@@ -75,6 +75,9 @@ window.AC_THOUGHTS = [
 
 /* Voice-first topic intros: short scripts read aloud over footage before any text. */
 window.AC_REELS = {
+  'Armor of God': { video: 'light', lines: ['Every Christian is in a battle, whether we notice it or not.', 'God has not left us without protection.', 'Truth, righteousness, faith and the Word of God: the whole armor.', 'Let us see how to put it on, every day.'] },
+  'Challenges and difficulties': { video: 'clouds', lines: ['Hard times come to everyone.', 'The question is not why, but what God wants to do in you through them.', 'Count it all joy, says James. The testing of your faith produces patience.', 'Here are people who found that this is true.'] },
+  'Christianity today': { video: 'light', lines: ['What does it mean to be a Christian in today\'s world?', 'Not only to believe, but to live what Jesus taught.', 'In a time of noise and division, His words are as clear as ever.', 'Let us look at how to live them out now.'] },
   'Self-image': { video: 'clouds', lines: ['Do you ever look in the mirror and feel you are not enough?', 'God made you with care, and He sees more in you than you see in yourself.', 'You do not have to stay discouraged by your weaknesses.', 'Let us look at what the Bible says about who you really are.'] },
   'For young people': { video: 'clouds', lines: ['You only live once. So what do you want your life to be about?', 'Being young and following Jesus is not about missing out.', 'It is about a life that grows better every year.', 'Here are honest stories from people your age.'] },
   'Anxiety and worry': { video: 'clouds', lines: ['If your mind is racing right now, take a breath.', 'The Bible does not just say "do not worry". It gives a way out.', 'Bring everything to God in prayer, with thanksgiving.', 'And His peace will guard your heart and mind.'] },

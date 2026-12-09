@@ -81,9 +81,7 @@
 @media (max-width:860px){.ask-photo{display:none}}
 
 .quiet-card{position:relative;display:block;width:100%;height:clamp(200px,26vw,300px);margin:0 0 28px;padding:0;border:0;border-radius:22px;overflow:hidden;background:#2a241e url(../assets/img/light-poster.jpg) center/cover;color:#fff;text-align:left;isolation:isolate}
-.qc-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
 .quiet-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,14,6,.72),rgba(20,14,6,.1) 70%)}
-.quiet-card:hover .qc-video{transform:scale(1.04)}
 .qc-text{position:absolute;left:clamp(20px,4vw,40px);bottom:clamp(20px,3vw,32px);display:flex;align-items:center;gap:16px}
 .qc-play{width:60px;height:60px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#ffd27a,#ffae0c);animation:ring 2.8s ease-out infinite}
 .qc-play svg{width:20px;height:20px;fill:var(--ink);margin-left:3px}

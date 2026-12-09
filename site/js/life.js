@@ -9,7 +9,7 @@
   hp.addEventListener('click', () => { if (hv.paused) { userPaused = false; hv.play().catch(() => {}); } else { userPaused = true; hv.pause(); } });
   hv.addEventListener('play', setBtn); hv.addEventListener('pause', setBtn);
   setBtn();
-  const vids = [[hv, () => !userPaused], ...[...document.querySelectorAll('.qc-video')].map(v => [v, () => !reduce])];
+  const vids = [[hv, () => !userPaused]];
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       const entry = vids.find(([v]) => v === e.target.closest('figure, button')?.querySelector('video') || v === e.target);

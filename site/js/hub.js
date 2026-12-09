@@ -313,6 +313,7 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
     addMsg('me', q);
     if (CRISIS.test(q)) { const c = addMsg('bot'); c.classList.add('crisis-msg'); c.append(crisisCard()); }
     const box = addMsg('bot'); box.classList.add('thinking'); box.append(el('p', '', 'Thinking...'));
+    $('#chat').classList.add('busy');
     chatBusy = true; sendBtn.disabled = true; chatState.textContent = 'Reading the Scriptures...';
     const steps = [];
     try {
@@ -350,6 +351,7 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
       const ids = (m.picks.length ? m.picks : [{ id: 'master-helping' }, { id: 'close-jesus' }]).slice(0, 3).map(p => p.id);
       box.append(readList(ids));
     } finally {
+      $('#chat').classList.remove('busy');
       chatBusy = false; sendBtn.disabled = false; chatState.textContent = 'Ready when you are'; ctrl = null;
       log.scrollTop = log.scrollHeight;
     }
@@ -515,12 +517,14 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
       foot.append(el('span', 'wp-meta', `${name(x)} · ${ago(x.ts || Date.now())}`));
       const n = M.prayed[x.id] || 0, mine = myPrayed().includes(x.id);
       const b = el('button', 'prayed-btn' + (mine ? ' on' : '')); b.type = 'button';
+      if (S.pop === x.id && mine) { b.classList.add('pop'); S.pop = null; }
       b.setAttribute('aria-pressed', String(mine));
       b.append(el('span', '', mine ? 'You prayed' : 'I prayed'), el('b', '', n ? String(n) : ''));
       b.setAttribute('aria-label', `${mine ? 'You prayed' : 'I prayed'}${n ? ', ' + n + (n === 1 ? ' person has' : ' people have') + ' prayed' : ''}`);
       b.disabled = !S.db || !S.me;
       b.addEventListener('click', () => {
         b.disabled = true;
+        S.pop = x.id;
         writeMine(d => { d.prayed = d.prayed.includes(x.id) ? d.prayed.filter(i => i !== x.id) : [...d.prayed, x.id]; })
           .catch(e => alert(postError(e))).finally(() => { b.disabled = false; });
       });

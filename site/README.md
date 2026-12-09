@@ -6,13 +6,17 @@ Static prototype of activechristianity.org as a calm place where people bring th
 Aaron's editorial direction: warm paper background, Newsreader headings with Inter body text, amber accent from the logo, white cards, sand only for the two "conversation" areas (the Bible guide and the prayer wall). On phones a bottom tab bar (Today, Help, Ask, Community, Pray) jumps between sections, and details open in bottom sheets instead of new pages.
 
 ## Sections
-1. Today: title, search, four quick links (I need help, Ask a question, Pray, Daily quiz) and the Thought for the day.
+1. Today: title, search, four quick links (I need help, Ask a question, Pray, Daily quiz), a slow cloud film with a verse to rest on, the Thought for the day and a trust strip (Rooted in Scripture, Real stories, Safe and kind, Free for everyone).
 2. Find help: 12 needs (anxiety, temptation, guilt, grief, loneliness, doubt, family and anger, self-worth, purpose, discouragement, feeling far from God, illness). Each opens a sheet with a verse, a short word, a prayer you can pray along with, three reads, a 30-second voice intro and "Talk it through". Below the grid, "describe it in your own words" (typed or spoken) finds verses, reads and a prayer with AI.
-3. Ask: the Bible guide, an AI you can type or speak to. See "Bible guide" below.
-4. Community: questions posted by readers and replies from other readers (Recent, Unanswered, Mine).
-5. Pray: 11 prayers for specific moments, "Take a quiet minute" (guided pause with Scripture), and a prayer wall with "I prayed".
-6. Learn: daily Bible quiz (5 questions, kind feedback with the verse, no leaderboards) and the 5-day reading plan.
-7. Watch and listen, mission, footer.
+3. Stories of real change: a video testimony and three short quotes taken word for word from published testimonies on activechristianity.org.
+4. Ask: the Bible guide, an AI you can type or speak to. See "Bible guide" below.
+5. Community: questions posted by readers and replies from other readers (Recent, Unanswered, Mine).
+6. Pray: 11 prayers for specific moments, "Take a quiet minute" (guided pause with Scripture), and a prayer wall with "I prayed".
+7. Learn: daily Bible quiz (5 questions, kind feedback with the verse, no leaderboards) and the 5-day reading plan.
+8. Watch and listen, mission, footer.
+
+## Images, film and motion (css/life.css, js/life.js)
+Photos sit beside text in a calm rhythm (need tiles, stories, the Bible guide, quiz and plan banners). Films play muted only while on screen, pause when the tab is hidden, never autoplay under reduced motion, and the hero film has a pause button. Micro animations are small and slow: staggered entrance, a breathing sun on the Thought for the day, typing dots and a status dot while the guide answers, a flame pop on "I prayed", a glow or gentle shake on quiz answers, and a dot under the active tab. All are switched off by `prefers-reduced-motion`. The photos next to the testimony quotes are illustrative, not the authors.
 
 ## Bible guide (js/hub.js)
 - Answers from the Bible first, then ActiveChristianity's teaching, and labels the two: Bible references appear as verse chips and under "From the Bible"; ActiveChristianity's teaching is introduced as such and cited under "From ActiveChristianity".
@@ -42,6 +46,9 @@ Any static server, e.g. `python3 -m http.server` inside `site/`. Outside the cla
 
 ## Accessibility
 Skip link, landmarks, visible focus, 44px targets on phones, dialogs with Escape and light dismiss, live regions for answers, `prefers-reduced-motion` support, readable without JavaScript.
+
+## Preview
+`thumb.jpg` (1200x630) is the share preview for the published page.
 
 ## Assets
 - Videos: client-supplied (`assets/video`), re-encoded for web.

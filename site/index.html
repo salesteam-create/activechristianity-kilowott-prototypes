@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ActiveChristianity</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="description" content="Find help, ask questions about life and faith, pray together and grow in God's Word.">
 <meta name="theme-color" content="#fbf8f3">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 39'><g fill='%23ffae0c'><path d='M9 3C9 1.34315 10.3431 0 12 0H14C15.6569 0 17 1.34315 17 3V5C17 6.65685 15.6569 8 14 8H12C10.3431 8 9 6.65685 9 5V3Z'/><path d='M18 12C18 10.3431 19.3431 9 21 9H23C24.6569 9 26 10.3431 26 12V14C26 15.6569 24.6569 17 23 17H21C19.3431 17 18 15.6569 18 14V12Z'/><path d='M9 34C9 32.3431 10.3431 31 12 31H14C15.6569 31 17 32.3431 17 34V36C17 37.6569 15.6569 39 14 39H12C10.3431 39 9 37.6569 9 36V34Z'/><path d='M0 14V12C0 10.3431 1.34315 9 3 9H14C15.6569 9 17 10.3431 17 12V27C17 28.6569 15.6569 30 14 30H12C10.3431 30 9 28.6569 9 27V17H3C1.34315 17 0 15.6569 0 14Z'/></g></svg>">
@@ -13,6 +14,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/features.css">
 <link rel="stylesheet" href="css/hub.css">
+<link rel="stylesheet" href="css/life.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,6 +41,7 @@
   <!-- TODAY -->
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap hero-in">
+     <div class="hero-text">
       <svg class="mark" viewBox="0 0 26 39" aria-hidden="true"><g fill="#ffae0c"><path d="M9 3C9 1.34315 10.3431 0 12 0H14C15.6569 0 17 1.34315 17 3V5C17 6.65685 15.6569 8 14 8H12C10.3431 8 9 6.65685 9 5V3Z"/><path d="M18 12C18 10.3431 19.3431 9 21 9H23C24.6569 9 26 10.3431 26 12V14C26 15.6569 24.6569 17 23 17H21C19.3431 17 18 15.6569 18 14V12Z"/><path d="M9 34C9 32.3431 10.3431 31 12 31H14C15.6569 31 17 32.3431 17 34V36C17 37.6569 15.6569 39 14 39H12C10.3431 39 9 37.6569 9 36V34Z"/><path d="M0 14V12C0 10.3431 1.34315 9 3 9H14C15.6569 9 17 10.3431 17 12V27C17 28.6569 15.6569 30 14 30H12C10.3431 30 9 28.6569 9 27V17H3C1.34315 17 0 15.6569 0 14Z"/></g></svg>
       <h1 id="hero-title">Helping you<br>live God's Word</h1>
       <p class="hero-sub">A quiet place to bring your questions, find help and pray together.</p>
@@ -54,6 +57,16 @@
         <a href="#pray"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1.6 2 2.5 3.6 2.5 5.2A2.5 2.5 0 0 1 12 10.7a2.5 2.5 0 0 1-2.5-2.5C9.5 6.6 10.4 5 12 3z"/><path d="M9 13h6l-1 8h-4z"/></svg></span>Pray</a>
         <a href="#learn"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg></span>Daily quiz</a>
       </nav>
+     </div>
+      <figure class="hero-media">
+        <video class="hero-video" id="hero-video" muted loop playsinline preload="metadata" poster="assets/img/clouds-poster.jpg" aria-hidden="true"><source src="assets/video/clouds.mp4" type="video/mp4"></video>
+        <figcaption class="hero-verse">
+          <span class="hv-label">Verse to rest on</span>
+          <span class="hv-text">"Come to Me, all you who labor and are heavy laden, and I will give you rest."</span>
+          <span class="hv-ref">Matthew 11:28</span>
+        </figcaption>
+        <button type="button" class="hero-pause" id="hero-pause" aria-label="Pause background video"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+      </figure>
     </div>
 
     <aside class="thought reveal" id="thought" aria-labelledby="thought-h" aria-busy="false">
@@ -81,6 +94,15 @@
         <p class="th-note" id="th-note">Curated from ActiveChristianity and sister sites</p>
       </div>
     </aside>
+
+    <div class="wrap">
+      <ul class="trust-strip" aria-label="Why you can trust this place">
+        <li class="reveal"><span class="ts-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10M11 7.5v5M8.5 10h5"/></svg></span><strong>Rooted in Scripture</strong><span>Every answer shows the verses it rests on.</span></li>
+        <li class="reveal"><span class="ts-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M15.5 5.8a3 3 0 0 1 0 5.4M17 14.2c1.8.6 3 2.4 3.5 4.8"/></svg></span><strong>Real stories</strong><span>Testimonies from ordinary Christians.</span></li>
+        <li class="reveal"><span class="ts-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><strong>Safe and kind</strong><span>Moderated, and anonymous if you prefer.</span></li>
+        <li class="reveal"><span class="ts-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><strong>Free for everyone</strong><span>From the Hidden Treasures Foundation.</span></li>
+      </ul>
+    </div>
   </section>
 
   <!-- FIND HELP -->
@@ -117,6 +139,32 @@
     </div>
   </section>
 
+  <!-- STORIES -->
+  <section class="stories" id="stories" aria-labelledby="stories-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Stories of real change</p><h2 id="stories-title" class="h2">You are not the first to face this</h2></div>
+        <a class="more" href="https://activechristianity.org/series/victory-over-sin-testimony-collection">More stories &rarr;</a>
+      </div>
+      <div class="stories-grid">
+        <a class="story-feature reveal" href="https://activechristianity.org/how-the-love-of-jesus-changed-me-personal-testimony-video">
+          <img src="assets/ac/w-0.webp" alt="A still from Andrea's video testimony" loading="lazy">
+          <span class="sf-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="sf-text">
+            <span class="kind">Video testimony &middot; 7 min</span>
+            <strong>How the love of Jesus changed me</strong>
+            <span>Andrea found that the love of Jesus can break negative thought patterns and low self-esteem.</span>
+          </span>
+        </a>
+        <ul class="story-quotes">
+          <li class="reveal"><a href="https://activechristianity.org/how-loneliness-lost-its-grip-on-me"><img src="assets/img/p-lake.webp" alt="" loading="lazy"><span><q>I consciously took up a battle in my thought life against thoughts of loneliness, discouragement and self-pity, and let the peace of God rule in my heart.</q><em>How loneliness lost its grip on me</em></span></a></li>
+          <li class="reveal"><a href="https://activechristianity.org/bomb-threat-peace-amidst-panic"><img src="assets/img/s-dusk.webp" alt="" loading="lazy"><span><q>While panic prevailed all around me, all I felt was a deep sense of inner peace.</q><em>Bomb threat: Peace amidst the panic</em></span></a></li>
+          <li class="reveal"><a href="https://activechristianity.org/i-was-ready-to-give-up-on-faith-but-god-wouldnt-give-up-on-me"><img src="assets/img/p-mist.webp" alt="" loading="lazy"><span><q>I was extremely discouraged in my fight against sin and I was ready to throw in the towel.</q><em>I was ready to give up on faith, but God wouldn't give up on me</em></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- ASK -->
   <section class="ask" id="ask" aria-labelledby="ask-title">
     <div class="wrap ask-grid">
@@ -129,6 +177,10 @@
           <li><strong>Clearly labelled.</strong> What the Bible says, and what ActiveChristianity teaches, are shown separately.</li>
           <li><strong>Honest.</strong> If the Bible does not settle something, the guide says so.</li>
         </ul>
+        <figure class="ask-photo reveal">
+          <img src="assets/img/p-bible.webp" alt="An open Bible in warm light" loading="lazy">
+          <figcaption>"Your word is a lamp to my feet and a light to my path." <span>Psalm 119:105</span></figcaption>
+        </figure>
         <p class="ask-small">The guide is an AI. It does not replace your church, a pastor or professional help.</p>
       </div>
       <div class="chat reveal" id="chat">
@@ -187,8 +239,14 @@
           <h2 id="pray-title" class="h2">Prayers for when you need words</h2>
           <p class="sec-note">Short prayers you can read, or listen to and pray along.</p>
         </div>
-        <button type="button" class="quiet-btn" data-reel="A quiet minute"><span class="qb-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span><strong>Take a quiet minute</strong><em>A guided pause with Scripture</em></span></button>
       </div>
+      <button type="button" class="quiet-card reveal" data-reel="A quiet minute">
+        <video class="qc-video" muted loop playsinline preload="none" poster="assets/img/light-poster.jpg" aria-hidden="true"><source src="assets/video/light.mp4" type="video/mp4"></video>
+        <span class="qc-text">
+          <span class="qc-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span><strong>Take a quiet minute</strong><em>A one-minute guided pause with Scripture, spoken over film</em></span>
+        </span>
+      </button>
       <ul class="prayers" id="prayers" aria-label="Prayers">
         <li><button type="button" class="prayer-card" data-prayer="anxious"><strong>When I&#x27;m anxious</strong><span>For worry and racing thoughts</span></button></li>
 <li><button type="button" class="prayer-card" data-prayer="exam"><strong>Before an exam or interview</strong><span>For focus and calm</span></button></li>
@@ -236,6 +294,7 @@
       </div>
       <div class="learn-grid">
         <div class="quiz reveal" id="quiz" aria-labelledby="quiz-h">
+          <div class="card-banner" aria-hidden="true"><img src="assets/img/v-book.webp" alt="" loading="lazy"></div>
           <div class="quiz-top">
             <div><h3 id="quiz-h" class="h3">Daily Bible quiz</h3><p id="quiz-sub">5 questions. No scores to compare, just something to learn.</p></div>
             <span class="quiz-count" id="quiz-count" aria-live="polite">1 / 5</span>
@@ -243,6 +302,7 @@
           <div class="quiz-body" id="quiz-body"></div>
         </div>
         <div class="plan-card reveal" id="formats">
+          <div class="card-banner" aria-hidden="true"><img src="assets/img/p-mist.webp" alt="" loading="lazy"></div>
           <div class="plan">
             <div class="plan-head">
               <div><p class="eyebrow">Reading plan</p><h3 class="h3">Peace instead of worry</h3><p id="plan-status">5 days, about 5 minutes a day</p></div>
@@ -398,5 +458,6 @@
 <script src="js/main.js"></script>
 <script src="js/features.js"></script>
 <script src="js/hub.js"></script>
+<script src="js/life.js"></script>
 </body>
 </html>

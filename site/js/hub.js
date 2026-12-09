@@ -248,27 +248,74 @@ PRAYERS: ${PRAYERS.map(p => p.id + ' = ' + p.title).join('; ')}
 HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
 
   const addMsg = (who, text) => { const m = el('div', 'msg ' + who); if (text) m.append(el('p', '', text)); log.append(m); log.scrollTop = log.scrollHeight; return m; };
-  // [[Ref]] becomes a verse chip linking to the passage; [id] becomes a numbered source link
-  const renderAnswer = (box, text, final, steps) => {
-    box.textContent = '';
-    const refs = [], used = [];
-    text.trim().split(/\n{2,}/).forEach(par => {
-      const p = el('p'); let last = 0;
+  // Answers appear word by word, like someone talking: each word fades in from a soft blur.
+  // [[Ref]] becomes a verse chip linking to the passage; [id] becomes a numbered source link.
+  // The sources, next steps and Listen button follow once the last word is in.
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tokenize = (text, final) => {
+    let t = text.replace(/^\s+/, '');
+    if (!final) {
+      const o2 = t.lastIndexOf('[['); if (o2 > -1 && t.indexOf(']]', o2) < 0) t = t.slice(0, o2);
+      const o1 = t.lastIndexOf('['); if (o1 > -1 && t.indexOf(']', o1) < 0) t = t.slice(0, o1);
+    }
+    const refs = [], used = [], pars = [];
+    t.split(/\n{2,}/).forEach(par => {
+      const toks = []; let last = 0;
+      const words = s => (s.match(/\S+\s*|\s+/g) || []).forEach(w => toks.push({ k: 'w', s: w }));
       par.replace(/\[\[([^\]]{3,40})\]\]|\[([a-z0-9-]+)\]/gi, (m, ref, id, idx) => {
-        p.append(document.createTextNode(par.slice(last, idx))); last = idx + m.length;
-        if (ref) {
-          const r = ref.trim(); if (!refs.includes(r)) refs.push(r);
-          const a = el('a', 'vref', r); a.href = bg(r); a.target = '_blank'; a.rel = 'noopener'; p.append(a);
-        } else {
-          const c = byId(id);
-          if (c) { if (!used.includes(c)) used.push(c); const a = el('a', 'cite', String(used.indexOf(c) + 1)); a.href = url(c); a.title = c.title; p.append(a); }
-        }
+        words(par.slice(last, idx)); last = idx + m.length;
+        if (ref) { const r = ref.trim(); if (!refs.includes(r)) refs.push(r); toks.push({ k: 'v', s: r }); }
+        else { const c = byId(id); if (c) { if (!used.includes(c)) used.push(c); toks.push({ k: 'c', c, n: used.indexOf(c) + 1 }); } }
         return m;
       });
-      p.append(document.createTextNode(par.slice(last).replace(/\[\[?[^\]]*$/, '')));
-      box.append(p);
+      words(par.slice(last));
+      if (toks.some(x => x.k !== 'w' || x.s.trim())) pars.push(toks);
     });
-    if (!final) return;
+    if (!final && pars.length) { const lp = pars[pars.length - 1], lt = lp[lp.length - 1]; if (lt && lt.k === 'w' && !/\s$/.test(lt.s)) lp.pop(); }
+    return { pars, refs, used };
+  };
+  const tokenNode = x => {
+    if (x.k === 'w') { if (!x.s.trim()) return document.createTextNode(x.s); const s = el('span', 'w', x.s); return s; }
+    if (x.k === 'v') { const a = el('a', 'vref w', x.s); a.href = bg(x.s); a.target = '_blank'; a.rel = 'noopener'; return a; }
+    const a = el('a', 'cite w', String(x.n)); a.href = url(x.c); a.title = x.c.title; return a;
+  };
+  const speaker = box => {
+    let pars = [], shown = 0, pi = 0, ti = 0, done = null, raf = 0, lastT = 0, carry = 0;
+    const total = () => pars.reduce((n, p) => n + p.length, 0);
+    const stick = () => { if (log.scrollHeight - log.scrollTop - log.clientHeight < 160) log.scrollTop = log.scrollHeight; };
+    const put = () => {
+      while (pi < pars.length && ti >= pars[pi].length) { pi++; ti = 0; }
+      if (pi >= pars.length) return false;
+      let p = box.querySelectorAll(':scope > p')[pi];
+      if (!p) { p = el('p'); box.append(p); }
+      p.append(tokenNode(pars[pi][ti])); ti++; shown++;
+      return true;
+    };
+    const tick = now => {
+      raf = 0;
+      const dt = lastT ? Math.min(now - lastT, 100) : 16; lastT = now;
+      const backlog = total() - shown;
+      const rate = 16 + Math.min(backlog, 120) * 0.45; // words per second, quicker when far behind
+      carry += dt / 1000 * rate;
+      let moved = false;
+      while (carry >= 1 && put()) { carry -= 1; moved = true; }
+      if (moved) stick();
+      if (shown < total()) raf = requestAnimationFrame(tick);
+      else { carry = 0; lastT = 0; if (done) { const d = done; done = null; d(); } }
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    return {
+      update(text, final) {
+        const tk = tokenize(text, final); pars = tk.pars;
+        if (box.classList.contains('thinking') && total()) { box.classList.remove('thinking'); box.textContent = ''; }
+        if (REDUCE) { while (put()); stick(); return Promise.resolve(tk); }
+        kick();
+        return final ? new Promise(r => { done = () => r(tk); if (shown >= total()) { done = null; r(tk); } }) : Promise.resolve(tk);
+      }
+    };
+  };
+  const renderExtras = (box, text, tk, steps) => {
+    const { refs, used } = tk, extras = [];
     if (refs.length) {
       const sec = el('div', 'src-sec'); sec.append(el('p', 'src-h', 'From the Bible'));
       const ul = el('ul', 'src-verses');
@@ -278,25 +325,23 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
         const a = el('a', '', r + (v ? ' (NKJV)' : ': read the passage')); a.href = bg(r); a.target = '_blank'; a.rel = 'noopener';
         li.append(a); ul.append(li);
       });
-      sec.append(ul); box.append(sec);
+      sec.append(ul); extras.push(sec);
     }
     if (used.length) {
       const sec = el('div', 'src-sec'); sec.append(el('p', 'src-h', 'From ActiveChristianity'));
       const ol = el('ol', 'src-list');
       used.forEach(c => { const li = el('li'); const a = el('a', '', c.title); a.href = url(c); li.append(a, el('span', '', ' · ' + src(c))); ol.append(li); });
-      sec.append(ol); box.append(sec);
+      sec.append(ol); extras.push(sec);
     }
-    if (steps && steps.length) {
-      const row = el('div', 'next-steps');
-      steps.forEach(s => row.append(s));
-      box.append(row);
-    }
+    if (steps && steps.length) { const row = el('div', 'next-steps'); steps.forEach(s => row.append(s)); extras.push(row); }
     const tools = el('div', 'msg-tools');
     const lis = btn('icon-text', 'Listen', 'wave'); lis.dataset.label = 'Listen';
     if (!Voice.available) lis.hidden = true;
     const plain = text.replace(/\[\[([^\]]+)\]\]/g, '$1').replace(/\[[a-z0-9-]+\]/gi, '').replace(/\s+([.,;:])/g, '$1');
     prayAlong(lis, plain.split(/\n{2,}/).map(s => s.trim()).filter(Boolean), [...box.querySelectorAll(':scope > p')]);
-    tools.append(lis); box.append(tools);
+    tools.append(lis); extras.push(tools);
+    extras.forEach((n, i) => { n.classList.add('after'); n.style.animationDelay = (i * 0.14) + 's'; box.append(n); });
+    log.scrollTop = log.scrollHeight;
   };
   const stepButton = (kind, id) => {
     if (kind === 'prayer' && prayerById(id)) { const b = btn('pill-btn sm', 'Pray: ' + prayerById(id).title, 'wave'); b.addEventListener('click', () => openPrayer(id)); return b; }
@@ -331,12 +376,14 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
           execute: ({ kind, id }) => { const b = stepButton(kind, id); if (!b) throw new Error('Unknown id'); if (steps.length < 2) steps.push(b); return { ok: true }; } }
       ];
       ctrl = new AbortController();
-      const opts = { modelTier: 'default', signal: ctrl.signal, onText: ({ text }) => { box.classList.remove('thinking'); chatState.textContent = 'Writing...'; renderAnswer(box, text, false); log.scrollTop = log.scrollHeight; } };
+      const sp = speaker(box);
+      const opts = { modelTier: 'default', signal: ctrl.signal, onText: ({ text }) => { chatState.textContent = 'Answering...'; sp.update(text, false); } };
       let res;
       try { res = await cap.sample(input, { ...opts, tools }); }
       catch (e) { if (e?.code === 'tools_unavailable' || e?.code === 'invalid_request') res = await cap.sample(input, { ...opts, cache: false }); else throw e; }
+      const tk = await sp.update(res.text, true);
       box.classList.remove('thinking');
-      renderAnswer(box, res.text, true, steps);
+      renderExtras(box, res.text, tk, steps);
       turns.push({ role: 'assistant', content: res.text });
       if (readAloud) box.querySelector('.msg-tools .icon-text')?.click();
     } catch (err) {

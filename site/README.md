@@ -9,7 +9,8 @@ Aaron's editorial direction: warm paper background, Newsreader headings with Int
 1. Today: title, search, four quick links (I need help, Ask a question, Pray, Daily quiz), a full-width warm church photograph with everything centred: headline, a search bar whose placeholder cycles through short sayings of Jesus and verses (NKJV), and five quick-link pills (I need help, Ask a question, Community, Pray, Daily quiz), then the Thought for the day and a trust strip (Rooted in Scripture, Real stories, Safe and kind, Free for everyone).
 2. Find help: 12 needs (anxiety, temptation, guilt, grief, loneliness, doubt, family and anger, self-worth, purpose, discouragement, feeling far from God, illness). Each opens a sheet with a verse, a short word, a prayer you can pray along with, three reads, a 30-second voice intro and "Talk it through". Below the grid, "describe it in your own words" (typed or spoken) finds verses, reads and a prayer with AI.
 3. Stories of real change: a video testimony and three short quotes taken word for word from published testimonies on activechristianity.org.
-4. Ask: the Bible guide, an AI you can type or speak to. See "Bible guide" below.
+4. Ask: the Bible guide, centred as the main focus, with the trust notes in a row underneath. Answers appear word by word like someone talking (each word clears from a soft blur); the verse list, sources, next steps and Listen follow once the last word is in. With reduced motion the answer appears at once.
+   The guide, an AI you can type or speak to. See "Bible guide" below.
 5. Community: questions posted by readers and replies from other readers (Recent, Unanswered, Mine).
 6. Pray: 11 prayers for specific moments, "Take a quiet minute" (guided pause with Scripture), and a prayer wall with "I prayed".
 7. Learn: daily Bible quiz (5 questions, kind feedback with the verse, no leaderboards) and the 5-day reading plan.

@@ -132,7 +132,6 @@ ${corpus}`, { modelTier: 'quick', cache: false });
   /* =====================================================================
      2. AI SEARCH BY PROBLEM
      ===================================================================== */
-  const needForm = $('#need-form'), needInput = $('#need-input'), results = $('#need-results');
   const SYN = {
     'Anxiety and worry': ['anx', 'worr', 'fear', 'stress', 'panic', 'future', 'sleep', 'afraid', 'nervous', 'peace'],
     'Temptation and sin': ['sin', 'tempt', 'fall', 'addict', 'porn', 'lust', 'habit', 'again', 'guilt', 'victory', 'overcome'],
@@ -162,80 +161,6 @@ ${corpus}`, { modelTier: 'quick', cache: false });
       picks: scored.map(x => ({ id: x.c.id, why: '' }))
     };
   };
-
-  const renderResults = (data, q, ai) => {
-    results.textContent = '';
-    results.append(el('p', 'nr-intro', data.intro));
-    const v = verse(data.verse);
-    if (v) {
-      const vb = el('div', 'nr-verse');
-      vb.append(el('p', '', `"${v.text}"`), el('span', '', v.ref));
-      results.append(vb);
-    }
-    const ul = el('ul', 'nr-list');
-    data.picks.map(p => ({ ...p, c: byId(p.id) })).filter(p => p.c).forEach(({ c, why }) => {
-      const li = el('li');
-      const a = el('a'); a.href = url(c);
-      const img = el('img'); img.src = `assets/img/${c.img}.webp`; img.alt = ''; img.loading = 'lazy';
-      const body = el('div');
-      body.append(el('span', 'nr-type', src(c)), el('strong', '', c.title), el('p', '', why || c.excerpt));
-      a.append(img, body); li.append(a); ul.append(li);
-    });
-    results.append(ul);
-    const foot = el('div', 'nr-foot');
-    const follow = el('button', 'pill-btn', 'Ask a follow-up question'); follow.type = 'button';
-    follow.addEventListener('click', () => openAssistant(q));
-    foot.append(follow, el('span', 'nr-note', ai ? 'Suggested by AI from ActiveChristianity content' : 'Suggested by keyword matching'));
-    results.append(foot);
-  };
-
-  needForm.addEventListener('submit', async e => {
-    e.preventDefault();
-    const q = needInput.value.trim();
-    if (q.length < 3) { needInput.focus(); return; }
-    results.setAttribute('aria-busy', 'true');
-    results.textContent = '';
-    const load = el('div', 'nr-loading'); load.append(el('span'), el('span'), el('span'), el('p', '', 'Finding the best reads for you...'));
-    results.append(load);
-    if (innerWidth < 900) results.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    try {
-      if (!cap.sample) throw { code: 'unavailable' };
-      const res = await cap.sample.json(
-        `A visitor to ActiveChristianity describes what they are struggling with: "${q.replace(/"/g, "'").slice(0, 600)}"
-Choose up to 4 items from CONTENT that would help them most (prefer a mix of article, testimony and podcast), and one verse reference from VERSES.
-For each item write "why": one short, kind sentence (max 18 words) saying why it fits their situation. Write "intro": one compassionate sentence (max 22 words) addressed to them. Do not give medical or legal advice. If they mention harming themselves, make the intro urge them to contact a trusted person or local emergency services right now.
-Return JSON only: {"intro": string, "verse": reference, "picks": [{"id": id, "why": string}]}
-
-VERSES:
-${verseList}
-
-CONTENT (id | site | type | theme | title | excerpt):
-${corpus}`, { modelTier: 'quick' });
-      const picks = Array.isArray(res?.picks) ? res.picks.filter(p => byId(p?.id)).slice(0, 4).map(p => ({ id: p.id, why: String(p.why || '').slice(0, 160) })) : [];
-      if (!picks.length) throw { code: 'bad_output' };
-      renderResults({ intro: String(res.intro || 'Here are some places to start.').slice(0, 220), verse: verse(res.verse) ? res.verse : localMatch(q).verse, picks }, q, true);
-    } catch (err) {
-      renderResults(localMatch(q), q, false);
-    } finally { results.setAttribute('aria-busy', 'false'); }
-  });
-  $$('.finder .chip').forEach(ch => ch.addEventListener('click', () => { needInput.value = ch.dataset.q; needForm.requestSubmit(); }));
-  needInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); needForm.requestSubmit(); } });
-
-  // dictation: speak your problem instead of typing
-  const mic = $('#need-mic');
-  document.addEventListener('ac:caps', () => {
-    const d = cap.dictation; if (!d) return;
-    mic.hidden = false;
-    let base = '';
-    d.onPartial?.(({ text }) => { needInput.value = (base + ' ' + text).trim(); });
-    d.onFinal?.(({ text }) => { base = (base + ' ' + text).trim(); needInput.value = base; });
-    d.onState?.(({ state }) => { const on = state === 'listening' || state === 'starting'; mic.classList.toggle('on', on); mic.setAttribute('aria-pressed', String(on)); });
-    mic.addEventListener('click', () => {
-      if (mic.classList.contains('on')) { d.stop().catch(() => {}); return; }
-      base = needInput.value.trim();
-      d.start().catch(e => { if (e?.code === 'not_granted') mic.hidden = true; });
-    });
-  });
 
   /* =====================================================================
      3. VOICE-FIRST REELS
@@ -310,47 +235,6 @@ ${corpus}`, { modelTier: 'quick' });
   /* =====================================================================
      4. ONE MESSAGE, FOUR WAYS + READING PLAN
      ===================================================================== */
-  const ftabs = $$('.fmt-tabs [role=tab]');
-  const selectF = t => {
-    ftabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
-    if (t.id !== 'ft-watch') { $('#fmt-video').pause(); clearInterval(capTimer); }
-  };
-  ftabs.forEach((t, i) => {
-    t.addEventListener('click', () => selectF(t));
-    t.addEventListener('keydown', e => {
-      const n = { ArrowRight: (i + 1) % ftabs.length, ArrowLeft: (i - 1 + ftabs.length) % ftabs.length, Home: 0, End: ftabs.length - 1 }[e.key];
-      if (n != null) { e.preventDefault(); ftabs[n].focus(); selectF(ftabs[n]); }
-    });
-  });
-  const points = $$('#fmt-points li').map(li => li.textContent);
-  const playBtn = $('#fmt-play'), listenNote = $('#fmt-listen-note'), listenWrap = $('.fmt-listen');
-  playBtn.addEventListener('click', async () => {
-    if (listenWrap.classList.contains('speaking')) { Voice.stop(); return; }
-    listenWrap.classList.add('speaking'); playBtn.setAttribute('aria-label', 'Stop the audio summary');
-    try {
-      await Voice.speak(['Be anxious for nothing. A commandment and a solution.', ...points], i => {
-        listenNote.textContent = i === 0 ? 'Be anxious for nothing: A commandment and a solution' : points[i - 1];
-        $$('#fmt-points li').forEach((li, j) => li.classList.toggle('reading', j === i - 1));
-      });
-      listenNote.textContent = 'Finished. Continue with the 5-day plan, or read the full article.';
-    } catch (e) {
-      if (e?.code === 'unavailable' || e?.code === 'not_granted') listenNote.textContent = 'Audio is not available in this view. In the live site this plays the narrated recording.';
-      else listenNote.textContent = 'Stopped.';
-    } finally {
-      listenWrap.classList.remove('speaking'); playBtn.setAttribute('aria-label', 'Play the audio summary');
-      $$('#fmt-points li').forEach(li => li.classList.remove('reading'));
-    }
-  });
-  let capTimer = null;
-  const fv = $('#fmt-video'), fcap = $('#fmt-caption'), wBtn = $('#fmt-watch-btn');
-  wBtn.addEventListener('click', () => {
-    if (!fv.paused) { fv.pause(); clearInterval(capTimer); wBtn.textContent = 'Play short video'; return; }
-    fv.play().catch(() => {}); wBtn.textContent = 'Pause';
-    let k = 0; fcap.textContent = points[0];
-    clearInterval(capTimer);
-    capTimer = setInterval(() => { k = (k + 1) % points.length; fcap.classList.remove('in'); void fcap.offsetWidth; fcap.textContent = points[k]; fcap.classList.add('in'); }, 4200);
-  });
-
   const PLAN = [
     { verse: 'Philippians 4:6', read: 'be-anxious' },
     { verse: '1 Peter 5:7', read: 'cast-care' },
@@ -365,9 +249,10 @@ ${corpus}`, { modelTier: 'quick' });
   const daysEl = $('#plan-days');
   const renderPlan = () => {
     daysEl.textContent = '';
+    const nextDay = PLAN.findIndex((_, i) => !plan.done.includes(i));
     PLAN.forEach((d, i) => {
       const v = verse(d.verse), c = byId(d.read), done = plan.done.includes(i);
-      const li = el('li', done ? 'done' : '');
+      const li = el('li', (done ? 'done' : '') + (i === nextDay ? ' next' : ''));
       const chk = el('button', 'day-check'); chk.type = 'button';
       chk.setAttribute('aria-pressed', String(done)); chk.setAttribute('aria-label', `Mark day ${i + 1} as ${done ? 'not done' : 'done'}`);
       chk.addEventListener('click', () => {
@@ -463,107 +348,6 @@ ${corpus}`, { modelTier: 'quick' });
     }, 'image/png');
   });
 
-  /* =====================================================================
-     6. AI ASSISTANT
-     ===================================================================== */
-  const asDlg = $('#assistant'), log = $('#as-log'), asForm = $('#as-form'), asInput = $('#as-input');
-  const history = [];
-  const PREAMBLE = `You are the assistant on ActiveChristianity.org, a Christian website whose message is that through faith, the Holy Spirit and obedience to God's Word, a Christian can get victory over sin and live a life of growth, peace and joy.
-Rules:
-- Answer from the CONTENT below (ActiveChristianity and its sister sites Sanctification.org and Hidden Treasures) and well-known Bible passages. Keep to ActiveChristianity's message; do not take sides in denominational debates.
-- Be warm, clear and practical. Under 140 words. Short paragraphs, no headings, no markdown.
-- After a sentence that draws on an item, cite it as [id] using ids from CONTENT. Never invent ids, titles or quotes.
-- If the question is outside Christian life and faith (medical, legal, financial, political), say kindly that you can't help with that here.
-- If someone mentions self-harm, abuse or crisis, first urge them to contact a trusted person or local emergency services right now.
-
-CONTENT (id | site | type | theme | title | excerpt):
-${corpus}`;
-
-  function openAssistant(q) {
-    if (!asDlg.open) asDlg.showModal();
-    if (q) { asInput.value = q; asForm.requestSubmit(); } else asInput.focus();
-  }
-  const renderAnswer = (box, text, final) => {
-    box.textContent = '';
-    const used = [];
-    text.split(/\n{2,}/).forEach(par => {
-      const p = el('p');
-      let last = 0;
-      par.replace(/\[([a-z0-9-]+)\]/gi, (m, id, idx) => {
-        p.append(document.createTextNode(par.slice(last, idx)));
-        last = idx + m.length;
-        const c = byId(id);
-        if (c) {
-          if (!used.includes(c)) used.push(c);
-          const a = el('a', 'cite', String(used.indexOf(c) + 1)); a.href = url(c); a.title = c.title;
-          p.append(a);
-        }
-        return m;
-      });
-      p.append(document.createTextNode(par.slice(last).replace(/\[[a-z0-9-]*$/i, '')));
-      box.append(p);
-    });
-    if (final && used.length) {
-      const srcList = el('ol', 'as-sources');
-      used.forEach(c => { const li = el('li'); const a = el('a', '', c.title); a.href = url(c); li.append(el('span', '', src(c) + ' · '), a); srcList.append(li); });
-      box.append(srcList);
-    }
-  };
-  const addMsg = (who, text) => { const m = el('div', 'as-msg ' + who); if (text) m.append(el('p', '', text)); log.append(m); log.scrollTop = log.scrollHeight; return m; };
-
-  asForm.addEventListener('submit', async e => {
-    e.preventDefault();
-    const q = asInput.value.trim(); if (!q) return;
-    asInput.value = '';
-    $('#as-suggest')?.remove();
-    addMsg('me', q);
-    const box = addMsg('bot'); box.classList.add('thinking'); box.append(el('p', '', 'Thinking...'));
-    asForm.querySelector('button').disabled = true;
-    try {
-      if (!cap.sample) throw { code: 'unavailable' };
-      history.push({ role: 'user', content: q });
-      const turns = history.slice(-6);
-      const input = turns.map((t, i) => i === 0 && t.role === 'user' ? { role: 'user', content: PREAMBLE + '\n\nQuestion: ' + t.content } : t);
-      if (input[0].role !== 'user') input.shift();
-      const { text } = await cap.sample(input, {
-        modelTier: 'quick', cache: false,
-        onText: ({ text }) => { box.classList.remove('thinking'); renderAnswer(box, text, false); log.scrollTop = log.scrollHeight; }
-      });
-      box.classList.remove('thinking');
-      renderAnswer(box, text, true);
-      history.push({ role: 'assistant', content: text });
-    } catch (err) {
-      history.pop();
-      box.classList.remove('thinking'); box.textContent = '';
-      const m = localMatch(q);
-      box.append(el('p', '', err?.code === 'not_granted'
-        ? 'The assistant needs your permission to use Claude. Meanwhile, these articles may help:'
-        : 'The live assistant is not available in this view. In the full site it answers from all our articles. These may help:'));
-      const ol = el('ol', 'as-sources');
-      (m.picks.length ? m.picks : [{ id: 'master-helping' }, { id: 'victory-meaning' }]).slice(0, 3).forEach(p => {
-        const c = byId(p.id); const li = el('li'); const a = el('a', '', c.title); a.href = url(c); li.append(el('span', '', src(c) + ' · '), a); ol.append(li);
-      });
-      box.append(ol);
-    } finally {
-      asForm.querySelector('button').disabled = false; asInput.focus(); log.scrollTop = log.scrollHeight;
-    }
-  });
-  $$('#as-suggest button').forEach(b => b.addEventListener('click', () => { asInput.value = b.textContent; asForm.requestSubmit(); }));
-  $$('.ask-open, .ask-fab').forEach(b => b.addEventListener('click', () => openAssistant()));
-  $('#as-close').addEventListener('click', () => asDlg.close());
-  asDlg.addEventListener('click', e => { if (e.target === asDlg) asDlg.close(); });
-
-  // search dialog: offer to ask the assistant
-  const sInput = $('#search-input'), sList = $('#search-results');
-  sInput.addEventListener('input', () => {
-    const q = sInput.value.trim(); if (q.length < 3) return;
-    const li = el('li'); const b = el('button', 'search-ask'); b.type = 'button';
-    b.append(el('span', '', `Ask: "${q}"`), el('em', '', 'AI assistant'));
-    b.addEventListener('click', () => { $('#search').close(); openAssistant(q); });
-    li.append(b); sList.prepend(li);
-  });
-
-  // hide the floating button while the hero is in view on small screens
-  const fab = $('.ask-fab');
-  new IntersectionObserver(([en]) => fab.classList.toggle('show', !en.isIntersecting), { threshold: 0.35 }).observe($('.hero'));
+  /* shared helpers for hub.js */
+  window.ACX = { $, $$, el, reduce, C, V, BASE, byId, verse, url, src, cap, ready, use, Voice, localMatch, openShare, openReel, corpus, verseList };
 }

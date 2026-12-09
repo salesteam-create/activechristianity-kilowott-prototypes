@@ -1,44 +1,49 @@
-# ActiveChristianity homepage redesign (prototype)
+# ActiveChristianity homepage: discussion hub (prototype)
 
-Static prototype of a redesigned activechristianity.org homepage. Direction: Sky: Children of the Light, heavenly light and gradients, White Desert style scroll storytelling.
+Static prototype of activechristianity.org as a calm place where people bring their questions and problems, find help in the Bible, pray together and grow. Everything important sits on one homepage, one idea per section.
 
 ## Design
-Rebuilt to follow Aaron's editorial direction for ActiveChristianity: warm paper background, Newsreader headings with Inter body text, amber accent from the logo, calm content cards and one dark band for video. Thumbnails in `assets/ac` were cropped from his prototype's screenshots (1x resolution; production uses the CMS originals).
+Aaron's editorial direction: warm paper background, Newsreader headings with Inter body text, amber accent from the logo, white cards, sand only for the two "conversation" areas (the Bible guide and the prayer wall). On phones a bottom tab bar (Today, Help, Ask, Community, Pray) jumps between sections, and details open in bottom sheets instead of new pages.
 
 ## Sections
-1. Hero: logo cross, title, search, and the Thought for the day widget.
-2. Featured: lead "Listen" story plus three cards.
-3. "What are you going through?" AI search by problem.
-4. New here? Start with these.
-5. Watch (dark band).
-6. Themes rail: each theme opens a voice-first reel.
-7. One message, four ways: read, listen, watch, or follow a 5-day plan.
-8. Listen: playlists rail.
-9. Verse of the day with wallpaper and share card.
-10. Latest, Explore by format, mission statement, footer.
+1. Today: title, search, four quick links (I need help, Ask a question, Pray, Daily quiz) and the Thought for the day.
+2. Find help: 12 needs (anxiety, temptation, guilt, grief, loneliness, doubt, family and anger, self-worth, purpose, discouragement, feeling far from God, illness). Each opens a sheet with a verse, a short word, a prayer you can pray along with, three reads, a 30-second voice intro and "Talk it through". Below the grid, "describe it in your own words" (typed or spoken) finds verses, reads and a prayer with AI.
+3. Ask: the Bible guide, an AI you can type or speak to. See "Bible guide" below.
+4. Community: questions posted by readers and replies from other readers (Recent, Unanswered, Mine).
+5. Pray: 11 prayers for specific moments, "Take a quiet minute" (guided pause with Scripture), and a prayer wall with "I prayed".
+6. Learn: daily Bible quiz (5 questions, kind feedback with the verse, no leaderboards) and the 5-day reading plan.
+7. Watch and listen, mission, footer.
 
-## Practical features (js/features.js)
-- Thought for the day: rotates daily from curated sets (verse + two excerpts + reflection). "New thought" asks AI to curate a new one, choosing only from listed verses and content ids. Listen and Share.
-- AI search by problem: the visitor describes a struggle (typed or spoken); AI picks up to 4 items and a verse from the content index and says why each fits. Keyword fallback when AI is not available.
-- Voice-first reels: each theme opens with a spoken intro and synced captions over film, then offers Read, Listen, Watch, Plan.
-- Multiple formats: summary, audio read-aloud with follow-along highlight, short captioned video, reading plan with progress saved on the device.
-- Sharing (YouVersion style): verse image card, save image, copy link, WhatsApp, Facebook, X; "Read it with a friend" for plans.
-- AI assistant: answers from site content with numbered source links, safety and scope rules, follow-up from search.
+## Bible guide (js/hub.js)
+- Answers from the Bible first, then ActiveChristianity's teaching, and labels the two: Bible references appear as verse chips and under "From the Bible"; ActiveChristianity's teaching is introduced as such and cited under "From ActiveChristianity".
+- Verse wording is only shown from the NKJV verse library (`AC_VERSES`, 50 verses). Any other passage is given as a reference that links to the full text, never quoted from memory.
+- Says plainly when the Bible does not settle a question, and does not take sides between churches.
+- Agentic: it can search the community for similar questions and attach a next step (a prayer, a help page or the reading plan) as a button under its answer.
+- Voice: speak your question (dictation) and have answers read aloud (Claude voice).
+- Safety: messages that mention self-harm, suicide, abuse or danger show a support card with helplines before anything else. The same check runs on community posts and prayer requests.
+- No AI can be guaranteed 100% correct. The grounding rules above reduce errors and make every claim checkable; the page says the guide is an AI and does not replace a church, pastor or professional help.
 
-AI and voice run through the claude.ai artifact runtime (sample, tts, dictation, downloads) when viewed there, and fall back to local behaviour elsewhere. Scripture text is never written by AI: it only picks references from a fixed list.
+## Community and prayer wall (shared data)
+Stored with the artifact `db` capability: one document per person at `people/<id>` holding their questions, replies, prayer requests, the requests they prayed for and posts they reported. Everyone can read, each person writes only their own document, the owner can remove any post. "I prayed" and report counts are worked out by reading, not by shared counters.
+- Anonymous by default; an optional first name can be added.
+- Posting guidelines are shown before posting, including that anyone who opens the page can read posts and that the time posted is visible.
+- Report: a post reported by two people is hidden for everyone except the owner, who sees "Reported" and can remove it.
+- Example posts are marked "Example post".
+- Production needs a real backend with sign-in, moderation queue, rate limits and abuse filtering.
 
-## Production notes
-- `js/content.js` is a 28-item sample of real articles. Production needs the full CMS export, a search index (embeddings) and a server-side AI endpoint.
-- Sister sites (Sanctification.org, Hidden Treasures) are represented by 9 excerpts quoted from their live pages. Production should pull them from each site's feed or API.
-- Reels use an AI voice over stock footage here; production should use real people filmed speaking.
+## Content (js/hub-content.js)
+DRAFT for editorial review: the 12 "a word for you" texts, 11 prayers, 6 new voice intros and 30 quiz questions were written for this prototype. Quiz answers were checked against the referenced passages. Verse texts are NKJV.
 
-## Accessibility
-Skip link, landmarks, visible focus, 44px targets, pause buttons on all moving video, full `prefers-reduced-motion` support, ARIA tabs with arrow keys, search dialog (Ctrl/Cmd + K), content readable without JavaScript.
+## Other features (js/features.js)
+Thought for the day (curated rotation, AI refresh), voice-first reels, reading plan with progress saved on the device, and a share sheet that makes a verse image card.
 
 ## Run
-Any static server, e.g. `python3 -m http.server` inside `site/`.
+Any static server, e.g. `python3 -m http.server` inside `site/`. Outside the claude.ai viewer the AI, voice and community fall back gracefully (keyword matching, browser speech, a note that the community needs the published version).
+
+## Accessibility
+Skip link, landmarks, visible focus, 44px targets on phones, dialogs with Escape and light dismiss, live regions for answers, `prefers-reduced-motion` support, readable without JavaScript.
 
 ## Assets
 - Videos: client-supplied (`assets/video`), re-encoded for web.
-- Photos: Unsplash (free licence), placeholders for the client's own imagery.
+- Photos: Unsplash (free licence) placeholders for the client's own imagery; thumbnails in `assets/ac` cropped from Aaron's prototype at 1x.
 - Fonts: Newsreader + Inter (Google Fonts).

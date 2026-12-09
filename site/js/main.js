@@ -19,9 +19,11 @@
   const C = window.AC_CONTENT || [], BASE = window.AC_BASE || '/';
   const INDEX = [
     ...C.map(c => ({ t: c.title, k: c.site ? c.site + ' · ' + c.type : c.type, u: c.href || BASE + c.path, x: (c.excerpt + ' ' + c.theme).toLowerCase() })),
-    ...$$('.card h3 a, .pl-card a, .fmt-grid a').map(a => ({ t: a.textContent.trim().split('\n')[0], k: a.closest('.watch') ? 'Video' : a.closest('.listen') ? 'Playlist' : a.closest('.explore') ? 'Format' : 'Article', u: a.href, x: '' }))
+    ...$$('.card h3 a').map(a => ({ t: a.textContent.trim(), k: 'Video', u: a.href, x: '' }))
   ];
-  const seen = new Set(); const IDX = INDEX.filter(i => i.t && !seen.has(i.t) && seen.add(i.t));
+  const seen = new Set(); let IDX = INDEX.filter(i => i.t && !seen.has(i.t) && seen.add(i.t));
+  /* hub.js adds needs, prayers and community questions; those open in the page (fn) instead of a link */
+  window.acSearchAdd = (items, front) => { const add = items.filter(i => i.t && !seen.has(i.t) && seen.add(i.t)); IDX = front ? [...add, ...IDX] : [...IDX, ...add]; };
   const sDlg = $('#search'), sInput = $('#search-input'), sList = $('#search-results'), sHint = $('#search-hint');
   const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const renderSearch = () => {
@@ -29,11 +31,22 @@
     const hits = q ? IDX.filter(i => (i.t.toLowerCase() + ' ' + i.x).includes(q)).slice(0, 8) : IDX.slice(0, 6);
     sHint.textContent = q ? (hits.length ? 'Results' : '') : 'Popular right now';
     sList.innerHTML = hits.length
-      ? hits.map(h => `<li><a href="${esc(h.u)}"><span>${esc(h.t)}</span><em>${esc(h.k)}</em></a></li>`).join('')
-      : `<li class="search-empty">No exact matches. Try the assistant below, or describe what you are going through.</li>`;
+      ? hits.map((h, n) => h.fn
+        ? `<li><button type="button" class="search-hit" data-n="${n}"><span>${esc(h.t)}</span><em>${esc(h.k)}</em></button></li>`
+        : `<li><a href="${esc(h.u)}"><span>${esc(h.t)}</span><em>${esc(h.k)}</em></a></li>`).join('')
+      : `<li class="search-empty">No exact matches. Try asking the Bible guide.</li>`;
+    $$('.search-hit', sList).forEach(b => b.addEventListener('click', () => { sDlg.close(); hits[+b.dataset.n].fn(); }));
+    if (q.length > 2 && window.acAsk) {
+      const li = document.createElement('li'); const b = document.createElement('button');
+      b.type = 'button'; b.className = 'search-ask';
+      const sp = document.createElement('span'); sp.textContent = `Ask the Bible guide: "${sInput.value.trim()}"`;
+      const em = document.createElement('em'); em.textContent = 'AI guide';
+      b.append(sp, em); b.addEventListener('click', () => { sDlg.close(); window.acAsk(sInput.value.trim()); });
+      li.append(b); sList.prepend(li);
+    }
   };
   sInput.addEventListener('input', renderSearch);
-  const openSearch = q => { sInput.value = q || ''; renderSearch(); sDlg.showModal(); sInput.focus(); if (q) sInput.dispatchEvent(new Event('input')); };
+  const openSearch = q => { sInput.value = q || ''; renderSearch(); sDlg.showModal(); sInput.focus(); };
   $$('.search-open').forEach(b => b.addEventListener('click', () => openSearch()));
   $('#search-close').addEventListener('click', () => sDlg.close());
   lightDismiss(sDlg);
@@ -51,9 +64,4 @@
     r.scrollBy({ left: +b.dataset.dir * r.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
   }));
 
-  /* verse of the day: share uses the share sheet from features.js */
-  $('#votd-share').addEventListener('click', () => window.acShare && window.acShare({
-    text: 'Count it all joy when you fall into various trials, knowing that the testing of your faith produces patience.',
-    ref: 'James 1:2-3', label: 'Verse of the day', link: BASE + 'wallpaper'
-  }));
 }

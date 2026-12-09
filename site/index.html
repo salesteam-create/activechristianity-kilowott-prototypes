@@ -40,48 +40,28 @@
 <main id="main">
   <!-- TODAY -->
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="wrap">
-     <div class="hero-frame">
-      <div class="hf-top">
+    <div class="hero-frame">
       <img class="hf-bg" src="assets/img/hero-church.webp" alt="" fetchpriority="high">
-       <div class="hero-text">
+      <div class="hero-text">
         <h1 id="hero-title">Helping you<br>live God's Word</h1>
         <p class="hero-sub">A quiet place to bring your questions, find help and pray together.</p>
         <form class="hero-search" id="hero-search" role="search">
           <label class="sr-only" for="hero-q">Search articles, prayers and questions</label>
           <svg class="i-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
-          <input id="hero-q" type="search" placeholder="Search the site" autocomplete="off">
+          <span class="hs-field">
+            <input id="hero-q" type="search" placeholder="Search the site" autocomplete="off">
+            <span class="hs-ph" id="hs-ph" aria-hidden="true"></span>
+          </span>
           <button type="submit" class="btn btn-dark btn-sm">Search</button>
         </form>
-       </div>
-       <nav class="quick hf-rail" aria-label="Start here">
-        <a href="#help"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>I need help</a>
-        <a href="#ask"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z"/><path d="M9 9.5h6M9 12h4"/></svg></span>Ask a question</a>
-        <a href="#community"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M15.5 5.8a3 3 0 0 1 0 5.4M17 14.2c1.8.6 3 2.4 3.5 4.8"/></svg></span>Community</a>
-        <a href="#pray"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1.6 2 2.5 3.6 2.5 5.2A2.5 2.5 0 0 1 12 10.7a2.5 2.5 0 0 1-2.5-2.5C9.5 6.6 10.4 5 12 3z"/><path d="M9 13h6l-1 8h-4z"/></svg></span>Pray</a>
-        <a href="#learn"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg></span>Daily quiz</a>
-       </nav>
+        <nav class="quick hf-pills" aria-label="Start here">
+          <a href="#help"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>I need help</a>
+          <a href="#ask"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z"/><path d="M9 9.5h6M9 12h4"/></svg></span>Ask a question</a>
+          <a href="#community"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M15.5 5.8a3 3 0 0 1 0 5.4M17 14.2c1.8.6 3 2.4 3.5 4.8"/></svg></span>Community</a>
+          <a href="#pray"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1.6 2 2.5 3.6 2.5 5.2A2.5 2.5 0 0 1 12 10.7a2.5 2.5 0 0 1-2.5-2.5C9.5 6.6 10.4 5 12 3z"/><path d="M9 13h6l-1 8h-4z"/></svg></span>Pray</a>
+          <a href="#learn"><span aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg></span>Daily quiz</a>
+        </nav>
       </div>
-      <div class="hf-cards">
-        <figure class="hf-card hf-verse">
-          <span class="hf-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10M11 7.5v5M8.5 10h5"/></svg></span>
-          <figcaption>
-            <span class="hv-label">Verse to rest on</span>
-            <q class="hv-text">Come to Me, all you who labor and are heavy laden, and I will give you rest.</q>
-            <span class="hv-ref">Matthew 11:28</span>
-          </figcaption>
-        </figure>
-        <a class="hf-card hf-story" href="https://activechristianity.org/how-the-love-of-jesus-changed-me-personal-testimony-video">
-          <img src="assets/ac/w-0.webp" alt="" loading="lazy">
-          <span class="hf-play" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-          <span class="hf-st"><span class="kind">Video testimony</span><strong>How the love of Jesus changed me</strong></span>
-        </a>
-        <a class="hf-card hf-ask" href="#ask">
-          <span><strong>Ask the Bible guide</strong><span>Answers from Scripture, any time of day.</span></span>
-          <span class="hf-arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        </a>
-      </div>
-     </div>
     </div>
 
     <aside class="thought reveal" id="thought" aria-labelledby="thought-h" aria-busy="false">

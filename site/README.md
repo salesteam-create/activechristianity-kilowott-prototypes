@@ -3,7 +3,7 @@
 Static prototype of activechristianity.org as a calm place where people bring their questions and problems, find help in the Bible, pray together and grow. Everything important sits on one homepage, one idea per section.
 
 ## Design
-Aaron's editorial direction: warm paper background, Newsreader headings with Inter body text, amber accent from the logo, white cards, sand only for the two "conversation" areas (the Bible guide and the prayer wall). On phones a bottom tab bar (Today, Help, Ask, Community, Pray) jumps between sections, and details open in bottom sheets instead of new pages.
+Aaron's editorial direction: warm paper background, Newsreader headings with Google Sans Flex body text, amber accent from the logo, white cards, sand only for the two "conversation" areas (the Bible guide and the prayer wall). On phones a bottom tab bar (Today, Help, Ask, Community, Pray) jumps between sections, and details open in bottom sheets instead of new pages.
 
 ## Sections
 1. Today: title, search, four quick links (I need help, Ask a question, Pray, Daily quiz), a full-width warm church photograph with everything centred: headline, a search bar whose placeholder cycles through short sayings of Jesus and verses (NKJV), and five quick-link pills (I need help, Ask a question, Community, Pray, Daily quiz), then the Thought for the day and a trust strip (Rooted in Scripture, Real stories, Safe and kind, Free for everyone).
@@ -55,4 +55,4 @@ Skip link, landmarks, visible focus, 44px targets on phones, dialogs with Escape
 - Videos: client-supplied (`assets/video`), re-encoded for web.
 - Hero photo: Pexels photo 7568317 (free licence), warm colour grade added.
 - Photos: Unsplash (free licence) placeholders for the client's own imagery; thumbnails in `assets/ac` cropped from Aaron's prototype at 1x.
-- Fonts: Newsreader + Inter (Google Fonts).
+- Fonts: Newsreader + Google Sans Flex (Google Fonts).

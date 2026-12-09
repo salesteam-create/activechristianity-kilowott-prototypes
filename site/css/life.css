@@ -182,3 +182,26 @@
 .msg .after{animation:afterin .6s var(--ease) both}
 @keyframes afterin{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.msg .w,.msg .vref.w,.msg .after{animation:none}}
+
+/* suggested next steps as picture cards */
+.msg .next-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:14px}
+.step-card{display:flex;align-items:center;gap:14px;width:100%;padding:10px 14px 10px 10px;border-radius:18px;border:1px solid var(--line);background:#fff;color:var(--ink);text-align:left;font:inherit;cursor:pointer;box-shadow:0 10px 24px -18px rgba(60,40,10,.5);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .3s}
+.step-card:hover{transform:translateY(-2px);border-color:rgba(176,112,20,.35);box-shadow:0 16px 30px -18px rgba(60,40,10,.55)}
+.sc-pic{position:relative;flex:none;width:64px;height:64px;border-radius:14px;overflow:hidden;background:#e9dcc6}
+.sc-pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.step-card:hover .sc-pic img{transform:scale(1.08)}
+.sc-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,6,0) 35%,rgba(20,14,6,.45))}
+.sc-badge{position:absolute;left:6px;bottom:6px;z-index:1;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--amber-ink);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.sc-badge .ic{width:13px;height:13px}
+.step-prayer .sc-badge{background:linear-gradient(135deg,#ffd27a,#f0a531);color:#3a2306}
+.step-prayer .sc-badge .ic{fill:currentColor;stroke:none}
+.sc-text{flex:1;min-width:0;display:grid;gap:1px}
+.sc-k{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-ink)}
+.sc-text strong{font:400 18px/1.2 var(--serif);font-weight:400}
+.sc-sub{font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+.sc-go{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);color:var(--ink-2);transition:background .3s,color .3s,transform .3s var(--ease)}
+.sc-go .ic{width:15px;height:15px}
+.step-card:hover .sc-go{background:var(--ink);color:#fff;transform:translateX(2px)}
+.step-prayer .sc-pic{box-shadow:0 0 0 0 rgba(255,190,70,.0);animation:halo 3.2s ease-in-out 1s 2}
+@keyframes halo{50%{box-shadow:0 0 0 5px rgba(255,190,70,.28)}}
+@media (prefers-reduced-motion:reduce){.step-card,.step-card:hover,.sc-pic img,.step-card:hover .sc-pic img,.step-prayer .sc-pic{transition:none;transform:none;animation:none}}

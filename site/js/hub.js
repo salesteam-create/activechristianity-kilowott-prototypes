@@ -16,7 +16,10 @@
     wave: '<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>',
     share: '<path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/>',
     chat: '<path d="M5 5h14v10H9l-4 4z"/>',
-    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    flame: '<path d="M12 3c.6 2.6 4.5 4.6 4.5 9.2a4.5 4.5 0 0 1-9 0c0-2.2 1.2-3.6 2.3-4.6.1 1.7.9 2.8 2 3.2-.6-2.6-.4-5.3.2-7.8z"/>',
+    heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>',
+    book: '<path d="M3.5 5.5h6a2.5 2.5 0 0 1 2.5 2.5v11a2 2 0 0 0-2-2H3.5zM20.5 5.5h-6A2.5 2.5 0 0 0 12 8v11a2 2 0 0 1 2-2h6.5z"/>'
   };
   const btn = (cls, label, icon) => { const b = el('button', cls); b.type = 'button'; if (icon) b.append(svg(ICON[icon])); b.append(document.createTextNode(label)); return b; };
   const ago = ts => {
@@ -343,12 +346,28 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
     extras.forEach((n, i) => { n.classList.add('after'); n.style.animationDelay = (i * 0.14) + 's'; box.append(n); });
     log.scrollTop = log.scrollHeight;
   };
+  // Suggested next steps appear as small picture cards: a photo for the topic, an icon badge, title and a line of context
+  const PRAYER_IMG = { exam: 'img/p-bible', morning: 'img/s-sun', evening: 'img/bg-dusk', night: 'img/p-lake' };
+  const stepCard = (kind, icon, img, title, sub, go) => {
+    const b = el('button', 'step-card step-' + kind); b.type = 'button';
+    const pic = el('span', 'sc-pic'); const im = el('img'); im.src = `assets/${img}.webp`; im.alt = ''; im.loading = 'lazy';
+    const badge = el('span', 'sc-badge'); badge.append(svg(ICON[icon])); pic.append(im, badge);
+    const tx = el('span', 'sc-text');
+    tx.append(el('span', 'sc-k', kind === 'prayer' ? 'A prayer for you' : kind === 'help' ? 'Help for this' : 'Reading plan'), el('strong', '', title), el('span', 'sc-sub', sub));
+    const arrow = el('span', 'sc-go'); arrow.append(svg(ICON.arrow));
+    b.append(pic, tx, arrow); b.setAttribute('aria-label', (kind === 'prayer' ? 'Pray: ' : kind === 'help' ? 'Open: ' : '') + title);
+    b.addEventListener('click', go); return b;
+  };
   const stepButton = (kind, id) => {
-    if (kind === 'prayer' && prayerById(id)) { const b = btn('pill-btn sm', 'Pray: ' + prayerById(id).title, 'wave'); b.addEventListener('click', () => openPrayer(id)); return b; }
-    if (kind === 'help' && needById(id)) { const b = btn('pill-btn sm', 'Open: ' + needById(id).name, 'arrow'); b.addEventListener('click', () => openNeed(id)); return b; }
-    if (kind === 'plan') { const b = btn('pill-btn sm', 'Start the 5-day plan', 'arrow'); b.addEventListener('click', () => goTo('learn')); return b; }
+    if (kind === 'prayer' && prayerById(id)) {
+      const pr = prayerById(id), n = NEEDS.find(x => x.prayer === id);
+      return stepCard('prayer', 'flame', n ? n.img : (PRAYER_IMG[id] || 'img/v-glow'), pr.title, pr.when || 'Read it, or listen and pray along', () => openPrayer(id));
+    }
+    if (kind === 'help' && needById(id)) { const n = needById(id); return stepCard('help', 'heart', n.img, n.name, 'A verse, a prayer and a few things to read', () => openNeed(id)); }
+    if (kind === 'plan') return stepCard('plan', 'book', 'img/p-mist', 'Peace instead of worry', '5 days, about 5 minutes a day', () => goTo('learn'));
     return null;
   };
+
 
   const askSend = async raw => {
     const q = (raw ?? chatInput.value).trim(); if (!q || chatBusy) return;

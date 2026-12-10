@@ -445,11 +445,12 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
      ===================================================================== */
   const cqList = $('#cq-list'), cqNote = $('#cq-note'), cqMore = $('#cq-more');
   const wallList = $('#wall-list'), wallNote = $('#wall-note');
-  const S = { db: null, me: null, owner: false, docs: new Map(), loaded: false, filter: 'recent', show: 6, wallShow: 6, open: new Set(), drafts: new Map() };
-  const EMPTY = () => ({ q: [], r: [], p: [], prayed: [], flags: [] });
+  const S = { db: null, me: null, owner: false, local: false, docs: new Map(), loaded: false, filter: 'recent', topic: '', show: 6, wallShow: 6, open: new Set(), drafts: new Map() };
+  const EMPTY = () => ({ q: [], r: [], p: [], prayed: [], flags: [], too: [] });
   const mineDoc = () => { const d = S.docs.get(S.me); return d ? JSON.parse(JSON.stringify({ ...EMPTY(), ...d })) : EMPTY(); };
   let writing = Promise.resolve();
   const writeMine = mutate => (writing = writing.then(async () => {
+    if (S.local) { const d = mineDoc(); mutate(d); S.docs.set(S.me, d); setTimeout(renderCommunity, 0); return; }
     if (!S.db || !S.me) throw { code: 'unavailable' };
     const d = mineDoc(); mutate(d);
     await S.db.doc('people/' + S.me).set(d);
@@ -460,13 +461,14 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
     : 'Could not post right now. Please try again.';
 
   const model = () => {
-    const qs = [], replies = {}, prs = [], prayed = {}, flags = {};
+    const qs = [], replies = {}, prs = [], prayed = {}, flags = {}, too = {};
     S.docs.forEach((d, by) => {
       (d.q || []).forEach(x => x && x.id && qs.push({ ...x, by }));
       (d.r || []).forEach(x => x && x.q && (replies[x.q] = replies[x.q] || []).push({ ...x, by }));
       (d.p || []).forEach(x => x && x.id && prs.push({ ...x, by }));
       (d.prayed || []).forEach(id => { prayed[id] = (prayed[id] || 0) + 1; });
       (d.flags || []).forEach(id => { flags[id] = (flags[id] || 0) + 1; });
+      (d.too || []).forEach(id => { too[id] = (too[id] || 0) + 1; });
     });
     const hidden = id => (flags[id] || 0) >= 2 && !S.owner;
     Object.values(replies).forEach(a => a.sort((x, y) => (x.ts || 0) - (y.ts || 0)));
@@ -474,16 +476,18 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
       qs: qs.filter(x => !hidden(x.id)).sort((a, b) => (b.ts || 0) - (a.ts || 0)),
       replies: Object.fromEntries(Object.entries(replies).map(([k, v]) => [k, v.filter(x => !hidden(x.id))])),
       prs: prs.filter(x => !hidden(x.id)).sort((a, b) => (b.ts || 0) - (a.ts || 0)),
-      prayed, flags
+      prayed, flags, too
     };
   };
   const name = x => (x.n && String(x.n).trim()) || 'Anonymous';
   const myFlags = () => (S.docs.get(S.me)?.flags || []);
   const myPrayed = () => (S.docs.get(S.me)?.prayed || []);
+  const myToo = () => (S.docs.get(S.me)?.too || []);
 
   const itemTools = (item, kind, M) => {
     const row = el('div', 'item-tools');
     if (item.ex) row.append(el('span', 'tag', 'Example post'));
+    if (S.local && item.by === S.me) row.append(el('span', 'tag', 'Only you can see this in the preview'));
     if (S.owner && (M.flags[item.id] || 0) > 0) row.append(el('span', 'tag warn', `Reported ${M.flags[item.id]}x`));
     if (S.db && S.me && item.by !== S.me) {
       const flagged = myFlags().includes(item.id);
@@ -510,40 +514,133 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
     return row;
   };
 
+  // topic look: a photo and a tint per topic
+  const TOPIC_IMG = Object.fromEntries(NEEDS.map(n => [n.name, n.img]));
+  Object.assign(TOPIC_IMG, { 'Understanding the Bible': 'img/p-bible', 'Prayer': 'img/t-prayer', 'Other': 'img/v-trees' });
+  const TINTS = ['#c9822b', '#7d8f5c', '#5f7fa3', '#a5655f', '#8a6fa8', '#4f8d86'];
+  const hash = t => [...String(t || '')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const avatar = (x, cls = 'av') => {
+    const nm = name(x), a = el('span', cls, nm === 'Anonymous' ? '' : nm.trim()[0].toUpperCase());
+    a.style.background = TINTS[hash(nm === 'Anonymous' ? x.id : nm) % TINTS.length];
+    if (nm === 'Anonymous') a.classList.add('anon');
+    a.setAttribute('aria-hidden', 'true'); return a;
+  };
+  const cmStats = $('#cm-stats'), cmTopics = $('#cm-topics'), cmSpot = $('#cm-spot');
+  const stat = (n, label) => { const d = el('span', 'cm-stat'); d.append(el('b', '', String(n)), el('span', '', label)); return d; };
+  const openQ = id => { S.open.add(id); S.filter = 'recent'; S.topic = ''; $$('.cq-tabs [role=tab]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.f === 'recent'))); renderCommunity(); requestAnimationFrame(() => { const li = cqList.querySelector(`[data-q="${CSS.escape(id)}"]`); if (li) { li.scrollIntoView({ behavior: 'smooth', block: 'center' }); li.querySelector('.reply-input')?.focus({ preventScroll: true }); } }); };
+  // floating bubbles in the mosaic cycle through real (or example) questions and replies
+  let bubT = null, bubI = 0;
+  const bubbles = M => {
+    clearInterval(bubT);
+    const qs = M.qs.slice(0, 8), rs = Object.values(M.replies).flat().slice(0, 8);
+    const set = (id, t) => { const b = $('#' + id); if (!b) return; b.classList.add('out'); setTimeout(() => { b.textContent = t; b.classList.remove('out'); }, 350); };
+    const short = t => { t = String(t || ''); return t.length > 62 ? t.slice(0, 60).replace(/\s+\S*$/, '') + '...' : t; };
+    const tick = () => {
+      if (qs[bubI % (qs.length || 1)]) set('bub1', short(qs[bubI % qs.length].t));
+      if (qs[(bubI + 1) % (qs.length || 1)] && qs.length > 1) set('bub2', short(qs[(bubI + 1) % qs.length].t));
+      if (rs.length) set('bub3', short(rs[bubI % rs.length].b));
+      bubI++;
+    };
+    tick();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) bubT = setInterval(tick, 5200);
+  };
+
   const renderCommunity = () => {
     const M = model();
     // keep typed reply drafts and focus across re-renders
     const act = document.activeElement, actQ = act?.closest?.('[data-q]')?.dataset.q, wasReply = act?.classList?.contains('reply-input');
     $$('.reply-input', cqList).forEach(t => S.drafts.set(t.closest('[data-q]').dataset.q, t.value));
+
+    // stats
+    const nReplies = Object.values(M.replies).reduce((t, a) => t + a.length, 0);
+    const helpers = new Set(Object.values(M.replies).flat().map(r => r.by)).size;
+    cmStats.textContent = '';
+    if (M.qs.length) cmStats.append(stat(M.qs.length, M.qs.length === 1 ? 'question' : 'questions'), stat(nReplies, nReplies === 1 ? 'reply' : 'replies'), stat(helpers, helpers === 1 ? 'reader helping' : 'readers helping'));
+
+    // topic chips (only topics that have questions)
+    const counts = {}; M.qs.forEach(x => { if (x.topic) counts[x.topic] = (counts[x.topic] || 0) + 1; });
+    cmTopics.textContent = '';
+    const tps = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    if (tps.length) {
+      [''].concat(tps).forEach(t => {
+        const c = el('button', 'cm-topic' + (S.topic === t ? ' on' : '')); c.type = 'button'; c.setAttribute('aria-pressed', String(S.topic === t));
+        if (t && TOPIC_IMG[t]) { const i = el('img'); i.src = `assets/${TOPIC_IMG[t]}.webp`; i.alt = ''; i.loading = 'lazy'; c.append(i); }
+        c.append(document.createTextNode(t || 'All topics'));
+        if (t) c.append(el('small', '', String(counts[t])));
+        c.addEventListener('click', () => { S.topic = t; S.show = 6; renderCommunity(); });
+        cmTopics.append(c);
+      });
+    }
+
+    // spotlight: newest question still waiting for a reply
+    const waiting = M.qs.filter(x => !(M.replies[x.id] || []).length && x.by !== S.me);
+    cmSpot.textContent = ''; cmSpot.hidden = !waiting.length || S.filter !== 'recent';
+    if (waiting.length) {
+      const w = waiting[0];
+      const bg = el('img', 'cs-bg'); bg.src = `assets/${TOPIC_IMG[w.topic] || 'img/v-glow'}.webp`; bg.alt = ''; bg.loading = 'lazy';
+      const tx = el('div', 'cs-text');
+      tx.append(el('p', 'cs-k', waiting.length === 1 ? 'Waiting for an answer' : `${waiting.length} questions waiting for an answer`), el('p', 'cs-q', w.t || ''), el('p', 'cs-meta', `${name(w)} · ${ago(w.ts || Date.now())}${w.topic ? ' · ' + w.topic : ''}`));
+      const go = btn('btn cs-go', 'Be the first to answer', 'arrow');
+      go.addEventListener('click', () => openQ(w.id));
+      const tx2 = el('div', 'cs-act'); tx2.append(go);
+      cmSpot.append(bg, tx, tx2);
+    }
+
     let list = M.qs;
     if (S.filter === 'open') list = list.filter(x => !(M.replies[x.id] || []).length);
     if (S.filter === 'mine') list = list.filter(x => x.by === S.me);
+    if (S.topic) list = list.filter(x => x.topic === S.topic);
     cqList.textContent = '';
-    list.slice(0, S.show).forEach(x => {
+    list.slice(0, S.show).forEach((x, i) => {
       const reps = M.replies[x.id] || [];
-      const li = el('li', 'cq'); li.dataset.q = x.id;
-      const head = el('button', 'cq-head'); head.type = 'button';
       const isOpen = S.open.has(x.id);
+      const li = el('li', 'cq' + (isOpen ? ' open' : '') + (reps.length ? '' : ' waiting')); li.dataset.q = x.id;
+      li.style.setProperty('--i', i);
+      const head = el('button', 'cq-head'); head.type = 'button';
       head.setAttribute('aria-expanded', String(isOpen)); head.setAttribute('aria-controls', 'cqp-' + x.id);
+      const pic = el('span', 'cq-pic'); { const im = el('img'); im.src = `assets/${TOPIC_IMG[x.topic] || 'img/v-glow'}.webp`; im.alt = ''; im.loading = 'lazy'; pic.append(im); }
       const meta = el('span', 'cq-meta');
-      if (x.topic) meta.append(el('span', 'kind', x.topic));
+      meta.append(avatar(x));
       meta.append(el('span', '', `${name(x)} · ${ago(x.ts || Date.now())}`));
-      head.append(meta, el('strong', 'cq-title', x.t || ''), el('span', 'cq-count', reps.length ? `${reps.length} ${reps.length === 1 ? 'reply' : 'replies'}` : 'No replies yet'));
+      if (x.topic) meta.append(el('span', 'kind', x.topic));
+      const foot = el('span', 'cq-foot');
+      if (reps.length) {
+        const st = el('span', 'av-stack'); reps.slice(-3).forEach(r => st.append(avatar(r, 'av sm'))); foot.append(st);
+        foot.append(el('span', 'cq-count', `${reps.length} ${reps.length === 1 ? 'reply' : 'replies'}`));
+      } else foot.append(el('span', 'cq-count new', 'Be the first to reply'));
+      const txt = el('span', 'cq-txt'); txt.append(meta, el('strong', 'cq-title', x.t || ''), foot);
+      head.append(pic, txt, el('span', 'cq-chev'));
       head.addEventListener('click', () => { S.open.has(x.id) ? S.open.delete(x.id) : S.open.add(x.id); renderCommunity(); });
       li.append(head);
+
       const panel = el('div', 'cq-panel'); panel.id = 'cqp-' + x.id; panel.hidden = !isOpen;
       if (x.b) panel.append(el('p', 'cq-body', x.b));
-      panel.append(itemTools(x, 'q', M));
+      // me too
+      const nToo = M.too[x.id] || 0, meToo = myToo().includes(x.id);
+      const too = el('button', 'too-btn' + (meToo ? ' on' : '')); too.type = 'button';
+      too.setAttribute('aria-pressed', String(meToo));
+      too.append(el('span', '', meToo ? 'You wonder this too' : 'I wonder this too'), el('b', '', nToo ? String(nToo) : ''));
+      too.disabled = !S.local && (!S.db || !S.me) || x.by === S.me;
+      too.addEventListener('click', () => {
+        too.disabled = true;
+        writeMine(d => { d.too = d.too || []; d.too = d.too.includes(x.id) ? d.too.filter(i => i !== x.id) : [...d.too, x.id]; })
+          .catch(e => alert(postError(e))).finally(() => { too.disabled = false; });
+      });
+      const ask = btn('pill-btn sm', 'See what Scripture says', 'chat');
+      ask.addEventListener('click', () => askSend(x.t + (x.b ? ' ' + x.b : '')));
+      const tools = el('div', 'cq-actions'); tools.append(too, ask);
+      panel.append(tools, itemTools(x, 'q', M));
       const ul = el('ul', 'replies');
-      reps.forEach(r => {
-        const rl = el('li', 'reply'); rl.append(el('p', 'reply-meta', `${name(r)} · ${ago(r.ts || Date.now())}`), el('p', 'reply-body', r.b || ''), itemTools(r, 'r', M));
+      reps.forEach((r, j) => {
+        const rl = el('li', 'reply'); rl.style.setProperty('--j', j);
+        const rh = el('div', 'reply-head'); rh.append(avatar(r), el('span', 'reply-meta', `${name(r)} · ${ago(r.ts || Date.now())}`));
+        const bubble = el('div', 'reply-bub'); bubble.append(el('p', 'reply-body', r.b || ''), itemTools(r, 'r', M));
+        rl.append(rh, bubble);
         ul.append(rl);
       });
       panel.append(ul);
-      const ask = btn('pill-btn sm', 'See what Scripture says', 'chat');
-      ask.addEventListener('click', () => askSend(x.t + (x.b ? ' ' + x.b : '')));
       const f = el('form', 'reply-form');
-      const ta = el('textarea', 'reply-input'); ta.rows = 2; ta.maxLength = 600; ta.placeholder = 'Write a kind, helpful reply...';
+      const ta = el('textarea', 'reply-input'); ta.rows = 2; ta.maxLength = 600; ta.placeholder = reps.length ? 'Add a kind, helpful reply...' : 'Be the first to reply. A verse, a story, or simply "I have been there too" can help.';
       ta.setAttribute('aria-label', 'Your reply'); ta.value = S.drafts.get(x.id) || '';
       const nm = el('input', 'reply-name'); nm.type = 'text'; nm.maxLength = 30; nm.placeholder = 'First name (optional)'; nm.setAttribute('aria-label', 'First name, optional');
       const sb = el('button', 'btn btn-dark btn-sm', 'Reply'); sb.type = 'submit';
@@ -560,17 +657,36 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
           S.drafts.delete(x.id); ta.value = ''; msg.textContent = 'Thank you. Your reply is posted.';
         } catch (err) { msg.textContent = postError(err); } finally { sb.disabled = false; }
       });
-      if (!S.db) f.hidden = true;
-      const tools = el('div', 'cq-actions'); tools.append(ask);
-      panel.append(tools, f);
+      if (!S.db && !S.local) f.hidden = true;
+      panel.append(f);
       li.append(panel); cqList.append(li);
     });
     cqMore.hidden = list.length <= S.show;
+    bubbles(M);
     if (!S.loaded) return;
-    cqNote.textContent = !S.db ? '' : list.length ? '' : S.filter === 'mine' ? 'You have not asked a question yet.' : S.filter === 'open' ? 'Every question has a reply. Thank you, everyone.' : 'No questions yet. Be the first to ask.';
+    cqNote.textContent = S.local ? 'Examples. Real questions and replies appear in the published version. You can try asking, replying and "I wonder this too" here.'
+      : !S.db ? '' : list.length ? '' : S.filter === 'mine' ? 'You have not asked a question yet.' : S.filter === 'open' ? 'Every question has a reply. Thank you, everyone.' : 'No questions yet. Be the first to ask.';
     cqNote.hidden = !cqNote.textContent;
     if (wasReply && actQ) { const t = cqList.querySelector(`[data-q="${CSS.escape(actQ)}"] .reply-input`); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
     window.acSearchAdd?.(M.qs.slice(0, 40).map(x => ({ t: x.t, k: 'Community question', x: (x.b || '').toLowerCase(), fn: () => { S.open.add(x.id); S.filter = 'recent'; renderCommunity(); goTo('community'); } })));
+  };
+  $('#cm-help').addEventListener('click', () => {
+    const M = model(), w = M.qs.find(x => !(M.replies[x.id] || []).length && x.by !== S.me);
+    if (w) openQ(w.id);
+    else { S.filter = 'open'; $$('.cq-tabs [role=tab]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.f === 'open'))); renderCommunity(); }
+  });
+
+  // preview: example community, clearly labelled, kept on this device for this visit only
+  const EXAMPLE_PEOPLE = () => {
+    const h = 3600e3, now = Date.now();
+    const q = (id, t, b, topic, n, hrs) => ({ id, ex: 1, t, b, topic, n, ts: now - hrs * h });
+    const r = (id, qid, b, n, hrs) => ({ id, ex: 1, q: qid, b, n, ts: now - hrs * h });
+    return {
+      exA: { q: [q('eq1', 'How do I stop worrying about things I cannot control?', 'I lie awake going over the same worries. I know I should trust God, but how do I actually do it?', 'Anxiety and worry', '', 30)], r: [r('er5', 'eq2', 'Start small. Five minutes with one Psalm each morning helped me more than trying to read a whole book at once.', 'Example', 20)], p: [], prayed: [], flags: [], too: ['eq3'] },
+      exB: { q: [q('eq2', 'I find the Bible hard to read. Where should I start?', '', 'Understanding the Bible', '', 52)], r: [r('er1', 'eq1', 'What helped me was writing the worry down, then praying about it by name and leaving the paper in my Bible. Philippians 4:6-7 became very real to me.', '', 26), r('er3', 'eq4', 'I lost my dad two years ago. It still hurts, but it is a different kind of hurt now. Be patient with yourself.', '', 3)], p: [], prayed: [], flags: [], too: ['eq1', 'eq2'] },
+      exC: { q: [q('eq3', 'Is it normal to feel far from God even when I pray?', 'Some weeks it feels like my prayers hit the ceiling.', 'Far from God', '', 6)], r: [r('er2', 'eq1', 'Matthew 6:34 is my verse for this. One day at a time. God gives grace for today, not for every "what if".', 'Example', 22)], p: [], prayed: [], flags: [], too: ['eq1', 'eq4'] },
+      exD: { q: [q('eq4', 'How do you keep going after losing someone you love?', '', 'Grief and loss', '', 9), q('eq5', 'How can I forgive my brother when he is not sorry?', 'We have not spoken for a year. I want to be free from this.', 'Family and anger', '', 2)], r: [r('er4', 'eq2', 'Try the Gospel of Mark. It is short and you meet Jesus straight away.', '', 40)], p: [], prayed: [], flags: [], too: ['eq1', 'eq3'] }
+    };
   };
 
   // preview mode (no shared db): clearly labelled examples, kept on this device only for this visit
@@ -696,7 +812,7 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
         closeSheet(); renderCommunity(); goTo('community');
       } catch (err) { msg.textContent = postError(err); sub.disabled = false; }
     });
-    if (!S.db) { sub.disabled = true; msg.textContent = S.loaded ? 'Posting is not available in this preview.' : 'Connecting...'; }
+    if (!S.db && !S.local) { sub.disabled = true; msg.textContent = S.loaded ? 'Posting is not available in this preview.' : 'Connecting...'; }
     b.append(f);
     setTimeout(() => title.focus(), 50);
   }, 'Ask the community'));
@@ -746,11 +862,9 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
     const [db, user] = await Promise.all([dbP, userP]);
     if (!db) {
       clearTimeout(timer); S.loaded = true;
-      const off = 'Community posts appear here in the published version, where readers share questions and replies. This preview is not connected to the shared database.';
-      cqNote.textContent = off;
-      LOCAL.on = true; renderWall();
-      $('#cq-new').disabled = true;
-      $$('.cq-tabs [role=tab]').forEach(t => { t.disabled = true; });
+      LOCAL.on = true; S.local = true; S.me = 'you';
+      S.docs = new Map(Object.entries(EXAMPLE_PEOPLE()));
+      renderAll();
       return;
     }
     S.db = db;

@@ -1,6 +1,6 @@
 /* ActiveChristianity homepage, editorial style (after Aaron's direction)
    COLOUR  warm paper #fbf8f3, sand #f4ede2, ink #24201b, amber #ffae0c (labels in #a8670a for contrast)
-   TYPE    Newsreader (headings, verses) + Google Sans Flex (interface and body)
+   TYPE    Google Sans Flex everywhere (headings, verses, interface)
    LAYOUT  centred 1120px column, calm cards, one dark band for video, generous white space */
 
 :root{
@@ -16,7 +16,7 @@
   --dark:#1e1a16;
   --dark-2:#2a241e;
   --radius:14px;
-  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --serif:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",sans-serif;
   --sans:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gutter:max(20px,4vw);
   --ease:cubic-bezier(.2,.7,.2,1);

@@ -3,7 +3,7 @@
 Static prototype of activechristianity.org as a calm place where people bring their questions and problems, find help in the Bible, pray together and grow. Everything important sits on one homepage, one idea per section.
 
 ## Design
-Aaron's editorial direction: warm paper background, Newsreader headings with Google Sans Flex body text, amber accent from the logo, white cards, sand only for the two "conversation" areas (the Bible guide and the prayer wall). On phones a bottom tab bar (Today, Help, Ask, Community, Pray) jumps between sections, and details open in bottom sheets instead of new pages.
+Aaron's editorial direction: warm paper background, Google Sans Flex for all text (headings, verses and interface), amber accent from the logo, white cards, sand only for the two "conversation" areas (the Bible guide and the prayer wall). On phones a bottom tab bar (Today, Help, Ask, Community, Pray) jumps between sections, and details open in bottom sheets instead of new pages.
 
 ## Sections
 1. Today: title, search, four quick links (I need help, Ask a question, Pray, Daily quiz), a full-width warm church photograph with everything centred: headline, a search bar whose placeholder cycles through short sayings of Jesus and verses (NKJV), and five quick-link pills (I need help, Ask a question, Community, Pray, Daily quiz), then the Thought for the day and a trust strip (Rooted in Scripture, Real stories, Safe and kind, Free for everyone).
@@ -11,7 +11,7 @@ Aaron's editorial direction: warm paper background, Newsreader headings with Goo
 3. Stories of real change: a video testimony and three short quotes taken word for word from published testimonies on activechristianity.org.
 4. Ask: the Bible guide, centred as the main focus, with the trust notes in a row underneath. Answers appear word by word like someone talking (each word clears from a soft blur); the verse list, sources, next steps and Listen follow once the last word is in. With reduced motion the answer appears at once.
    The guide, an AI you can type or speak to. See "Bible guide" below.
-5. Community: questions posted by readers and replies from other readers (Recent, Unanswered, Mine).
+5. Community: a photo mosaic with speech bubbles that cycle through real questions and replies, live counts (questions, replies, readers helping), "Ask the community" and "Help someone" (jumps to a question with no reply). A spotlight card shows the newest question still waiting for an answer. Topic chips with photos filter the list, which shows picture cards with avatars, reply avatars and "Be the first to reply". Opening a card shows the question, "I wonder this too" (stored as "too" in each reader's own record), "See what Scripture says", replies as chat bubbles and the reply form. In previews without the shared database it shows labelled example questions and lets you try asking, replying and "I wonder this too" on your own device.
 6. Pray: 11 prayers for specific moments, "Take a quiet minute" (guided pause with Scripture), and a candle-themed prayer wall: a dusk photo panel, quick prompt chips (Healing, Family, Peace...), a character counter, and a candle on each request that lights when someone taps "I prayed" (with a spark and "Amen" moment). In previews without the shared database it shows four labelled example requests and lets you try it on your own device.
 7. Learn: daily Bible quiz (5 questions, kind feedback with the verse, no leaderboards) and the 5-day reading plan.
 8. Watch and listen, mission, footer.
@@ -55,4 +55,4 @@ Skip link, landmarks, visible focus, 44px targets on phones, dialogs with Escape
 - Videos: client-supplied (`assets/video`), re-encoded for web.
 - Hero photo: Pexels photo 7568317 (free licence), warm colour grade added.
 - Photos: Unsplash (free licence) placeholders for the client's own imagery; thumbnails in `assets/ac` cropped from Aaron's prototype at 1x.
-- Fonts: Newsreader + Google Sans Flex (Google Fonts).
+- Fonts: Google Sans Flex only (Google Fonts, variable weight 300 to 700).

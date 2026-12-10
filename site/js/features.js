@@ -298,7 +298,7 @@ ${corpus}`, { modelTier: 'quick', cache: false });
   };
   const rr = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); ctx.fill(); };
   const drawCard = async d => {
-    try { await document.fonts.load('italic 400 64px Newsreader'); await document.fonts.load('500 30px "Google Sans Flex"'); } catch (e) {}
+    try { await document.fonts.load('500 30px "Google Sans Flex"'); } catch (e) {}
     const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
     const g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, '#f4ede2'); g.addColorStop(1, '#fbf8f3');
@@ -314,9 +314,9 @@ ${corpus}`, { modelTier: 'quick', cache: false });
     ctx.fillStyle = '#a8670a'; ctx.font = '600 26px "Google Sans Flex", sans-serif';
     ctx.fillText((d.label || 'Verse').toUpperCase().split('').join(String.fromCharCode(8202)), W / 2, 330);
     ctx.fillStyle = '#24201b';
-    let size = 72; ctx.font = `italic 400 ${size}px Newsreader, Georgia, serif`;
+    let size = 72; ctx.font = `400 ${size}px "Google Sans Flex", system-ui, sans-serif`;
     let lines = wrap(ctx, d.text, W - 200);
-    while (lines.length > 8 && size > 46) { size -= 6; ctx.font = `italic 400 ${size}px Newsreader, Georgia, serif`; lines = wrap(ctx, d.text, W - 200); }
+    while (lines.length > 8 && size > 46) { size -= 6; ctx.font = `400 ${size}px "Google Sans Flex", system-ui, sans-serif`; lines = wrap(ctx, d.text, W - 200); }
     const lh = size * 1.25, top = H / 2 - (lines.length * lh) / 2 + size * .5;
     lines.forEach((l, i) => ctx.fillText(l, W / 2, top + i * lh));
     ctx.font = '500 32px "Google Sans Flex", sans-serif'; ctx.fillStyle = '#5f574d';

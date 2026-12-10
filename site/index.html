@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 39'><g fill='%23ffae0c'><path d='M9 3C9 1.34315 10.3431 0 12 0H14C15.6569 0 17 1.34315 17 3V5C17 6.65685 15.6569 8 14 8H12C10.3431 8 9 6.65685 9 5V3Z'/><path d='M18 12C18 10.3431 19.3431 9 21 9H23C24.6569 9 26 10.3431 26 12V14C26 15.6569 24.6569 17 23 17H21C19.3431 17 18 15.6569 18 14V12Z'/><path d='M9 34C9 32.3431 10.3431 31 12 31H14C15.6569 31 17 32.3431 17 34V36C17 37.6569 15.6569 39 14 39H12C10.3431 39 9 37.6569 9 36V34Z'/><path d='M0 14V12C0 10.3431 1.34315 9 3 9H14C15.6569 9 17 10.3431 17 12V27C17 28.6569 15.6569 30 14 30H12C10.3431 30 9 28.6569 9 27V17H3C1.34315 17 0 15.6569 0 14Z'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/features.css">
 <link rel="stylesheet" href="css/hub.css">
@@ -208,18 +208,36 @@
   <!-- COMMUNITY -->
   <section class="community" id="community" aria-labelledby="community-title">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
+      <div class="cm-hero">
+        <div class="cm-intro">
           <p class="eyebrow">Community</p>
           <h2 id="community-title" class="h2">Questions people are asking</h2>
-          <p class="sec-note">Real questions from readers, answered by other readers. Be kind, and keep it about life and faith.</p>
+          <p class="sec-note">Real questions from readers, answered by other readers. You are not the only one asking. Be kind, and keep it about life and faith.</p>
+          <div class="cm-stats" id="cm-stats" aria-live="polite"></div>
+          <div class="cm-cta">
+            <button type="button" class="btn btn-dark" id="cq-new"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z"/><path d="M9 9.5h6M9 12h4"/></svg>Ask the community</button>
+            <button type="button" class="pill-btn" id="cm-help"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Help someone</button>
+          </div>
         </div>
-        <button type="button" class="btn btn-dark btn-sm" id="cq-new">Ask the community</button>
+        <div class="cm-mosaic" aria-hidden="true">
+          <figure class="mz mz1"><img src="assets/img/w2.webp" alt="" loading="lazy"></figure>
+          <figure class="mz mz2"><img src="assets/img/s-man.webp" alt="" loading="lazy"></figure>
+          <figure class="mz mz3"><img src="assets/img/p-woman.webp" alt="" loading="lazy"></figure>
+          <div class="bub b1" id="bub1"></div>
+          <div class="bub b2" id="bub2"></div>
+          <div class="bub b3 rep" id="bub3"></div>
+        </div>
       </div>
-      <div class="cq-tabs" role="tablist" aria-label="Filter questions">
-        <button role="tab" aria-selected="true" data-f="recent">Recent</button>
-        <button role="tab" aria-selected="false" data-f="open">Unanswered</button>
-        <button role="tab" aria-selected="false" data-f="mine">Mine</button>
+
+      <div class="cm-spot" id="cm-spot" hidden></div>
+
+      <div class="cm-bar">
+        <div class="cq-tabs" role="tablist" aria-label="Filter questions">
+          <button role="tab" aria-selected="true" data-f="recent">Recent</button>
+          <button role="tab" aria-selected="false" data-f="open">Unanswered</button>
+          <button role="tab" aria-selected="false" data-f="mine">Mine</button>
+        </div>
+        <div class="cm-topics" id="cm-topics" role="group" aria-label="Filter by topic"></div>
       </div>
       <p class="db-note" id="cq-note" role="status">Loading questions...</p>
       <ul class="cq-list" id="cq-list"></ul>

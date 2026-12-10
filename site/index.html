@@ -260,21 +260,40 @@
 
       <div class="wall" id="wall" aria-labelledby="wall-title">
         <div class="wall-intro">
-          <h3 id="wall-title" class="h3">Prayer wall</h3>
-          <p>Share what you would like prayer for. Others will pray, and tap "I prayed" so you know.</p>
-          <form class="wall-form" id="wall-form">
-            <label class="sr-only" for="wall-input">Your prayer request</label>
-            <textarea id="wall-input" rows="3" maxlength="400" placeholder="Please pray for..."></textarea>
-            <div class="wall-row">
-              <label class="check"><input type="checkbox" id="wall-anon" checked> Post anonymously</label>
-              <input type="text" id="wall-name" maxlength="30" placeholder="First name (optional)" hidden>
-              <button type="submit" class="btn btn-dark btn-sm">Share request</button>
-            </div>
-            <p class="form-msg" id="wall-msg" role="status"></p>
-          </form>
+          <img class="wall-bg" src="assets/img/s-dusk.webp" alt="" loading="lazy">
+          <div class="wall-in">
+            <p class="eyebrow wall-eye"><span class="wl-dot" aria-hidden="true"></span> Prayer wall</p>
+            <h3 id="wall-title" class="wall-h">Light a candle.<br>Carry each other.</h3>
+            <p class="wall-lede">Share what you would like prayer for. When someone prays, they tap "I prayed" and a candle is lit for you.</p>
+            <p class="wall-stats" id="wall-stats" aria-live="polite"></p>
+            <form class="wall-form" id="wall-form">
+              <div class="wall-chips" role="group" aria-label="Start with">
+                <button type="button" data-t="Please pray for healing for ">Healing</button>
+                <button type="button" data-t="Please pray for my family. ">Family</button>
+                <button type="button" data-t="Please pray for peace in my heart. ">Peace</button>
+                <button type="button" data-t="Please pray for guidance about ">Guidance</button>
+                <button type="button" data-t="Please pray for my work and money worries. ">Work</button>
+                <button type="button" data-t="Please pray that my faith grows. ">Faith</button>
+              </div>
+              <label class="sr-only" for="wall-input">Your prayer request</label>
+              <div class="wall-field">
+                <textarea id="wall-input" rows="3" maxlength="400" placeholder="Please pray for..."></textarea>
+                <span class="wall-count" id="wall-count" aria-hidden="true">0 / 400</span>
+              </div>
+              <div class="wall-row">
+                <label class="check"><input type="checkbox" id="wall-anon" checked> Post anonymously</label>
+                <input type="text" id="wall-name" maxlength="30" placeholder="First name (optional)" hidden>
+                <button type="submit" class="btn btn-light btn-sm wall-send"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1.6 2 2.5 3.6 2.5 5.2A2.5 2.5 0 0 1 12 10.7a2.5 2.5 0 0 1-2.5-2.5C9.5 6.6 10.4 5 12 3z"/><path d="M9 13h6l-1 8h-4z"/></svg>Light a candle</button>
+              </div>
+              <p class="form-msg" id="wall-msg" role="status"></p>
+            </form>
+          </div>
         </div>
-        <div>
-          <p class="db-note" id="wall-note" role="status">Loading prayer requests...</p>
+        <div class="wall-side">
+          <div class="wall-side-head">
+            <p class="wall-side-t">Recent requests</p>
+            <p class="db-note" id="wall-note" role="status">Loading prayer requests...</p>
+          </div>
           <ul class="wall-list" id="wall-list"></ul>
         </div>
       </div>

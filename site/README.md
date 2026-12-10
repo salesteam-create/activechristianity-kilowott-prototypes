@@ -12,7 +12,7 @@ Aaron's editorial direction: warm paper background, Newsreader headings with Goo
 4. Ask: the Bible guide, centred as the main focus, with the trust notes in a row underneath. Answers appear word by word like someone talking (each word clears from a soft blur); the verse list, sources, next steps and Listen follow once the last word is in. With reduced motion the answer appears at once.
    The guide, an AI you can type or speak to. See "Bible guide" below.
 5. Community: questions posted by readers and replies from other readers (Recent, Unanswered, Mine).
-6. Pray: 11 prayers for specific moments, "Take a quiet minute" (guided pause with Scripture), and a prayer wall with "I prayed".
+6. Pray: 11 prayers for specific moments, "Take a quiet minute" (guided pause with Scripture), and a candle-themed prayer wall: a dusk photo panel, quick prompt chips (Healing, Family, Peace...), a character counter, and a candle on each request that lights when someone taps "I prayed" (with a spark and "Amen" moment). In previews without the shared database it shows four labelled example requests and lets you try it on your own device.
 7. Learn: daily Bible quiz (5 questions, kind feedback with the verse, no leaderboards) and the 5-day reading plan.
 8. Watch and listen, mission, footer.
 

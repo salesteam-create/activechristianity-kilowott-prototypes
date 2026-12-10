@@ -573,37 +573,81 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
     window.acSearchAdd?.(M.qs.slice(0, 40).map(x => ({ t: x.t, k: 'Community question', x: (x.b || '').toLowerCase(), fn: () => { S.open.add(x.id); S.filter = 'recent'; renderCommunity(); goTo('community'); } })));
   };
 
+  // preview mode (no shared db): clearly labelled examples, kept on this device only for this visit
+  const H = 3600e3;
+  const LOCAL = { on: false, prs: [
+    { id: 'ex1', ex: 1, b: 'Please pray for my mum, who starts chemotherapy on Monday. Pray for strength for her and for peace for our family.', n: '', ts: Date.now() - 2 * H, c: 14 },
+    { id: 'ex2', ex: 1, b: 'I have an interview for a job I really need. Please pray that I can stay calm and trust God with the outcome.', n: '', ts: Date.now() - 5 * H, c: 8 },
+    { id: 'ex3', ex: 1, b: 'Please pray that I can forgive someone who hurt me deeply. I want to be free from this bitterness.', n: '', ts: Date.now() - 26 * H, c: 21 },
+    { id: 'ex4', ex: 1, b: 'Pray for my son, who has stopped going to church. I long for him to know Jesus for himself.', n: '', ts: Date.now() - 50 * H, c: 5 }
+  ], mine: new Set() };
+  const wallModel = () => {
+    if (!LOCAL.on) { const M = model(); return { prs: M.prs, count: id => M.prayed[id] || 0, mine: id => myPrayed().includes(id), M }; }
+    return { prs: LOCAL.prs, count: id => (LOCAL.prs.find(x => x.id === id)?.c || 0) + (LOCAL.mine.has(id) ? 1 : 0), mine: id => LOCAL.mine.has(id), M: { flags: {} } };
+  };
+  const wallStats = $('#wall-stats');
+  const fx = (host, node, ms) => { host.append(node); setTimeout(() => node.parentNode && node.parentNode.removeChild(node), ms); };
+  const sparks = b => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const host = b.closest('.wp'); if (!host) return;
+    const r = b.getBoundingClientRect(), hr = host.getBoundingClientRect();
+    const cx = (r.left - hr.left + r.width / 2) + 'px', cy = (r.top - hr.top + r.height / 2) + 'px';
+    for (let i = 0; i < 9; i++) {
+      const sp = el('i', 'spark'); const ang = -Math.PI / 2 + (Math.random() - .5) * 1.9, d = 26 + Math.random() * 34;
+      sp.style.left = cx; sp.style.top = cy;
+      sp.style.setProperty('--x', Math.cos(ang) * d + 'px'); sp.style.setProperty('--y', Math.sin(ang) * d + 'px');
+      sp.style.animationDelay = (i * 18) + 'ms';
+      fx(host, sp, 900);
+    }
+    const am = el('span', 'amen', 'Amen'); am.style.left = cx; am.style.top = (r.top - hr.top) + 'px';
+    fx(host, am, 1300);
+  };
   const renderWall = () => {
-    const M = model();
+    const W = wallModel();
     wallList.textContent = '';
-    M.prs.slice(0, S.wallShow).forEach(x => {
-      const li = el('li', 'wp');
-      li.append(el('p', 'wp-body', x.b || ''));
+    W.prs.slice(0, S.wallShow).forEach((x, i) => {
+      const n = W.count(x.id), mine = W.mine(x.id);
+      const li = el('li', 'wp' + (n ? ' lit' : '') + (mine ? ' mine' : '') + (S.fresh === x.id ? ' fresh' : ''));
+      li.style.setProperty('--i', i);
+      const cd = el('span', 'candle'); cd.setAttribute('aria-hidden', 'true');
+      cd.append(el('i', 'cd-glow'), el('i', 'cd-flame'), el('i', 'cd-wick'), el('i', 'cd-wax'));
+      const main = el('div', 'wp-main');
+      main.append(el('p', 'wp-body', x.b || ''));
       const foot = el('div', 'wp-foot');
       foot.append(el('span', 'wp-meta', `${name(x)} · ${ago(x.ts || Date.now())}`));
-      const n = M.prayed[x.id] || 0, mine = myPrayed().includes(x.id);
       const b = el('button', 'prayed-btn' + (mine ? ' on' : '')); b.type = 'button';
-      if (S.pop === x.id && mine) { b.classList.add('pop'); S.pop = null; }
+      if (S.pop === x.id && mine) { b.classList.add('pop'); S.pop = null; requestAnimationFrame(() => sparks(b)); }
       b.setAttribute('aria-pressed', String(mine));
       b.append(el('span', '', mine ? 'You prayed' : 'I prayed'), el('b', '', n ? String(n) : ''));
       b.setAttribute('aria-label', `${mine ? 'You prayed' : 'I prayed'}${n ? ', ' + n + (n === 1 ? ' person has' : ' people have') + ' prayed' : ''}`);
-      b.disabled = !S.db || !S.me;
+      b.disabled = !LOCAL.on && (!S.db || !S.me);
       b.addEventListener('click', () => {
-        b.disabled = true;
         S.pop = x.id;
+        if (LOCAL.on) { if (LOCAL.mine.has(x.id)) LOCAL.mine.delete(x.id); else LOCAL.mine.add(x.id); renderWall(); return; }
+        b.disabled = true;
         writeMine(d => { d.prayed = d.prayed.includes(x.id) ? d.prayed.filter(i => i !== x.id) : [...d.prayed, x.id]; })
           .catch(e => alert(postError(e))).finally(() => { b.disabled = false; });
       });
       foot.append(b);
-      li.append(foot, itemTools(x, 'p', M));
+      main.append(foot);
+      if (x.local) { const t = el('div', 'item-tools'); t.append(el('span', 'tag', 'Only you can see this in the preview')); main.append(t); }
+      else main.append(itemTools(x, 'p', W.M));
+      li.append(cd, main);
       wallList.append(li);
     });
-    if (M.prs.length > S.wallShow) {
+    S.fresh = null;
+    if (W.prs.length > S.wallShow) {
       const li = el('li', 'wp-more'); const m = btn('pill-btn', 'Show more requests');
       m.addEventListener('click', () => { S.wallShow += 6; renderWall(); }); li.append(m); wallList.append(li);
     }
+    const total = W.prs.reduce((t, x) => t + W.count(x.id), 0);
+    wallStats.textContent = '';
+    if (W.prs.length) {
+      wallStats.append(el('span', 'ws-n', String(total)), document.createTextNode(total === 1 ? ' prayer lifted' : ' prayers lifted'),
+        el('span', 'ws-sep', '·'), el('span', 'ws-n', String(W.prs.length)), document.createTextNode(W.prs.length === 1 ? ' request' : ' requests'));
+    }
     if (!S.loaded) return;
-    wallNote.textContent = !S.db ? '' : M.prs.length ? '' : 'No prayer requests yet. You can share the first one.';
+    wallNote.textContent = LOCAL.on ? 'Examples. Real requests appear in the published version.' : !S.db ? '' : W.prs.length ? '' : 'No requests yet. Light the first candle.';
     wallNote.hidden = !wallNote.textContent;
   };
   const renderAll = () => { renderCommunity(); renderWall(); };
@@ -660,14 +704,30 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
   // prayer wall form
   const wallForm = $('#wall-form'), wallInput = $('#wall-input'), wallAnon = $('#wall-anon'), wallName = $('#wall-name'), wallMsg = $('#wall-msg');
   wallAnon.addEventListener('change', () => { wallName.hidden = wallAnon.checked; });
+  const wallCount = $('#wall-count'), chips = $$('.wall-chips button');
+  const countUp = () => { wallCount.textContent = `${wallInput.value.length} / 400`; };
+  wallInput.addEventListener('input', countUp);
+  chips.forEach(c => c.addEventListener('click', () => {
+    const t = c.dataset.t, cur = wallInput.value.trim();
+    wallInput.value = cur && !chips.some(o => o.dataset.t.trim() === cur) ? cur + ' ' + t : t;
+    chips.forEach(o => o.classList.toggle('on', o === c));
+    countUp(); wallInput.focus(); wallInput.setSelectionRange(wallInput.value.length, wallInput.value.length);
+  }));
   wallForm.addEventListener('submit', async e => {
     e.preventDefault();
     const b = wallInput.value.trim(); if (b.length < 4) { wallInput.focus(); return; }
     if (CRISIS.test(b) && !wallForm.dataset.ok) { wallForm.dataset.ok = '1'; wallForm.insertBefore(crisisCard(), wallMsg); wallMsg.textContent = 'When you are ready, press Share request again.'; return; }
+    if (LOCAL.on) {
+      const id = 'l' + uid(); LOCAL.prs.unshift({ id, local: 1, b: b.slice(0, 400), n: wallAnon.checked ? '' : wallName.value.trim().slice(0, 30), ts: Date.now(), c: 0 });
+      S.fresh = id; wallInput.value = ''; countUp(); chips.forEach(o => o.classList.remove('on'));
+      wallMsg.textContent = 'Your candle is lit. In this preview only you can see it. On the published page, others can pray for you.';
+      const cc = wallForm.querySelector('.crisis'); if (cc) cc.parentNode.removeChild(cc); delete wallForm.dataset.ok; renderWall(); return;
+    }
     const sb = wallForm.querySelector('[type=submit]'); sb.disabled = true;
     try {
-      await writeMine(d => d.p.push({ id: uid(), b: b.slice(0, 400), n: wallAnon.checked ? '' : wallName.value.trim().slice(0, 30), ts: Date.now() }));
-      wallInput.value = ''; wallMsg.textContent = 'Thank you. Your request is on the wall, and others can now pray for you.';
+      const nid = uid(); S.fresh = nid; await writeMine(d => d.p.push({ id: nid, b: b.slice(0, 400), n: wallAnon.checked ? '' : wallName.value.trim().slice(0, 30), ts: Date.now() }));
+      wallInput.value = ''; countUp(); chips.forEach(o => o.classList.remove('on'));
+      wallMsg.textContent = 'Thank you. Your candle is lit, and others can now pray for you.';
       wallForm.querySelector('.crisis')?.remove(); delete wallForm.dataset.ok;
     } catch (err) { wallMsg.textContent = postError(err); } finally { sb.disabled = false; }
   });
@@ -687,8 +747,9 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
     if (!db) {
       clearTimeout(timer); S.loaded = true;
       const off = 'Community posts appear here in the published version, where readers share questions and replies. This preview is not connected to the shared database.';
-      cqNote.textContent = off; wallNote.textContent = 'Prayer requests appear here in the published version.';
-      $('#cq-new').disabled = true; wallForm.querySelector('[type=submit]').disabled = true;
+      cqNote.textContent = off;
+      LOCAL.on = true; renderWall();
+      $('#cq-new').disabled = true;
       $$('.cq-tabs [role=tab]').forEach(t => { t.disabled = true; });
       return;
     }

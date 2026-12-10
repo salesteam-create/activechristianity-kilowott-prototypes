@@ -216,3 +216,101 @@
 @media (prefers-reduced-motion:reduce){.trust-strip li:hover .ts-img img{transform:none}}
 .trust-strip li{align-content:start}
 @media (min-width:901px){.hero .thought{max-width:min(1120px,calc(100% - 2*var(--gutter)));box-sizing:border-box;grid-template-columns:200px minmax(0,1fr) 170px;padding:28px 34px}}
+
+/* ---------- Prayer wall: candle wall ---------- */
+.wall{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:0;padding:0;overflow:hidden;background:linear-gradient(160deg,#2a211b 0%,#1c1612 100%);color:#f6efe4;box-shadow:0 30px 60px -40px rgba(36,20,8,.7)}
+.wall-intro{position:relative;padding:clamp(26px,4vw,44px);isolation:isolate;min-height:100%}
+.wall-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;z-index:-2;animation:wallpan 26s ease-in-out infinite alternate}
+.wall-intro::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(28,20,14,.35) 0%,rgba(28,20,14,.72) 45%,rgba(28,20,14,.94) 100%),radial-gradient(70% 50% at 65% 30%,rgba(255,150,60,.18),transparent 70%)}
+@keyframes wallpan{from{transform:scale(1.04)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+.wall-eye{display:inline-flex;align-items:center;gap:8px;color:#ffd27a}
+.wl-dot{width:7px;height:7px;border-radius:50%;background:#ffae0c;box-shadow:0 0 0 0 rgba(255,174,12,.6);animation:wldot 2.4s infinite}
+@keyframes wldot{70%{box-shadow:0 0 0 8px rgba(255,174,12,0)}100%{box-shadow:0 0 0 0 rgba(255,174,12,0)}}
+.wall-h{font:400 clamp(28px,3.2vw,38px)/1.12 var(--serif);margin-top:10px;color:#fff}
+.wall-intro .wall-lede{font-size:15px;line-height:1.55;color:rgba(246,239,228,.82);margin-top:10px;max-width:40ch}
+.wall-stats{margin-top:14px;font-size:13.5px;color:rgba(246,239,228,.75);min-height:1.4em}
+.wall-stats .ws-n{font:500 20px/1 var(--serif);color:#ffd27a;margin-right:2px}
+.wall-stats .ws-sep{margin:0 10px;opacity:.5}
+.wall-form{margin-top:18px}
+.wall-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.wall-chips button{min-height:32px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#f6efe4;font-size:13px;backdrop-filter:blur(6px);transition:background .2s,border-color .2s,transform .18s var(--ease)}
+.wall-chips button:hover{background:rgba(255,255,255,.16)}
+.wall-chips button.on{background:#ffd27a;border-color:#ffd27a;color:#24201b}
+.wall-chips button:active{transform:scale(.95)}
+.wall-field{position:relative}
+.wall-form textarea{display:block;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.4);color:var(--ink);padding-bottom:26px;min-height:104px;transition:box-shadow .25s}
+.wall-form textarea:focus{border-color:#ffd27a;box-shadow:0 0 0 4px rgba(255,210,122,.25)}
+.wall-count{position:absolute;right:14px;bottom:8px;font-size:11.5px;color:var(--ink-3);pointer-events:none}
+.wall-row .check{color:#f6efe4;font-size:14px}
+.wall-row input[type=text]{background:rgba(255,255,255,.94)}
+.wall-send{display:inline-flex;align-items:center;gap:7px;background:#ffd27a;color:#24201b;font-weight:600;box-shadow:0 8px 24px -10px rgba(255,174,12,.7)}
+.wall-send:hover{background:#ffc552;box-shadow:0 10px 30px -8px rgba(255,174,12,.85)}
+.wall-send svg{width:16px;height:16px}
+.wall-intro .form-msg{color:#ffe2a6}
+.wall-intro .crisis{color:var(--ink)}
+.wall-side{padding:clamp(22px,3.4vw,36px);background:radial-gradient(120% 70% at 50% 0%,rgba(255,174,12,.08),transparent 60%);display:flex;flex-direction:column;gap:14px;max-height:720px}
+.wall-side-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wall-side-t{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,239,228,.6)}
+.wall-side .db-note{font-size:12.5px;color:rgba(246,239,228,.6);margin:0}
+.wall-list{overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;padding:4px 4px 4px 0;margin-right:-4px}
+.wall .wp{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:16px 18px 14px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#f6efe4;animation:wpin .6s var(--ease) both;animation-delay:calc(var(--i,0)*70ms);transition:background .3s,border-color .3s,box-shadow .3s}
+.wall .wp:hover{background:rgba(255,255,255,.09)}
+.wall .wp.lit{border-color:rgba(255,190,90,.22)}
+.wall .wp.mine{background:linear-gradient(135deg,rgba(255,174,12,.16),rgba(255,255,255,.05));border-color:rgba(255,190,90,.45);box-shadow:0 12px 30px -18px rgba(255,150,30,.6)}
+.wall .wp.fresh{animation:wpfresh 1s var(--ease) both}
+@keyframes wpin{from{opacity:0;transform:translateY(10px)}}
+@keyframes wpfresh{0%{opacity:0;transform:translateY(-14px) scale(.96);box-shadow:0 0 0 0 rgba(255,190,90,.6)}60%{opacity:1;box-shadow:0 0 0 10px rgba(255,190,90,0)}}
+.wall .wp-body{color:#fbf6ee;font-size:17px}
+.wall .wp-meta{color:rgba(246,239,228,.55)}
+.wall .item-tools .tag{background:rgba(255,255,255,.1);color:rgba(246,239,228,.75)}
+.wall .item-tools .link-btn{color:rgba(246,239,228,.6)}
+.wall .wp-more .pill-btn{background:rgba(255,255,255,.08);color:#f6efe4;border-color:rgba(255,255,255,.2)}
+.wall .prayed-btn{background:rgba(255,255,255,.08);border-color:rgba(255,210,122,.35);color:#f6efe4}
+.wall .prayed-btn::before{color:#ffd27a}
+.wall .prayed-btn b{color:#ffd27a}
+.wall .prayed-btn:hover:not([disabled]){background:rgba(255,210,122,.16)}
+.wall .prayed-btn.on{background:#ffd27a;border-color:#ffd27a;color:#24201b}
+.wall .prayed-btn.on::before,.wall .prayed-btn.on b{color:#24201b}
+
+/* candle */
+.candle{position:relative;width:34px;height:58px;align-self:start;margin-top:2px}
+.cd-wax{position:absolute;left:9px;bottom:0;width:16px;height:30px;border-radius:4px 4px 3px 3px;background:linear-gradient(90deg,#d9c7ab,#fff6e6 45%,#e6d4b8)}
+.cd-wax::before{content:"";position:absolute;left:-1px;right:-1px;top:-2px;height:5px;border-radius:50%;background:#f3e6d0}
+.cd-wick{position:absolute;left:16.5px;bottom:29px;width:1.5px;height:6px;background:#3b2c20;border-radius:1px}
+.cd-flame{position:absolute;left:11px;bottom:33px;width:12px;height:20px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(60% 50% at 50% 70%,#fff 0%,#ffe9a8 35%,#ffae0c 70%,rgba(255,120,0,0) 100%);transform-origin:50% 90%;opacity:0;transform:scale(.3);transition:opacity .5s,transform .6s var(--ease)}
+.cd-glow{position:absolute;left:-14px;top:-12px;width:62px;height:62px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,180,60,.45),rgba(255,140,20,0));opacity:0;transition:opacity .6s}
+.wp.lit .cd-flame{opacity:1;transform:none;animation:flick 2.6s ease-in-out infinite}
+.wp.lit .cd-glow{opacity:.55;animation:glowp 3s ease-in-out infinite}
+.wp.mine .cd-glow{opacity:1}
+.wp.mine .cd-flame{height:23px;bottom:32px}
+.wp:not(.lit) .cd-wick{background:#5a4636}
+@keyframes flick{0%,100%{transform:rotate(-2deg) scaleY(1)}25%{transform:rotate(2deg) scaleY(1.06)}50%{transform:rotate(-1deg) scaleY(.94)}75%{transform:rotate(1.5deg) scaleY(1.03)}}
+@keyframes glowp{50%{transform:scale(1.12);opacity:.8}}
+
+/* sparks + amen */
+.spark{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#ffd27a;box-shadow:0 0 8px 2px rgba(255,190,80,.7);pointer-events:none;animation:spark .8s ease-out both;z-index:2}
+@keyframes spark{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+.amen{position:absolute;transform:translate(-50%,0);font:italic 400 18px/1 var(--serif);color:#ffd27a;pointer-events:none;animation:amen 1.2s var(--ease) both;z-index:2;text-shadow:0 0 12px rgba(255,180,60,.6)}
+@keyframes amen{0%{opacity:0;transform:translate(-50%,4px)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}
+
+@media (max-width:860px){
+  .wall{grid-template-columns:minmax(0,1fr)}
+  .wall-intro{min-height:0}
+  .wall-side{max-height:none}
+  .wall-list{max-height:560px}
+}
+@media (prefers-reduced-motion:reduce){
+  .wall-bg,.wl-dot,.wall .wp,.wall .wp.fresh,.wp.lit .cd-flame,.wp.lit .cd-glow{animation:none!important}
+}
+.wall-intro{overflow:hidden}
+.wall-bg{object-position:28% 30%}
+.wall-intro::after{background:linear-gradient(180deg,rgba(28,20,14,.25) 0%,rgba(28,20,14,.6) 40%,rgba(28,20,14,.9) 78%,rgba(28,20,14,.96) 100%),radial-gradient(70% 50% at 65% 30%,rgba(255,150,60,.16),transparent 70%)}
+.wall-intro .wall-stats{color:rgba(246,239,228,.8);margin-top:16px}
+.wall .prayed-btn{white-space:nowrap;flex:none}
+.wall .wp-foot{flex-wrap:wrap}
+@media (max-width:600px){
+  .wall .wp{grid-template-columns:26px minmax(0,1fr);gap:10px;padding:14px 14px 12px 10px}
+  .candle{transform:scale(.8);transform-origin:0 0;width:26px}
+  .wall .wp-body{font-size:16px}
+  .wall-side-head{flex-direction:column;gap:2px}
+}

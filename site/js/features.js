@@ -23,11 +23,42 @@
   const verseList = V.map(v => `${v.ref} (${v.theme}): ${v.text}`).join('\n');
 
   /* ---------- voice: Claude voice when available, browser speech otherwise ---------- */
+  // pick the most natural browser voice: neural/online voices first, then known good English voices
+  let bestV;
+  const bestVoice = () => {
+    if (bestV !== undefined) return bestV;
+    const vs = (window.speechSynthesis?.getVoices() || []).filter(v => /^en/i.test(v.lang));
+    if (!vs.length) return null;
+    const score = v => { const n = v.name; let s = 0;
+      if (/natural|neural|online/i.test(n)) s += 50;
+      if (/premium|enhanced|siri/i.test(n)) s += 40;
+      if (/^Google (US|UK) English/i.test(n)) s += 30;
+      if (/aria|jenny|ava|emma|sonia|libby|samantha|serena|karen|daniel/i.test(n)) s += 15;
+      if (/en-(US|GB)/i.test(v.lang)) s += 5;
+      if (/compact|espeak|fred|albert|zarvox|trinoids|whisper|bad news|bells|boing|bubbles|cellos|jester|organ|superstar/i.test(n)) s -= 60;
+      return s; };
+    bestV = vs.sort((a, b) => score(b) - score(a))[0];
+    return bestV;
+  };
+  try { window.speechSynthesis?.addEventListener?.('voiceschanged', () => { bestV = undefined; }); } catch (e) {}
   const Voice = {
     active: false,
-    async speak(lines, onLine) {
+    async speak(lines, onLine, clips) {
       this.active = true;
       try {
+        // recorded natural voice for fixed scripts when the Claude voice is not available
+        if (!cap.tts && clips && clips.length === lines.length) {
+          const a = this.audio || (this.audio = new Audio());
+          for (let i = 0; i < clips.length; i++) {
+            if (!this.active) throw { code: 'stopped' };
+            await new Promise((res, rej) => {
+              a.onended = res; a.onerror = () => rej({ code: 'unavailable' });
+              a.src = clips[i]; onLine && onLine(i);
+              a.play().catch(() => rej({ code: 'unavailable' }));
+            });
+          }
+          return;
+        }
         if (cap.tts) {
           const off = cap.tts.onLine?.(e => onLine && onLine(e.line));
           try { await cap.tts.speak(lines.map((text, i) => ({ text, id: String(i), voice: 'airy' }))); }
@@ -42,6 +73,7 @@
               const u = new SpeechSynthesisUtterance(lines[i]);
               // some browsers never start speaking (no voices installed): give up after 2.5s
               const guard = setTimeout(() => { speechSynthesis.cancel(); rej({ code: 'unavailable' }); }, 2500);
+              const bv = bestVoice(); if (bv) { u.voice = bv; u.lang = bv.lang; }
               u.rate = 0.95; u.onstart = () => { clearTimeout(guard); onLine && onLine(i); };
               u.onend = () => { clearTimeout(guard); res(); }; u.onerror = e => { clearTimeout(guard); rej({ code: e.error === 'interrupted' || e.error === 'canceled' ? 'stopped' : 'unavailable' }); };
               speechSynthesis.speak(u);
@@ -54,6 +86,7 @@
     },
     stop() {
       this.active = false;
+      try { if (this.audio) { this.audio.pause(); this.audio.onended = null; } } catch (e) {}
       try { cap.tts?.stop?.().catch(() => {}); } catch (e) {}
       try { window.speechSynthesis?.cancel(); } catch (e) {}
     },
@@ -193,7 +226,9 @@ ${corpus}`, { modelTier: 'quick', cache: false });
     const run = ++reelRun;
     showLine(from);
     try {
-      await Voice.speak(reel.lines.slice(from), i => { if (run === reelRun) showLine(from + i); });
+      const slug = reel.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const clips = reel.lines.map((_, i) => `assets/voice/${slug}-${i}.mp3`).slice(from);
+      await Voice.speak(reel.lines.slice(from), i => { if (run === reelRun) showLine(from + i); }, clips);
       if (run === reelRun && reelDlg.open) finish();
     } catch (e) {
       if (run !== reelRun || !reelDlg.open) return;

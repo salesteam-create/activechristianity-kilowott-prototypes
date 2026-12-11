@@ -65,3 +65,8 @@ Skip link, landmarks, visible focus, 44px targets on phones, dialogs with Escape
 - Audio streams from media.acadmin.net and the reference site. Where those hosts are blocked (the Claude artifact preview), 12 bundled preview tracks in `assets/audio/` play instead; `js/listen-local.js` lists them. They are not stored in this repo.
 - Finding for the client: only 4 of 66 Living the Gospel episodes (E36, E65, E66, E67) have working audio on the reference site, and 1 of 3 Parables episodes. The RSS feed is worse (1 of 66). Missing episodes are listed but marked "Audio not available".
 - "A quiet minute" video (`assets/video/light.mp4`) is now a calm window and clouds clip (Pexels video 2966956), slowed to half speed.
+
+## Reel voice
+
+- Inside Claude the reels use Claude's own voice. Elsewhere (GitHub Pages, any normal browser) they play pre-recorded clips from `assets/voice/<reel-slug>-<line>.mp3`, made with Piper (free, open-source text-to-speech, voice "en_US lessac high"). Re-record them if reel text changes.
+- Dynamic text (Bible guide answers, thought of the day) uses the browser's speech; the code now picks the most natural installed voice (Edge "Natural" voices, Siri/Premium voices, Google English) instead of the default.

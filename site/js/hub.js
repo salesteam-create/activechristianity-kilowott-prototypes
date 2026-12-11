@@ -61,6 +61,7 @@
     sheetBody.scrollTop = 0; sheet.querySelector('.sheet-in').scrollTop = 0;
   };
   const closeSheet = () => { Voice.stop(); if (sheet.open) sheet.close(); };
+  X.openSheet = openSheet; X.closeSheet = closeSheet;
   $('#sheet-close').addEventListener('click', closeSheet);
   sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
   sheet.addEventListener('close', () => Voice.stop());
@@ -128,6 +129,12 @@
       const talk = btn('pill-btn', 'Talk it through', 'chat');
       talk.addEventListener('click', () => { closeSheet(); askPrefill(`I'm struggling with ${n.name.toLowerCase()}. `); });
       row.append(talk);
+      const songK = window.AC_NEED_SONGS?.[n.id];
+      if (songK && window.ACPlayer?.has(songK)) {
+        const so = btn('pill-btn', 'Songs for this', 'wave');
+        so.addEventListener('click', () => { window.ACPlayer.playList(songK, 0); });
+        row.append(so);
+      }
       b.append(row);
       b.append(verseBlock(n.verse));
       const w = el('div', 'sh-sec'); w.append(el('p', 'eyebrow', 'A word for you'), el('p', 'sh-word', n.word)); b.append(w);

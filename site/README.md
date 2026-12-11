@@ -56,3 +56,12 @@ Skip link, landmarks, visible focus, 44px targets on phones, dialogs with Escape
 - Hero photo: Pexels photo 7568317 (free licence), warm colour grade added.
 - Photos: Unsplash (free licence) placeholders for the client's own imagery; thumbnails in `assets/ac` cropped from Aaron's prototype at 1x.
 - Fonts: Google Sans Flex only (Google Fonts, variable weight 300 to 700).
+
+## Listen (songs, podcast, wallpaper)
+
+- Section `#listen` replaces the old Watch band (the four videos now sit under a "Watch" sub-heading inside it).
+- Data: `js/listen-data.js` is generated from the reference site (web-production-e1836174.up.railway.app). 7 playlists, the Living the Gospel podcast (66 episodes) and 7 verse wallpapers. Covers are in `assets/listen/`, wallpapers in `assets/wall/`.
+- Player: `js/listen.js` and `css/listen.css`. A mini player stays on screen while you browse, with a queue, seek bar, lock-screen controls and resume for podcast episodes. In December the Christmas playlist and episode come first.
+- Audio streams from media.acadmin.net and the reference site. Where those hosts are blocked (the Claude artifact preview), 12 bundled preview tracks in `assets/audio/` play instead; `js/listen-local.js` lists them. They are not stored in this repo.
+- Finding for the client: only 4 of 66 Living the Gospel episodes (E36, E65, E66, E67) have working audio on the reference site, and 1 of 3 Parables episodes. The RSS feed is worse (1 of 66). Missing episodes are listed but marked "Audio not available".
+- "A quiet minute" video (`assets/video/light.mp4`) is now a calm window and clouds clip (Pexels video 2966956), slowed to half speed.

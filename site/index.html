@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/features.css">
 <link rel="stylesheet" href="css/hub.css">
 <link rel="stylesheet" href="css/life.css">
+<link rel="stylesheet" href="css/listen.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +29,7 @@
       <a href="#community">Community</a>
       <a href="#pray">Pray</a>
       <a href="#learn">Learn</a>
+      <a href="#listen">Listen</a>
     </nav>
     <div class="header-actions">
       <a class="ask-open" href="#ask"><svg class="i-spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span>Ask a question</span></a>
@@ -352,10 +354,25 @@
     </div>
   </section>
 
-  <!-- WATCH -->
-  <section class="watch dark" id="watch" aria-labelledby="watch-title">
+  <!-- LISTEN -->
+  <section class="listen dark" id="listen" aria-labelledby="listen-title">
     <div class="wrap">
-      <div class="sec-head"><h2 id="watch-title" class="h2">Watch and listen</h2><a class="more" href="https://activechristianity.org/watch">All videos &rarr;</a></div>
+      <div class="ls-head">
+        <div>
+          <p class="eyebrow">Listen</p>
+          <h2 id="listen-title" class="h2">Songs and podcasts for every season</h2>
+          <p class="sec-note">Christian songs and honest conversations about living the gospel. Pick how you feel and press play. It keeps playing while you look around.</p>
+        </div>
+        <a class="more" href="https://activechristianity.org/listen">All songs and podcasts &rarr;</a>
+      </div>
+      <div class="ls-moods" id="ls-moods" role="group" aria-label="Listen by how you feel"></div>
+      <div class="ls-feature">
+        <div class="ls-pod" id="ls-pod"></div>
+        <div class="ls-wall" id="ls-wall"></div>
+      </div>
+      <div class="ls-sub"><h3 class="h3">Playlists</h3></div>
+      <ul class="ls-lists" id="ls-lists" aria-label="Playlists"></ul>
+      <div class="ls-sub" id="watch"><h3 class="h3" id="watch-title">Watch</h3><a class="more" href="https://activechristianity.org/watch">All videos &rarr;</a></div>
       <div class="grid-4">
         <article class="card"><a class="thumb" href="https://activechristianity.org/how-the-love-of-jesus-changed-me-personal-testimony-video"><img src="assets/ac/w-0.webp" alt="" loading="lazy"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dur">7:29</span></a><p class="meta"><span class="kind">Testimony</span></p><h3><a href="https://activechristianity.org/how-the-love-of-jesus-changed-me-personal-testimony-video">How the love of Jesus changed me</a></h3></article>
         <article class="card"><a class="thumb" href="https://activechristianity.org/bible-words-explained-what-is-the-lust-of-the-flesh-video"><img src="assets/ac/w-1.webp" alt="" loading="lazy"><span class="play-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="dur">2:51</span></a><p class="meta"><span class="kind">Bible words</span></p><h3><a href="https://activechristianity.org/bible-words-explained-what-is-the-lust-of-the-flesh-video">The lust of the flesh, explained</a></h3></article>
@@ -456,6 +473,22 @@
 </dialog>
 
 
+<div class="player" id="player" hidden role="region" aria-label="Audio player">
+  <div class="pl-queue" id="pl-queue" hidden><p class="pl-qh">Up next</p><ol id="pl-q"></ol></div>
+  <div class="pl-bar">
+    <img class="pl-art" id="pl-art" src="assets/img/v-glow.webp" alt="">
+    <div class="pl-info"><p class="pl-t" id="pl-t"></p><p class="pl-s" id="pl-s"></p><p class="pl-msg" id="pl-msg" role="status"></p></div>
+    <div class="pl-ctrl">
+      <button type="button" class="pl-btn" id="pl-prev" aria-label="Previous"></button>
+      <button type="button" class="pl-btn pl-main" id="pl-play" aria-label="Play"></button>
+      <button type="button" class="pl-btn" id="pl-next" aria-label="Next"></button>
+    </div>
+    <div class="pl-time"><span id="pl-cur">0:00</span><input type="range" id="pl-seek" min="0" max="100" step="1" value="0" aria-label="Seek"><span id="pl-dur">0:00</span></div>
+    <button type="button" class="pl-btn" id="pl-qbtn" aria-label="Up next" aria-expanded="false"></button>
+    <button type="button" class="pl-btn" id="pl-close" aria-label="Close player"></button>
+  </div>
+</div>
+
 <!-- Menu (phones) -->
 <dialog class="menu-dialog" id="menu" aria-label="Menu">
   <div class="menu-top"><svg class="logo" viewBox="0 0 314 39" role="img" aria-label="ActiveChristianity"><g fill="#ffae0c"><path d="M9 3C9 1.34315 10.3431 0 12 0H14C15.6569 0 17 1.34315 17 3V5C17 6.65685 15.6569 8 14 8H12C10.3431 8 9 6.65685 9 5V3Z"/><path d="M18 12C18 10.3431 19.3431 9 21 9H23C24.6569 9 26 10.3431 26 12V14C26 15.6569 24.6569 17 23 17H21C19.3431 17 18 15.6569 18 14V12Z"/><path d="M9 34C9 32.3431 10.3431 31 12 31H14C15.6569 31 17 32.3431 17 34V36C17 37.6569 15.6569 39 14 39H12C10.3431 39 9 37.6569 9 36V34Z"/><path d="M0 14V12C0 10.3431 1.34315 9 3 9H14C15.6569 9 17 10.3431 17 12V27C17 28.6569 15.6569 30 14 30H12C10.3431 30 9 28.6569 9 27V17H3C1.34315 17 0 15.6569 0 14Z"/></g><path fill="currentColor" d="M55.578 31H59.08L50.444 6.996H46.908L38.272 31H41.74L44.12 24.098H53.164L55.578 31ZM48.71 10.294C48.71 10.294 49.22 12.47 49.628 13.694L52.28 21.31H45.004L47.69 13.694C48.098 12.47 48.642 10.294 48.642 10.294H48.71ZM60.7096 22.398C60.7096 27.566 64.5176 31.408 69.9236 31.408C74.4116 31.408 76.7916 28.654 76.7916 28.654L75.4656 26.24C75.4656 26.24 73.3576 28.552 70.1616 28.552C66.5916 28.552 64.0756 25.866 64.0756 22.364C64.0756 18.828 66.5916 16.244 70.0596 16.244C72.9836 16.244 74.8196 18.216 74.8196 18.216L76.3836 15.904C76.3836 15.904 74.2416 13.388 69.9236 13.388C64.5176 13.388 60.7096 17.298 60.7096 22.398ZM81.2414 24.71C81.2414 30.456 85.6274 31.136 87.8374 31.136C88.5174 31.136 88.9934 31.068 88.9934 31.068V28.144C88.9934 28.144 88.6874 28.212 88.2114 28.212C86.9534 28.212 84.5394 27.77 84.5394 24.336V16.686H88.6874V14.034H84.5394V9.07H81.3434V14.034H78.9974V16.686H81.2414V24.71ZM92.6789 10.362H96.0109V6.996H92.6789V10.362ZM92.7129 31H96.0109V13.796H92.7129V31ZM105.26 31H109.068L115.426 13.796H111.958L107.776 25.424C107.436 26.376 107.198 27.77 107.164 27.77H107.096C107.062 27.77 106.858 26.376 106.518 25.424L102.336 13.796H98.8337L105.26 31ZM117.056 22.398C117.056 27.498 120.762 31.408 126.168 31.408C130.282 31.408 132.832 28.96 132.832 28.96L131.472 26.546C131.472 26.546 129.33 28.552 126.372 28.552C123.312 28.552 120.626 26.648 120.456 22.874H133.002C133.002 22.874 133.104 21.888 133.104 21.446C133.104 16.992 130.52 13.388 125.658 13.388C120.762 13.388 117.056 16.924 117.056 22.398ZM120.558 20.392C121.034 17.57 123.074 16.006 125.59 16.006C127.8 16.006 129.636 17.434 129.738 20.392H120.558ZM136.153 18.862C136.153 25.9 141.219 31.408 148.427 31.408C154.445 31.408 157.743 27.6 157.743 27.6L155.941 25.186C155.941 25.186 153.051 28.314 148.529 28.314C143.191 28.314 139.621 23.962 139.621 18.828C139.621 13.728 143.123 9.648 148.495 9.648C152.643 9.648 155.431 12.266 155.431 12.266L157.097 9.75C157.097 9.75 154.139 6.588 148.359 6.588C141.389 6.588 136.153 11.892 136.153 18.862ZM161.643 31H164.941V22.942C164.941 22.126 165.009 21.344 165.213 20.664C165.927 18.182 168.069 16.414 170.653 16.414C173.407 16.414 173.917 18.318 173.917 20.732V31H177.215V19.984C177.215 15.598 175.345 13.388 171.299 13.388C167.865 13.388 165.689 15.564 164.941 17.23H164.873C164.873 17.23 164.941 16.618 164.941 15.802V6.996H161.643V31ZM182.129 31H185.427V23.962C185.427 22.908 185.529 21.854 185.835 20.868C186.617 18.318 188.555 16.822 190.663 16.822C191.173 16.822 191.615 16.924 191.615 16.924V13.66C191.615 13.66 191.207 13.592 190.765 13.592C188.113 13.592 186.107 15.564 185.325 18.08H185.257C185.257 18.08 185.325 17.502 185.325 16.788V13.796H182.129V31ZM194.845 10.362H198.177V6.996H194.845V10.362ZM194.879 31H198.177V13.796H194.879V31ZM201.952 28.892C201.952 28.892 204.264 31.408 208.48 31.408C212.254 31.408 214.702 29.266 214.702 26.41C214.702 20.766 205.862 21.446 205.862 18.352C205.862 16.856 207.256 16.244 208.684 16.244C211.404 16.244 212.934 17.774 212.934 17.774L214.26 15.292C214.26 15.292 212.492 13.388 208.718 13.388C205.284 13.388 202.496 15.156 202.496 18.284C202.496 23.894 211.336 23.248 211.336 26.41C211.336 27.804 209.908 28.552 208.48 28.552C205.488 28.552 203.55 26.546 203.55 26.546L201.952 28.892ZM219.3 24.71C219.3 30.456 223.686 31.136 225.896 31.136C226.576 31.136 227.052 31.068 227.052 31.068V28.144C227.052 28.144 226.746 28.212 226.27 28.212C225.012 28.212 222.598 27.77 222.598 24.336V16.686H226.746V14.034H222.598V9.07H219.402V14.034H217.056V16.686H219.3V24.71ZM230.738 10.362H234.07V6.996H230.738V10.362ZM230.772 31H234.07V13.796H230.772V31ZM237.844 26.172C237.844 29.606 240.734 31.408 243.692 31.408C247.806 31.408 249.2 28.008 249.2 28.008H249.268C249.268 28.008 249.2 28.586 249.2 29.368V31H252.26V20.12C252.26 15.768 249.812 13.388 245.46 13.388C241.516 13.388 239.034 15.428 239.034 15.428L240.394 17.842C240.394 17.842 242.536 16.176 245.188 16.176C247.364 16.176 248.962 17.128 248.962 19.95V20.256H248.214C245.324 20.256 237.844 20.494 237.844 26.172ZM241.176 26.002C241.176 22.908 245.664 22.738 248.146 22.738H248.996V23.282C248.996 25.832 247.194 28.756 244.406 28.756C242.264 28.756 241.176 27.396 241.176 26.002ZM257.201 31H260.499V22.942C260.499 22.092 260.567 21.31 260.771 20.63C261.485 18.148 263.593 16.414 266.211 16.414C268.965 16.414 269.475 18.318 269.475 20.732V31H272.773V19.984C272.773 15.598 270.903 13.388 266.857 13.388C263.117 13.388 261.077 15.836 260.397 17.332H260.329C260.329 17.332 260.397 16.754 260.397 16.074V13.796H257.201V31ZM277.654 10.362H280.986V6.996H277.654V10.362ZM277.688 31H280.986V13.796H277.688V31ZM286.868 24.71C286.868 30.456 291.254 31.136 293.464 31.136C294.144 31.136 294.62 31.068 294.62 31.068V28.144C294.62 28.144 294.314 28.212 293.838 28.212C292.58 28.212 290.166 27.77 290.166 24.336V16.686H294.314V14.034H290.166V9.07H286.97V14.034H284.624V16.686H286.868V24.71ZM295.926 37.086C295.926 37.086 297.32 38.14 299.258 38.14C301.672 38.14 303.78 36.746 304.834 34.094L312.892 13.796H309.322L305.14 25.084C304.834 25.968 304.562 27.124 304.562 27.124H304.494C304.494 27.124 304.188 25.934 303.848 25.05L299.53 13.796H295.824L303.032 30.796L302.182 32.768C301.536 34.332 300.414 35.284 299.088 35.284C298.034 35.284 297.082 34.57 297.082 34.57L295.926 37.086Z"/></svg><button type="button" class="close-btn" id="menu-close">Close</button></div>
@@ -492,5 +525,8 @@
 <script src="js/features.js"></script>
 <script src="js/hub.js"></script>
 <script src="js/life.js"></script>
+<script src="js/listen-data.js"></script>
+<script src="js/listen-local.js"></script>
+<script src="js/listen.js"></script>
 </body>
 </html>

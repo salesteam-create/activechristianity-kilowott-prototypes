@@ -168,9 +168,9 @@
     const l = byKey('ltg'); if (!l) return;
     pod.textContent = '';
     const head = el('div', 'pod-head');
-    const cov = el('img', 'pod-art'); cov.src = art(l.tracks[0].a); cov.alt = ''; cov.loading = 'lazy';
+    const covw = el('div', 'pod-art'); const cov = el('img'); cov.alt = ''; cov.loading = 'lazy'; covw.append(cov);
     const tx = el('div', 'pod-tx');
-    tx.append(el('p', 'pod-k', 'Podcast'), el('h3', 'pod-h', 'Living the Gospel'), el('p', 'pod-b', l.blurb), el('p', 'pod-m', `${l.tracks.length} episodes · ${hrs(total(l))}`));
+    tx.append(el('h4', 'pod-h', 'Living the Gospel'), el('p', 'pod-b', l.blurb), el('p', 'pod-m', `${l.tracks.length} episodes · ${hrs(total(l))}`));
     cov.src = art((l.tracks.find(t => /^E66/.test(t.t)) || l.tracks[0]).a);
     const acts = el('div', 'pod-acts');
     const r = store.get('resume'), rl = r && byKey(r.k), ri = rl ? rl.tracks.findIndex(t => t.id === r.id) : -1;
@@ -183,7 +183,7 @@
       b.addEventListener('click', () => playList('ltg', first)); acts.append(b);
     }
     const all = el('button', 'pill-btn pod-all', 'All episodes'); all.type = 'button'; all.addEventListener('click', () => openList('ltg')); acts.append(all);
-    tx.append(acts); head.append(cov, tx); pod.append(head);
+    tx.append(acts); head.append(covw, tx); pod.append(head);
     // a few episodes to start with
     const ul = el('ol', 'pod-eps');
     const pick = l.tracks.map((t, i) => [l, i]).filter(([, i]) => !l.tracks[i].na).reverse().slice(0, 4);
@@ -204,17 +204,18 @@
     if (!WALLS.length) return;
     const d = new Date(), idx = (Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5)) % WALLS.length, w = WALLS[idx];
     wall.textContent = '';
-    const ph = el('div', 'wp-phone'); const im = el('img'); im.src = `assets/wall/${w.n}.webp`; im.alt = w.q; im.loading = 'lazy'; ph.append(im);
+    const ph = el('div', 'wp-media');
+    const bg = el('img', 'wp-bg'); bg.src = `assets/wall/${w.n}.webp`; bg.alt = ''; bg.loading = 'lazy';
+    const im = el('img'); im.src = bg.src; im.alt = w.q; im.loading = 'lazy'; ph.append(bg, im);
     const tx = el('div', 'wp-tx');
-    tx.append(el('p', 'pod-k', 'Wallpaper of the day'), el('p', 'wp-q', w.q.length > 120 ? w.q.slice(0, 118).replace(/\s+\S*$/, '') + '...' : w.q));
+    tx.append(el('p', 'wp-q', 'A new verse every day. Save it as your lock screen.'));
     const save = el('a', 'pill-btn wp-save', 'Save for your phone'); save.href = `assets/wall/${w.n}.webp`; save.setAttribute('download', `activechristianity-wallpaper-${w.n}.webp`);
     save.addEventListener('click', async e => {
       const dl = window.ACX?.cap?.downloads; if (!dl) return;
       e.preventDefault();
       try { const blob = await (await fetch(save.href)).blob(); await dl.save({ filename: `activechristianity-wallpaper-${w.n}.webp`, data: blob }); save.textContent = 'Saved'; } catch (err) { save.textContent = 'Could not save'; }
     });
-    const more = el('a', 'more', 'More wallpapers →'); more.href = 'https://activechristianity.org/wallpaper';
-    tx.append(save, more);
+    tx.append(save);
     wall.append(ph, tx);
   };
 

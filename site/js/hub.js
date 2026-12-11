@@ -562,7 +562,7 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
     const nReplies = Object.values(M.replies).reduce((t, a) => t + a.length, 0);
     const helpers = new Set(Object.values(M.replies).flat().map(r => r.by)).size;
     cmStats.textContent = '';
-    if (M.qs.length) cmStats.append(stat(M.qs.length, M.qs.length === 1 ? 'question' : 'questions'), stat(nReplies, nReplies === 1 ? 'reply' : 'replies'), stat(helpers, helpers === 1 ? 'reader helping' : 'readers helping'));
+    if (M.qs.length) cmStats.textContent = `${M.qs.length} ${M.qs.length === 1 ? 'question' : 'questions'} so far, with ${nReplies} ${nReplies === 1 ? 'reply' : 'replies'} from ${helpers} ${helpers === 1 ? 'reader' : 'readers'}.`;
 
     // topic chips (only topics that have questions)
     const counts = {}; M.qs.forEach(x => { if (x.topic) counts[x.topic] = (counts[x.topic] || 0) + 1; });

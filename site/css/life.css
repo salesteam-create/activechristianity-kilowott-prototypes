@@ -449,3 +449,12 @@ h1,.h2,.h3,.h4,.wall-h{letter-spacing:-.02em}
 /* hero photo: stained-glass church (user supplied) */
 .hero-frame::after{background:radial-gradient(ellipse 62% 52% at 50% 52%,rgba(18,11,4,.58),rgba(18,11,4,.18) 78%),linear-gradient(180deg,rgba(18,11,4,.18),rgba(18,11,4,0) 40%,rgba(18,11,4,.5))}
 @media (max-width:760px){.hf-bg{object-position:66% 55%}}
+
+/* community header: one clean row, no collage */
+.cm-hero{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 40px;padding-bottom:clamp(24px,3vw,32px);border-bottom:1px solid var(--line,rgba(36,32,27,.1))}
+.cm-stats{display:block;min-height:0;margin-top:12px;font-size:14.5px;color:var(--ink-3)}
+.cm-cta{margin-top:0}
+@media (max-width:760px){.cm-hero{grid-template-columns:minmax(0,1fr)}}
+.cm-spot{display:none!important}
+.cm-cta .btn,.cm-cta .pill-btn{white-space:nowrap}
+@media (max-width:420px){.cm-cta{flex-direction:column}}

@@ -766,8 +766,7 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
     const total = W.prs.reduce((t, x) => t + W.count(x.id), 0);
     wallStats.textContent = '';
     if (W.prs.length) {
-      wallStats.append(el('span', 'ws-n', String(total)), document.createTextNode(total === 1 ? ' prayer lifted' : ' prayers lifted'),
-        el('span', 'ws-sep', '·'), el('span', 'ws-n', String(W.prs.length)), document.createTextNode(W.prs.length === 1 ? ' request' : ' requests'));
+      wallStats.textContent = `${total} ${total === 1 ? 'prayer' : 'prayers'} lifted for ${W.prs.length} ${W.prs.length === 1 ? 'request' : 'requests'}.`;
     }
     if (!S.loaded) return;
     wallNote.textContent = LOCAL.on ? 'Examples. Real requests appear in the published version.' : !S.db ? '' : W.prs.length ? '' : 'No requests yet. Light the first candle.';

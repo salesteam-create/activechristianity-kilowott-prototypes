@@ -458,3 +458,28 @@ h1,.h2,.h3,.h4,.wall-h{letter-spacing:-.02em}
 .cm-spot{display:none!important}
 .cm-cta .btn,.cm-cta .pill-btn{white-space:nowrap}
 @media (max-width:420px){.cm-cta{flex-direction:column}}
+
+/* prayer wall, calmer */
+.wall-intro::after{display:none}
+.wall-intro{background:radial-gradient(90% 60% at 20% 0%,rgba(255,174,12,.12),transparent 70%)}
+.wall-eye{color:#ffd27a}
+.wall-stats{font-size:14px;color:rgba(246,239,228,.6)}
+.wall-stats .ws-n{font:inherit;color:inherit;margin:0}
+.wall-stats .ws-sep{margin:0 6px}
+.wall-form{margin-top:22px}
+.wall-form textarea{min-height:120px}
+.wall-count{display:none}
+.wall-send{box-shadow:none}
+.wall-side{background:rgba(0,0,0,.16);border-left:1px solid rgba(255,255,255,.06)}
+.wall-side-head{margin-bottom:6px}
+.wall-side-t{font-size:17px;font-weight:500;letter-spacing:0;text-transform:none;color:#f6efe4}
+.wall-list{display:block}
+.wall .wp{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:18px 0;margin:0;grid-template-columns:26px minmax(0,1fr);gap:14px;box-shadow:none}
+.wall .wp:hover{background:none}
+.wall .wp.lit{border-color:rgba(255,255,255,.08)}
+.wall .wp.mine{background:none;box-shadow:none;border-color:rgba(255,190,90,.35)}
+.wall .wp:last-child{border-bottom:0}
+.wall .wp-body{font-size:16px;line-height:1.5}
+.wall .wp-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.wall .item-tools .tag{display:none}
+.wall .prayed-btn{min-height:36px;padding:0 12px;font-size:13.5px;border-color:rgba(255,255,255,.16)}

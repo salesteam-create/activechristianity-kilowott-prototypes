@@ -217,9 +217,24 @@ ${corpus}`, { modelTier: 'quick' });
     });
     mics.forEach(m => { m.b.hidden = false; });
   });
+  // fallback: the browser's own speech recognition (Chrome, Edge, Safari) when the Claude dictation is not available
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let srOn = null;
+  const browserDictate = (b, input, done) => {
+    if (srOn) { srOn.stop(); return; }
+    const r = new SR(); r.lang = 'en-US'; r.interimResults = true; r.continuous = false;
+    const base = input.value.trim(); let fin = '';
+    const set = on => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); };
+    r.onresult = e => { let interim = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t; else interim += t; } input.value = (base + ' ' + fin + ' ' + interim).trim(); input.dispatchEvent(new Event('input')); };
+    r.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') mics.forEach(m => { m.b.hidden = true; }); };
+    r.onend = () => { srOn = null; set(false); if (done && fin.trim()) done(); };
+    try { r.start(); srOn = r; set(true); } catch (e) { srOn = null; }
+  };
+  X.ready.then(() => { if (!cap.dictation && SR) mics.forEach(m => { m.b.hidden = false; }); });
   const wireMic = (b, input, done) => {
     mics.push({ b, input });
     b.addEventListener('click', () => {
+      if (!cap.dictation && SR) { browserDictate(b, input, done); return; }
       const d = cap.dictation; if (!d) return;
       if (b.classList.contains('on')) { d.stop().catch(() => {}); return; }
       dictTarget = input; dictBase = input.value.trim(); dictDone = done;
@@ -388,6 +403,18 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
     chatBusy = true; sendBtn.disabled = true; chatState.textContent = 'Reading the Scriptures...';
     const steps = [];
     try {
+      const sample = !cap.sample && (window.AC_GUIDE_SAMPLES || {})[q.toLowerCase().replace(/\s+/g, ' ')];
+      if (sample) {
+        chatState.textContent = 'Answering...';
+        await new Promise(r => setTimeout(r, 700));
+        const sp = speaker(box);
+        const tk = await sp.update(sample.text, true);
+        box.classList.remove('thinking');
+        const sb = stepButton(sample.step[0], sample.step[1]); if (sb) steps.push(sb);
+        renderExtras(box, sample.text, tk, steps);
+        if (readAloud) box.querySelector('.msg-tools .icon-text')?.click();
+        return;
+      }
       if (!cap.sample) throw { code: 'unavailable' };
       turns.push({ role: 'user', content: q });
       const recent = turns.slice(-8);
@@ -413,13 +440,13 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
       turns.push({ role: 'assistant', content: res.text });
       if (readAloud) box.querySelector('.msg-tools .icon-text')?.click();
     } catch (err) {
-      turns.pop();
+      if (cap.sample) turns.pop();
       box.classList.remove('thinking'); box.textContent = '';
       const m = localMatch(q), v = verse(m.verse);
       box.append(el('p', '', err?.code === 'not_granted'
         ? 'The guide needs your permission to use Claude. Meanwhile, here is a verse and some reading that may help.'
         : err?.code === 'rate_limited' ? 'The guide is busy right now. Please try again in a minute. Meanwhile:'
-        : 'The live guide is not available in this preview. Here is a verse and some reading that may help.'));
+        : 'In this demo the guide answers the suggested questions in full. For anything else, here is a verse and some reading that may help.'));
       if (v) box.append(verseBlock(v.ref));
       const ids = (m.picks.length ? m.picks : [{ id: 'master-helping' }, { id: 'close-jesus' }]).slice(0, 3).map(p => p.id);
       box.append(readList(ids));
@@ -439,7 +466,7 @@ HELP PAGES: ${NEEDS.map(n => n.id + ' = ' + n.name).join('; ')}`;
   $$('a[href="#ask"]').forEach(a => a.addEventListener('click', () => setTimeout(() => chatInput.focus({ preventScroll: true }), reduce ? 0 : 600)));
   wireMic($('#chat-mic'), chatInput, () => askSend());
   X.ready.then(() => {
-    if (!cap.tts) return;
+    if (!Voice.available) return;
     voiceToggle.hidden = false;
     voiceToggle.addEventListener('click', () => {
       readAloud = !readAloud; voiceToggle.setAttribute('aria-pressed', String(readAloud)); voiceToggle.classList.toggle('on', readAloud);
